@@ -18,7 +18,7 @@ from load_data import ROOT, load_dataset, tag_for
 DEFAULT_FILES = ["UCMF(5).xls", "data/UCMF_cleaned.csv", "data/UCMF_final.csv"]
 
 RANGES = {
-    "idade": (0, 19),            # years (project definition)
+    "idade": (0, 19.99),            # years (project definition)
     "peso": (1, 150),            # kg
     "altura": (30, 200),         # cm
     "imc": (8, 50),              # kg/m²
