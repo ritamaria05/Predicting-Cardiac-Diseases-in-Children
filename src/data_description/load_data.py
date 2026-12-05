@@ -15,10 +15,12 @@ ALIASES = {'dn': 'data_nascimento', 'hda2': 'hda_2',
            'motivo1': 'motivo_1', 'motivo2': 'motivo_2'}
 DATE_COLS = ['atendimento', 'data_nascimento']
 # Placeholder labels the cleaning writes for missing values; read back as missing
-# so tables and figures report them as missing, not as a category.
+# so tables and figures report them as missing, not as a category
+# (matched ignoring case and accents, so the raw 'Não Calculado' counts too).
 PLACEHOLDERS = {'convenio': ['DESCONHECIDO'],
                 'hda_1': ['NAO REGISTADO'], 'hda_2': ['NAO REGISTADO'],
-                'motivo_1': ['NAO REGISTADO'], 'motivo_2': ['NAO REGISTADO']}
+                'motivo_1': ['NAO REGISTADO'], 'motivo_2': ['NAO REGISTADO'],
+                'ppa': ['NAO CALCULADO']}
 
 
 def get_input_path(description):
@@ -53,7 +55,9 @@ def load_dataset(path):
     df.columns = [_normalise_name(c) for c in df.columns]
     for col, labels in PLACEHOLDERS.items():
         if col in df.columns:
-            df[col] = df[col].mask(df[col].isin(labels))
+            key = (df[col].astype(str).str.normalize('NFKD')
+                   .str.encode('ascii', 'ignore').str.decode('ascii').str.strip().str.upper())
+            df[col] = df[col].mask(key.isin(labels))
     return df
 
 

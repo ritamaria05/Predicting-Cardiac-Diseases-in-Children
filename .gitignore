@@ -224,3 +224,4 @@ __marimo__/
 # manual BIV review decisions (row numbers + decisions + notes, no patient data): needed to reproduce the cleaning
 !data/biv_decisions.csv
 !results/*.csv
+.DS_Store
