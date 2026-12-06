@@ -1,0 +1,9 @@
+cluster,n,pct_of_children,pct_abnormal,idade_median,fc_median,bmiz_median,haz_median,motivo2_grupo_most_common,sintomas_most_common
+0,743,6.77,65.81,1.3,100.0,-0.05,-0.76,cardiopatia (78%),assintomatico (84%)
+1,1025,9.34,28.39,4.2,90.0,0.56,0.14,cirurgia (66%),MISSING (98%)
+2,935,8.52,40.11,9.79,88.0,0.39,0.09,sintomas (60%),sintomatico (97%)
+3,1072,9.77,27.61,9.72,80.0,0.4,0.1,sintomas (38%),MISSING (97%)
+4,2082,18.98,30.69,8.31,88.0,0.51,0.05,nenhum (73%),assintomatico (99%)
+5,1055,9.62,27.49,7.12,88.0,0.66,0.19,nenhum (72%),sintomatico (98%)
+6,2475,22.56,25.98,4.43,90.0,0.52,0.2,cirurgia (95%),assintomatico (99%)
+7,1582,14.42,78.82,2.6,96.0,0.34,-0.03,sopro (94%),assintomatico (85%)
