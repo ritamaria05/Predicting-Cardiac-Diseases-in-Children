@@ -1,0 +1,20 @@
+variable,note,n,levels,missing_%,chi2,dof,p_value,cramers_v,cramers_v_corrected,strength,min_expected,cells_expected_lt5_%,assumptions_ok,abnormal_rate_overall_%,abnormal_rate_min_%,level_of_min,abnormal_rate_max_%,level_of_max,p_holm
+sopro,original,16079,5,0.06,11587.4,4,0.0,0.849,0.849,strong,1.2,30.0,False,40.2,9.1,AUSENTE,96.1,SISTOLICO,0.0
+sopro_grouped,grouped from sopro (in memory only),16079,4,0.06,11587.4,3,0.0,0.849,0.849,strong,6.0,0.0,True,40.2,9.1,AUSENTE,96.1,SISTOLICO,0.0
+motivo_2,"original, many levels",15906,17,1.13,2797.3,16,0.0,0.419,0.418,moderate,1.2,14.7,True,40.2,24.0,5 - CIRURGIA,75.2,6 - SOPRO,0.0
+motivo2_grupo,grouped from motivo_2,15906,8,1.13,2752.0,7,0.0,0.416,0.415,moderate,182.0,0.0,True,40.2,24.0,cirurgia,75.2,sopro,0.0
+motivo_1,original,15906,5,1.13,1842.4,4,0.0,0.34,0.34,moderate,170.3,0.0,True,40.2,25.3,5 - PARECER CARDIOLOGICO,69.2,1 - CARDIOPATIA JA ESTABELECIDA,0.0
+b2,original,16072,5,0.1,840.8,4,1.1376998957660096e-180,0.229,0.228,weak,31.0,0.0,True,40.2,37.9,NORMAL,97.5,HIPERFONETICA,1.5927798540724133e-179
+age_group,derived from idade,15440,5,4.03,715.9,4,1.244965895893032e-153,0.215,0.215,weak,383.8,0.0,True,39.9,28.1,12-<20,61.5,<1,1.6184556646609418e-152
+convenio,"original, many levels",11827,61,26.49,326.4,60,2.6589960875198554e-38,0.166,0.15,weak,0.4,21.3,False,40.1,28.4,FUNCEF,95.5,SUS,2.924895696271841e-37
+growth_ref,technical (growth chart used),14948,2,7.09,314.8,1,2.000829143760944e-70,0.145,0.145,weak,1269.3,0.0,True,39.4,35.7,CDC,53.0,WHO,2.4009949725131325e-69
+hda_1,original,12074,8,24.95,143.4,7,9.789292178688743e-28,0.109,0.106,weak,74.2,0.0,True,42.6,26.0,DESMAIO TONTURA,53.3,CIANOSE,9.789292178688743e-27
+pulsos,original,16050,5,0.24,131.7,4,1.6738804347892102e-27,0.091,0.089,negligible,6.0,0.0,True,40.2,39.7,NORMAIS,95.0,FEMORAIS DIMINUIDOS,1.506492391310289e-26
+convenio_grupo,grouped from convenio,11827,9,26.49,100.7,8,3.086310771815454e-18,0.092,0.089,negligible,191.2,0.0,True,40.1,30.9,CAMED,45.1,OUTRO,2.4690486174523633e-17
+ppa,"derived (blood pressure, age, sex)",6938,7,56.87,27.7,6,0.0001055789854679219,0.063,0.056,negligible,18.2,0.0,True,35.0,29.5,PRE-HIPERTENSAO PAD,49.3,HAS-2 PAS,0.0004223159418716876
+sintomas,derived from hda_1 / hda_2,12074,2,24.95,30.9,1,2.7560717296685536e-08,0.051,0.05,negligible,1314.7,0.0,True,42.6,38.4,sintomatico,44.1,assintomatico,1.9292502107679874e-07
+bp_cat,"derived (blood pressure, age, sex)",7476,4,53.53,20.5,3,0.00013166941128248488,0.052,0.048,negligible,80.6,0.0,True,35.2,34.5,NORMAL,48.9,HAS-2,0.0004223159418716876
+bmi_cat,derived from bmiz / imc,9124,4,43.29,23.5,3,3.130628661193177e-05,0.051,0.047,negligible,206.1,0.0,True,35.5,32.4,obesidade,43.2,baixo_peso,0.0001878377196715906
+hda_2,original (filled with NENHUM),12074,8,24.95,31.3,7,5.5384696104849656e-05,0.051,0.045,negligible,14.9,0.0,True,42.6,29.8,DOR PRECORDIAL,65.9,CIANOSE,0.00027692348052424826
+whz_cat,derived from whz,2326,6,85.54,8.7,5,0.12257965098721546,0.061,0.04,negligible,19.7,0.0,True,52.0,44.3,obesidade,63.4,baixo_peso_grave,0.22367367114200712
+sexo,original,15578,2,3.17,2.5,1,0.11183683557100356,0.013,0.01,negligible,2573.1,0.0,True,39.7,39.2,M,40.4,F,0.22367367114200712
