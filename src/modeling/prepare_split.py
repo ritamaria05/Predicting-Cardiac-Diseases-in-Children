@@ -46,6 +46,11 @@ CATEGORICAL_FEATURES = [
     "ppa", "bp_cat", "bmi_cat", "whz_cat",
 ]
 
+MODEL_NUMERICAL = ["idade", "fc", "bmiz", "haz"]
+
+MODEL_CATEGORICAL = ["sexo", "sopro", "b2", "pulsos", "sintomas", "motivo2_grupo", "convenio_grupo"]
+
+EXAM_FEATURES = ["pulsos", "b2", "sopro"]
 
 def add_in_memory_features(df: pd.DataFrame) -> pd.DataFrame:
     """Optional grouped murmur column matching bivariate analysis."""

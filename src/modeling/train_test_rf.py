@@ -33,6 +33,8 @@ from prepare_split import (
     RANDOM_STATE,
     POSITIVE,
     NEGATIVE,
+    MODEL_NUMERICAL, 
+    MODEL_CATEGORICAL,
     build_preprocessor,
     load_splits,
 )
@@ -146,7 +148,7 @@ def main():
 
     # ---- 1. Decision Tree ----
     dt_pipe = Pipeline([
-        ("prep", build_preprocessor()),
+        ("prep", build_preprocessor(num_cols=MODEL_NUMERICAL, cat_cols=MODEL_CATEGORICAL)),
         ("clf", DecisionTreeClassifier(random_state=RANDOM_STATE)),
     ])
     dt_grid = {
@@ -169,8 +171,8 @@ def main():
 
     # ---- 2. Random Forest ----
     rf_pipe = Pipeline([
-        ("prep", build_preprocessor()),
-        ("clf", RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=-1)),
+        ("prep", build_preprocessor(num_cols=MODEL_NUMERICAL, cat_cols=MODEL_CATEGORICAL)),
+        ("clf", RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1)),
     ])
     rf_dist = {
         "clf__n_estimators": [200, 300, 500],

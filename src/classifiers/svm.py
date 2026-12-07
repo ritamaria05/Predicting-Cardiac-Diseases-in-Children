@@ -8,5 +8,6 @@ from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score, classification_report
 
 df = pd.read_csv("UCMF_analysis.csv")
+# x is the features and y is the target variable
 x = df.drop(columns=['normal_x_anormal'])
 y = df['normal_x_anormal']

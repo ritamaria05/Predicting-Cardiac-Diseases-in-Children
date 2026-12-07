@@ -4,47 +4,47 @@
 
 Counts by outcome:
 outcome
-TN    1867
-TP    1129
-FN     164
-FP      58
+TN    1868
+TP    1130
+FN     163
+FP      57
 
 Outcome breakdown by murmur (sopro):
 outcome                  FN  FP    TN    TP
 sopro                                      
-AUSENTE                 164  12  1867    27
+AUSENTE                 163  13  1866    28
 CONTINUO                  0   1     0     7
 DIASTOLICO                0   1     0     1
-MISSING                   0   2     0     0
-SISTOLICO                 0  42     0  1093
+MISSING                   0   1     1     0
+SISTOLICO                 0  41     1  1093
 SISTOLICO E DIASTOLICO    0   0     0     1
 
 Top referral reasons (motivo2_grupo) among False Negatives (missed ANORMAL):
 motivo2_grupo
-cirurgia         42
-sintomas         36
-nenhum           31
-outro            16
-cardiopatia      12
-fatores_risco    10
+cirurgia            42
+sintomas            36
+nenhum              31
+outro               16
+cardiopatia         12
+atividade_fisica    10
 
 Top referral reasons (motivo2_grupo) among False Positives (false alarm NORMAL):
 motivo2_grupo
-sopro               25
-sintomas             8
+sopro               24
+sintomas             9
 cirurgia             7
 nenhum               7
 cardiopatia          5
-atividade_fisica     4
+atividade_fisica     3
 
 ================================================================================
 2. HELD-OUT PERFORMANCE BY AGE GROUP
 ================================================================================
 age_group    n  abnormal_rate_%  dt_roc_auc  rf_roc_auc  rf_accuracy  rf_sensitivity  rf_specificity
-       <1  506             58.7      0.9688      0.9681       0.9506          0.9293          0.9809
-     1-<2  186             36.6      0.9498      0.9591       0.9194          0.8382          0.9661
-     2-<6  934             40.6      0.9467      0.9571       0.9368          0.8839          0.9730
-    6-<12 1085             34.7      0.9308      0.9477       0.9207          0.8431          0.9619
-   12-<20  371             29.6      0.9237      0.9299       0.9137          0.7727          0.9732
+       <1  506             58.7      0.9647      0.9667       0.9486          0.9293          0.9761
+     1-<2  186             36.6      0.9346      0.9565       0.9194          0.8382          0.9661
+     2-<6  934             40.6      0.9469      0.9552       0.9379          0.8839          0.9748
+    6-<12 1085             34.7      0.9313      0.9424       0.9217          0.8431          0.9633
+   12-<20  371             29.6      0.9279      0.9279       0.9164          0.7818          0.9732
 
-Saved: /Users/bia/Developer/mcc/fcd/project/Predicting-Cardiac-Diseases-in-Children/results/rf_age_subgroup_metrics.csv
+Saved: /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/results/modeling/rf_age_subgroup_metrics.csv

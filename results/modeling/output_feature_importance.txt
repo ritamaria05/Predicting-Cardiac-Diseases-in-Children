@@ -1,36 +1,30 @@
 FEATURE IMPORTANCE COMPARISON (Aggregated Gini MDI & Test Permutation AUC Drop):
 
       variable  rf_mdi  dt_mdi  rf_perm_auc_drop  rf_perm_auc_std  dt_perm_auc_drop  dt_perm_auc_std
-         sopro  0.8510  0.9447            0.3671           0.0108            0.3754           0.0105
-            b2  0.0281  0.0263            0.0099           0.0009            0.0130           0.0012
-            fc  0.0130  0.0090            0.0097           0.0015            0.0109           0.0015
-      motivo_1  0.0204  0.0016            0.0050           0.0011            0.0023           0.0010
-        bp_cat  0.0017  0.0027            0.0019           0.0007            0.0028           0.0006
-          peso  0.0064  0.0007            0.0013           0.0004           -0.0000           0.0003
-convenio_grupo  0.0027  0.0002            0.0013           0.0004            0.0004           0.0003
-  pa_sistolica  0.0021  0.0001            0.0012           0.0003           -0.0001           0.0002
-         idade  0.0082  0.0011            0.0011           0.0009            0.0001           0.0004
-           ppa  0.0009  0.0001            0.0009           0.0004            0.0017           0.0004
- pa_diastolica  0.0011  0.0002            0.0005           0.0001            0.0005           0.0003
-           imc  0.0044  0.0004            0.0004           0.0004           -0.0002           0.0002
-        pulsos  0.0005  0.0000            0.0004           0.0002            0.0000           0.0000
- motivo2_grupo  0.0277  0.0018            0.0004           0.0003            0.0023           0.0008
-           haz  0.0039  0.0000            0.0002           0.0003            0.0001           0.0000
+         sopro  0.8428  0.9372            0.3730           0.0107            0.3818           0.0112
+            fc  0.0218  0.0114            0.0123           0.0013            0.0084           0.0011
+            b2  0.0329  0.0314            0.0112           0.0011            0.0116           0.0010
+ motivo2_grupo  0.0416  0.0046            0.0047           0.0008            0.0049           0.0010
+          bmiz  0.0136  0.0022            0.0046           0.0010            0.0031           0.0011
+         idade  0.0181  0.0045            0.0042           0.0011            0.0014           0.0018
+      sintomas  0.0074  0.0042            0.0039           0.0008            0.0037           0.0008
+convenio_grupo  0.0067  0.0015            0.0023           0.0008            0.0036           0.0010
+           haz  0.0101  0.0023            0.0011           0.0006            0.0009           0.0009
+        pulsos  0.0023  0.0000            0.0008           0.0004            0.0000           0.0000
+          sexo  0.0029  0.0007            0.0002           0.0002            0.0001           0.0002
 
-NO-AUSCULTATION ABLATION (Random Forest without sopro & b2):
-  Test ROC-AUC = 0.7821 | Test PR-AUC = 0.7075
+NO-EXAM ABLATION (Random Forest without exam findings: sopro, b2, pulsos):
+  Test ROC-AUC = 0.7731 | Test PR-AUC = 0.7035
       variable  perm_auc_drop_mean  perm_auc_drop_std
- motivo2_grupo              0.0743             0.0068
-      motivo_1              0.0508             0.0039
-            fc              0.0371             0.0033
-convenio_grupo              0.0094             0.0014
-  pa_sistolica              0.0064             0.0012
-          peso              0.0050             0.0019
-      sintomas              0.0032             0.0014
-         hda_1              0.0032             0.0015
- pa_diastolica              0.0026             0.0007
-           waz              0.0018             0.0007
+ motivo2_grupo              0.1770             0.0087
+            fc              0.0408             0.0031
+      sintomas              0.0257             0.0040
+         idade              0.0204             0.0025
+convenio_grupo              0.0109             0.0022
+          bmiz              0.0043             0.0013
+           haz              0.0025             0.0014
+          sexo              0.0016             0.0005
 
 Saved:
-  /Users/bia/Developer/mcc/fcd/project/Predicting-Cardiac-Diseases-in-Children/results/feature_importance.csv
-  /Users/bia/Developer/mcc/fcd/project/Predicting-Cardiac-Diseases-in-Children/figures/feature_importance.png
+  /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/results/modeling/feature_importance.csv
+  /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/figures/modeling/feature_importance.png
