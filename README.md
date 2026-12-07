@@ -49,5 +49,6 @@ Run `categorical_vs_target.py` first; the others import its helpers.
 Run in this order:
 1. `prepare_split.py`: stratified 80/20 split (`data/UCMF_train.csv`, `data/UCMF_test.csv`).
 2. `train_test_rf.py`: tunes and evaluates the decision tree and random forest; saves the models.
-3. `feature_importance.py`: impurity and permutation importance, plus a model without auscultation findings.
+3. `feature_importance.py`: impurity and permutation importance, plus a model without the exam findings (sopro, b2, pulsos).
 4. `error_analysis.py`: errors and performance by age group.
+5. `svm_logistic.py`: SVM and logistic regression as classifiers, on the same split, variables and metrics (`--model svm|logistic|both`).

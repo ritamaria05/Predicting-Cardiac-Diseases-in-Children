@@ -1,0 +1,3 @@
+model,cv_roc_auc_mean,cv_roc_auc_std,test_roc_auc,test_pr_auc,test_accuracy,test_f1,test_precision,test_recall_sensitivity,test_specificity,tn,fp,fn,tp,best_params
+SVM,0.9404,0.0045,0.9373,0.9324,0.9239,0.9004,0.9494,0.8561,0.9694,1866,59,186,1107,"{'clf__C': 0.1, 'clf__class_weight': 'balanced', 'clf__gamma': 0.1, 'clf__kernel': 'rbf'}"
+SVM (no exam findings),0.7561,0.0078,0.7504,0.6724,0.7228,0.605,0.7078,0.5282,0.8535,1643,282,610,683,"{'clf__C': 10, 'clf__class_weight': 'balanced', 'clf__gamma': 0.01, 'clf__kernel': 'rbf'}"

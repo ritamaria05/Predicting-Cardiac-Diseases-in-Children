@@ -1,3 +1,5 @@
 model,cv_roc_auc_mean,cv_roc_auc_std,test_roc_auc,test_pr_auc,test_accuracy,test_f1,test_precision,test_recall_sensitivity,test_specificity,tn,fp,fn,tp,best_params
 Decision Tree,0.9466,0.0041,0.9444,0.9388,0.931,0.9105,0.9511,0.8732,0.9699,1867,58,164,1129,"{'clf__ccp_alpha': 0.0, 'clf__class_weight': 'balanced', 'clf__max_depth': 12, 'clf__min_samples_leaf': 100}"
 Random Forest,0.952,0.0056,0.9522,0.9493,0.9316,0.9113,0.952,0.8739,0.9704,1868,57,163,1130,"{'clf__n_estimators': 300, 'clf__min_samples_leaf': 5, 'clf__max_features': 0.4, 'clf__max_depth': 12, 'clf__class_weight': 'balanced'}"
+Decision Tree (no exam findings),0.7601,0.0111,0.7462,0.6623,0.6861,0.6237,0.6017,0.6473,0.7122,1371,554,456,837,"{'clf__ccp_alpha': 0.0005, 'clf__class_weight': 'balanced', 'clf__max_depth': 12, 'clf__min_samples_leaf': 50}"
+Random Forest (no exam findings),0.7739,0.0131,0.7679,0.6971,0.7272,0.5954,0.7366,0.4996,0.88,1694,231,647,646,"{'clf__n_estimators': 200, 'clf__min_samples_leaf': 5, 'clf__max_features': 0.4, 'clf__max_depth': 8, 'clf__class_weight': None}"

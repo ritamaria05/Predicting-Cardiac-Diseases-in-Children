@@ -35,6 +35,7 @@ from prepare_split import (
     NEGATIVE,
     MODEL_NUMERICAL, 
     MODEL_CATEGORICAL,
+    EXAM_FEATURES,
     build_preprocessor,
     load_splits,
 )
@@ -141,14 +142,12 @@ def plot_roc_pr(y_test, probs_dict, out_path):
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
-
-def main():
-    X_train, y_train, X_test, y_test = load_splits()
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
-
+def tune_tree_and_forest(cat_cols, suffix, X_train, y_train, X_test, y_test, cv):
+    """Tune and evaluate the Decision Tree and the Random Forest on one variable set.
+    suffix is added to the model names, e.g. " (no exam findings)"."""
     # ---- 1. Decision Tree ----
     dt_pipe = Pipeline([
-        ("prep", build_preprocessor(num_cols=MODEL_NUMERICAL, cat_cols=MODEL_CATEGORICAL)),
+        ("prep", build_preprocessor(num_cols=MODEL_NUMERICAL, cat_cols=cat_cols)),
         ("clf", DecisionTreeClassifier(random_state=RANDOM_STATE)),
     ])
     dt_grid = {
@@ -157,21 +156,15 @@ def main():
         "clf__ccp_alpha": [0.0, 0.0005, 0.001, 0.005],
         "clf__class_weight": [None, "balanced"],
     }
-    print("Tuning Decision Tree (5-fold Stratified CV)...")
-    dt_search = GridSearchCV(
-        dt_pipe,
-        param_grid=dt_grid,
-        scoring="roc_auc",
-        cv=cv,
-        n_jobs=-1,
-        refit=True,
-    )
+    print(f"Tuning Decision Tree{suffix} (5-fold Stratified CV)...")
+    dt_search = GridSearchCV(dt_pipe, param_grid=dt_grid, scoring="roc_auc",
+                             cv=cv, n_jobs=-1, refit=True)
     dt_search.fit(X_train, y_train)
-    dt_metrics, dt_prob, _ = evaluate_classifier("Decision Tree", dt_search, X_test, y_test)
+    dt_metrics, dt_prob, _ = evaluate_classifier(f"Decision Tree{suffix}", dt_search, X_test, y_test)
 
     # ---- 2. Random Forest ----
     rf_pipe = Pipeline([
-        ("prep", build_preprocessor(num_cols=MODEL_NUMERICAL, cat_cols=MODEL_CATEGORICAL)),
+        ("prep", build_preprocessor(num_cols=MODEL_NUMERICAL, cat_cols=cat_cols)),
         ("clf", RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1)),
     ])
     rf_dist = {
@@ -181,22 +174,55 @@ def main():
         "clf__max_features": ["sqrt", "log2", 0.25, 0.4],
         "clf__class_weight": [None, "balanced", "balanced_subsample"],
     }
-    print("Tuning Random Forest (5-fold Stratified CV, 25 candidates)...")
-    rf_search = RandomizedSearchCV(
-        rf_pipe,
-        param_distributions=rf_dist,
-        n_iter=25,
-        scoring="roc_auc",
-        cv=cv,
-        random_state=RANDOM_STATE,
-        n_jobs=-1,
-        refit=True,
-    )
+    print(f"Tuning Random Forest{suffix} (5-fold Stratified CV, 25 candidates)...")
+    rf_search = RandomizedSearchCV(rf_pipe, param_distributions=rf_dist, n_iter=25,
+                                   scoring="roc_auc", cv=cv, random_state=RANDOM_STATE,
+                                   n_jobs=-1, refit=True)
     rf_search.fit(X_train, y_train)
-    rf_metrics, rf_prob, _ = evaluate_classifier("Random Forest", rf_search, X_test, y_test)
+    rf_metrics, rf_prob, _ = evaluate_classifier(f"Random Forest{suffix}", rf_search, X_test, y_test)
+
+    probs = {"Decision Tree": dt_prob, "Random Forest": rf_prob}
+    return dt_search, rf_search, [dt_metrics, rf_metrics], probs
+
+
+def main():
+    X_train, y_train, X_test, y_test = load_splits()
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+
+    cat_no_exam = [c for c in MODEL_CATEGORICAL if c not in EXAM_FEATURES]
+    # (suffix for the model names, tag for the file names, categorical variables)
+    versions = [
+        ("", "", MODEL_CATEGORICAL),
+        (" (no exam findings)", "_no_exam", cat_no_exam),
+    ]
+
+    model_dir = os.path.join(ROOT, "results", "modeling", "models")
+    fig_dir = os.path.join(ROOT, "figures", "modeling")
+    os.makedirs(model_dir, exist_ok=True)
+
+    all_rows, saved = [], []
+    for suffix, tag, cat_cols in versions:
+        dt_search, rf_search, rows, probs = tune_tree_and_forest(
+            cat_cols, suffix, X_train, y_train, X_test, y_test, cv)
+        all_rows += rows
+        print(f"Best Decision Tree{suffix} params : {dt_search.best_params_}")
+        print(f"Best Random Forest{suffix} params : {rf_search.best_params_}")
+
+        # the full models keep their old file names (feature_importance.py and
+        # error_analysis.py load them); the new ones get the "_no_exam" tag
+        dt_path = os.path.join(model_dir, f"decision_tree{tag}.joblib")
+        rf_path = os.path.join(model_dir, f"random_forest{tag}.joblib")
+        joblib.dump(dt_search.best_estimator_, dt_path)
+        joblib.dump(rf_search.best_estimator_, rf_path)
+
+        tree_png = os.path.join(fig_dir, f"decision_tree_top_rules{tag}.png")
+        curves_png = os.path.join(fig_dir, f"tree_rf_roc_pr_curves{tag}.png")
+        plot_tree_rules(dt_search.best_estimator_, tree_png)
+        plot_roc_pr(y_test, probs, curves_png)
+        saved += [dt_path, rf_path, tree_png, curves_png]
 
     # ---- Summary Table ----
-    res = pd.DataFrame([dt_metrics, rf_metrics])
+    res = pd.DataFrame(all_rows)
     pd.set_option("display.width", 260)
     pd.set_option("display.max_columns", 25)
     show = [
@@ -206,26 +232,10 @@ def main():
     ]
     print("\nMODEL COMPARISON (5-Fold CV & Held-Out Test Set):\n")
     print(res[show].to_string(index=False))
-    print(f"\nBest Decision Tree params : {dt_search.best_params_}")
-    print(f"Best Random Forest params : {rf_search.best_params_}")
 
-    # ---- Save outputs ----
-    os.makedirs(os.path.join(ROOT, "results", "modeling", "models"), exist_ok=True)
     out_csv = os.path.join(ROOT, "results", "modeling", "tree_rf_metrics.csv")
     res.to_csv(out_csv, index=False)
-
-    dt_model_path = os.path.join(ROOT, "results", "modeling", "models", "decision_tree.joblib")
-    rf_model_path = os.path.join(ROOT, "results", "modeling", "models", "random_forest.joblib")
-    joblib.dump(dt_search.best_estimator_, dt_model_path)
-    joblib.dump(rf_search.best_estimator_, rf_model_path)
-
-    tree_png = os.path.join(ROOT, "figures", "modeling", "decision_tree_top_rules.png")
-    curves_png = os.path.join(ROOT, "figures", "modeling", "tree_rf_roc_pr_curves.png")
-    plot_tree_rules(dt_search.best_estimator_, tree_png)
-    plot_roc_pr(y_test, {"Decision Tree": dt_prob, "Random Forest": rf_prob}, curves_png)
-
-    print(f"\nSaved:\n  {out_csv}\n  {dt_model_path}\n  {rf_model_path}\n  {tree_png}\n  {curves_png}")
-
+    print("\nSaved:\n  " + "\n  ".join([out_csv] + saved))
 
 if __name__ == "__main__":
     main()

@@ -64,27 +64,21 @@ def raw_permutation_importance(pipe, X_test, y_test, n_repeats=15):
         "perm_auc_drop_std": perm.importances_std,
     })
 
-
-def run_no_auscultation_ablation(X_train, y_train, X_test, y_test, best_rf_params):
-    """Train a Random Forest without the exam findings (sopro, b2, pulsos) to measure secondary signal."""
+def evaluate_no_exam_forest(X_test, y_test):
+    """Load the Random Forest tuned without the exam findings (sopro, b2, pulsos)
+    in train_test_rf.py and measure its performance and permutation importance."""
     cat_sub = [c for c in MODEL_CATEGORICAL if c not in EXAM_FEATURES]
-    num_sub = list(MODEL_NUMERICAL)
+    cols = list(MODEL_NUMERICAL) + cat_sub
+    rf_no_exam = joblib.load(os.path.join(ROOT, "results", "modeling", "models",
+                                          "random_forest_no_exam.joblib"))
 
-    clean_params = {k.replace("clf__", ""): v for k, v in best_rf_params.items()}
-    rf_ablation = Pipeline([
-        ("prep", build_preprocessor(num_cols=num_sub, cat_cols=cat_sub)),
-        ("clf", RandomForestClassifier(**clean_params, random_state=RANDOM_STATE, n_jobs=-1)),
-    ])
-    rf_ablation.fit(X_train[num_sub + cat_sub], y_train)
-
-    y_prob = rf_ablation.predict_proba(X_test[num_sub + cat_sub])[:, 1]
+    y_prob = rf_no_exam.predict_proba(X_test[cols])[:, 1]
     auc = roc_auc_score(y_test, y_prob)
     pr_auc = average_precision_score(y_test, y_prob)
 
-    perm = raw_permutation_importance(rf_ablation, X_test[num_sub + cat_sub], y_test, n_repeats=15)
+    perm = raw_permutation_importance(rf_no_exam, X_test[cols], y_test, n_repeats=15)
     perm = perm.sort_values("perm_auc_drop_mean", ascending=False).reset_index(drop=True)
     return auc, pr_auc, perm
-
 
 def plot_importances(imp_df, abl_perm, abl_auc, out_path):
     """3-panel summary figure:
@@ -182,10 +176,7 @@ def main():
     print("FEATURE IMPORTANCE COMPARISON (Aggregated Gini MDI & Test Permutation AUC Drop):\n")
     print(imp.head(15).to_string(index=False))
 
-    # Ablation without exam findings
-    rf_params = {f"clf__{k}": v for k, v in rf_pipe.named_steps["clf"].get_params().items()
-                 if k in {"n_estimators", "min_samples_leaf", "max_features", "max_depth", "class_weight"}}
-    abl_auc, abl_pr, abl_perm = run_no_auscultation_ablation(X_train, y_train, X_test, y_test, rf_params)
+    abl_auc, abl_pr, abl_perm = evaluate_no_exam_forest(X_test, y_test)
     print(f"\nNO-EXAM ABLATION (Random Forest without exam findings: sopro, b2, pulsos):")
     print(f"  Test ROC-AUC = {abl_auc:.4f} | Test PR-AUC = {abl_pr:.4f}")
     print(abl_perm.head(10).round(4).to_string(index=False))

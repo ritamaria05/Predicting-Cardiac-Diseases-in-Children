@@ -14,16 +14,16 @@ convenio_grupo  0.0067  0.0015            0.0023           0.0008            0.0
           sexo  0.0029  0.0007            0.0002           0.0002            0.0001           0.0002
 
 NO-EXAM ABLATION (Random Forest without exam findings: sopro, b2, pulsos):
-  Test ROC-AUC = 0.7731 | Test PR-AUC = 0.7035
+  Test ROC-AUC = 0.7679 | Test PR-AUC = 0.6971
       variable  perm_auc_drop_mean  perm_auc_drop_std
- motivo2_grupo              0.1770             0.0087
-            fc              0.0408             0.0031
-      sintomas              0.0257             0.0040
-         idade              0.0204             0.0025
-convenio_grupo              0.0109             0.0022
-          bmiz              0.0043             0.0013
-           haz              0.0025             0.0014
-          sexo              0.0016             0.0005
+ motivo2_grupo              0.1733             0.0089
+            fc              0.0385             0.0036
+      sintomas              0.0218             0.0038
+         idade              0.0160             0.0022
+convenio_grupo              0.0103             0.0018
+          bmiz              0.0027             0.0008
+           haz              0.0013             0.0009
+          sexo              0.0009             0.0002
 
 Saved:
   /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/results/modeling/feature_importance.csv
