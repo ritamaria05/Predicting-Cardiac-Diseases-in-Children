@@ -8,7 +8,7 @@ import argparse
 import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-FIG_DIR = os.path.join(ROOT, "figures")
+FIG_DIR = os.path.join(ROOT, "figures", "data_description")
 DEFAULT_INPUT = "UCMF(5).xls"
 
 ALIASES = {'dn': 'data_nascimento', 'hda2': 'hda_2',
@@ -90,6 +90,6 @@ def data_label(tag):
 
 
 def figure_path(name, tag):
-    """figures/<name>_<tag>.png (the folder is created if needed)"""
+    """figures/data_description/<name>_<tag>.png (the folder is created if needed)"""
     os.makedirs(FIG_DIR, exist_ok=True)
     return os.path.join(FIG_DIR, f"{name}_{tag}.png")

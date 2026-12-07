@@ -68,8 +68,8 @@ def main():
     print(f"\nPairs where the chi-square assumptions are not met: {len(bad)} of {len(res)}"
           f" (max V among them: {bad['cramers_v_corrected'].max() if len(bad) else 0:.2f})")
 
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    out_csv = os.path.join(ROOT, "results", "categorical_vs_categorical.csv")
+    os.makedirs(os.path.join(ROOT, "results", "bivariate_categorical"), exist_ok=True)
+    out_csv = os.path.join(ROOT, "results", "bivariate_categorical", "categorical_vs_categorical.csv")
     res.to_csv(out_csv, index=False)
 
     # ---- heatmap (lower triangle) ----
@@ -95,7 +95,7 @@ def main():
     plt.xticks(rotation=45, ha="right")
     plt.yticks(rotation=0)
     fig.tight_layout()
-    out_png = os.path.join(ROOT, "figures", "categorical_cramers_v_heatmap.png")
+    out_png = os.path.join(ROOT, "figures", "bivariate_categorical", "categorical_cramers_v_heatmap.png")
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     fig.savefig(out_png, dpi=200, bbox_inches="tight")
     plt.close(fig)

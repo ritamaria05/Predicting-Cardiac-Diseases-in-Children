@@ -88,5 +88,5 @@ for cats, tag in [(cats_all, "with_exam"), (cats_no_exam, "without_exam")]:
     model, table, importance = explanatory_logit(df, numeric_vars, cats, tag)
     print(table.round(3))
     print(importance.round(3))
-    table.to_csv(f"results/logit_odds_ratios_{tag}.csv")
-    importance.to_csv(f"results/logit_importance_{tag}.csv", index=False)
+    table.to_csv(f"results/multivariate/logit_odds_ratios_{tag}.csv")
+    importance.to_csv(f"results/multivariate/logit_importance_{tag}.csv", index=False)

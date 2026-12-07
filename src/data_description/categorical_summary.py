@@ -191,7 +191,7 @@ plt.savefig(fig_path, dpi=200, bbox_inches="tight")
 plt.close()
 
 # ---------------------------------------------------------------------
-os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-table.to_csv(os.path.join(ROOT, "results", "categorical_summary.csv"))
-balance.to_csv(os.path.join(ROOT, "results", "target_balance.csv"))
+os.makedirs(os.path.join(ROOT, "results", "data_description"), exist_ok=True)
+table.to_csv(os.path.join(ROOT, "results", "data_description", "categorical_summary.csv"))
+balance.to_csv(os.path.join(ROOT, "results", "data_description", "target_balance.csv"))
 print(f"\nSaved: results/categorical_summary.csv, results/target_balance.csv, {fig_path}")

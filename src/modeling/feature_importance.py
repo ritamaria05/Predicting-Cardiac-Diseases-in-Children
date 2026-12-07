@@ -146,8 +146,8 @@ def plot_importances(imp_df, abl_perm, abl_auc, out_path):
 
 def main():
     X_train, y_train, X_test, y_test = load_splits()
-    dt_pipe = joblib.load(os.path.join(ROOT, "results", "models", "decision_tree.joblib"))
-    rf_pipe = joblib.load(os.path.join(ROOT, "results", "models", "random_forest.joblib"))
+    dt_pipe = joblib.load(os.path.join(ROOT, "results", "modeling", "models", "decision_tree.joblib"))
+    rf_pipe = joblib.load(os.path.join(ROOT, "results", "modeling", "models", "random_forest.joblib"))
 
     dt_mdi = aggregated_mdi(dt_pipe).rename(columns={"importance": "dt_mdi"})
     rf_mdi = aggregated_mdi(rf_pipe).rename(columns={"importance": "rf_mdi"})
@@ -181,10 +181,10 @@ def main():
     print(f"  Test ROC-AUC = {abl_auc:.4f} | Test PR-AUC = {abl_pr:.4f}")
     print(abl_perm.head(10).round(4).to_string(index=False))
 
-    out_csv = os.path.join(ROOT, "results", "feature_importance.csv")
+    out_csv = os.path.join(ROOT, "results", "modeling", "feature_importance.csv")
     imp.to_csv(out_csv, index=False)
 
-    out_png = os.path.join(ROOT, "figures", "feature_importance.png")
+    out_png = os.path.join(ROOT, "figures", "modeling", "feature_importance.png")
     plot_importances(imp, abl_perm, abl_auc, out_png)
     print(f"\nSaved:\n  {out_csv}\n  {out_png}")
 

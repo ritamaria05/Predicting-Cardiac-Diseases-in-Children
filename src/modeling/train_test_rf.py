@@ -2,9 +2,9 @@
 Modeling:
 - Tune and evaluate a Decision Tree baseline and a Random Forest classifier
   on the stratified split (UCMF_train.csv / UCMF_test.csv).
-- Save metrics (results/tree_rf_metrics.csv), fitted pipelines (results/models/),
-  top decision-tree rules plot (figures/decision_tree_top_rules.png),
-  and ROC / Precision-Recall comparison plot (figures/tree_rf_roc_pr_curves.png).
+- Save metrics (results/modeling/tree_rf_metrics.csv), fitted pipelines (results/modeling/models/),
+  top decision-tree rules plot (figures/modeling/decision_tree_top_rules.png),
+  and ROC / Precision-Recall comparison plot (figures/modeling/tree_rf_roc_pr_curves.png).
 """
 import os
 import joblib
@@ -208,17 +208,17 @@ def main():
     print(f"Best Random Forest params : {rf_search.best_params_}")
 
     # ---- Save outputs ----
-    os.makedirs(os.path.join(ROOT, "results", "models"), exist_ok=True)
-    out_csv = os.path.join(ROOT, "results", "tree_rf_metrics.csv")
+    os.makedirs(os.path.join(ROOT, "results", "modeling", "models"), exist_ok=True)
+    out_csv = os.path.join(ROOT, "results", "modeling", "tree_rf_metrics.csv")
     res.to_csv(out_csv, index=False)
 
-    dt_model_path = os.path.join(ROOT, "results", "models", "decision_tree.joblib")
-    rf_model_path = os.path.join(ROOT, "results", "models", "random_forest.joblib")
+    dt_model_path = os.path.join(ROOT, "results", "modeling", "models", "decision_tree.joblib")
+    rf_model_path = os.path.join(ROOT, "results", "modeling", "models", "random_forest.joblib")
     joblib.dump(dt_search.best_estimator_, dt_model_path)
     joblib.dump(rf_search.best_estimator_, rf_model_path)
 
-    tree_png = os.path.join(ROOT, "figures", "decision_tree_top_rules.png")
-    curves_png = os.path.join(ROOT, "figures", "tree_rf_roc_pr_curves.png")
+    tree_png = os.path.join(ROOT, "figures", "modeling", "decision_tree_top_rules.png")
+    curves_png = os.path.join(ROOT, "figures", "modeling", "tree_rf_roc_pr_curves.png")
     plot_tree_rules(dt_search.best_estimator_, tree_png)
     plot_roc_pr(y_test, {"Decision Tree": dt_prob, "Random Forest": rf_prob}, curves_png)
 

@@ -223,10 +223,6 @@ __marimo__/
 *.csv
 # manual BIV review decisions (row numbers + decisions + notes, no patient data): needed to reproduce the cleaning
 !data/biv_decisions.csv
-!results/*.csv
+# result tables are kept (now organized in sub-folders)
+!results/**/*.csv
 .DS_Store
-
-echo ".DS_Store" >> .gitignore
-git add .gitignore
-git commit -m "Ignore .DS_Store files"
-git push

@@ -48,8 +48,8 @@ K_RANGE = range(2, 9)   # numbers of clusters to try
 K_CHOICE = None         # None = best silhouette; set a number to force k
 SEED = 0
 
-FIG_DIR = Path("figures/clustering")
-RES_DIR = Path("results")
+FIG_DIR = Path("figures/multivariate/clustering")
+RES_DIR = Path("results/multivariate")
 
 
 # ---------------------------------------------------------------- 1. data

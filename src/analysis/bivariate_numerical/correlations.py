@@ -6,7 +6,7 @@ from pathlib import Path
 from statsmodels.nonparametric.smoothers_lowess import lowess
 
 def plot_correlation(df, x, y, xlabel=None, ylabel=None,
-                     save_dir="figures/numerical_correlations", show=False):
+                     save_dir="figures/bivariate_numerical", show=False):
     d = df[[x, y]].dropna()
     n = len(d)
 
@@ -57,7 +57,7 @@ def remove_effect(d, var, control, frac=0.3):
 
 
 def plot_partial(df, x, y, control="idade", xlabel=None, ylabel=None,
-                 save_dir="figures/numerical_correlations", show=False):
+                 save_dir="figures/bivariate_numerical", show=False):
     # 1. children with x, y and age all filled in
     d = df[[x, y, control]].dropna()
 

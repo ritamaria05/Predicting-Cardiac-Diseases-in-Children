@@ -104,8 +104,8 @@ def main():
     if len(informative):
         print(informative[["variable", "missing_%", "diff_pp", "v_target", "v_age_group"]].to_string(index=False))
 
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    out_csv = os.path.join(ROOT, "results", "missingness_analysis.csv")
+    os.makedirs(os.path.join(ROOT, "results", "bivariate_categorical"), exist_ok=True)
+    out_csv = os.path.join(ROOT, "results", "bivariate_categorical", "missingness_analysis.csv")
     res.to_csv(out_csv, index=False)
 
     # ---- Dumbbell plot: ANORMAL rate when present vs. missing (for features with >= 1% missing) ----
@@ -132,7 +132,7 @@ def main():
         ax.legend(frameon=True, loc="lower right")
         fig.tight_layout()
 
-        out_png = os.path.join(ROOT, "figures", "missingness_vs_target.png")
+        out_png = os.path.join(ROOT, "figures", "bivariate_categorical", "missingness_vs_target.png")
         os.makedirs(os.path.dirname(out_png), exist_ok=True)
         fig.savefig(out_png, dpi=200, bbox_inches="tight")
         plt.close(fig)

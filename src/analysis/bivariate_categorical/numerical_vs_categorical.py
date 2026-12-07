@@ -91,8 +91,8 @@ def main():
     print(res.loc[res["structural"], show].head(12).to_string(index=False))
     print(f"\nPairs not significant after correction (p_holm >= 0.05): {int((res['p_holm'] >= 0.05).sum())} of {len(res)}")
 
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    res.to_csv(os.path.join(ROOT, "results", "numerical_vs_categorical.csv"), index=False)
+    os.makedirs(os.path.join(ROOT, "results", "bivariate_categorical"), exist_ok=True)
+    res.to_csv(os.path.join(ROOT, "results", "bivariate_categorical", "numerical_vs_categorical.csv"), index=False)
 
     top = res.loc[~res["structural"]].head(N_FIGURE)
     sns.set_theme(style="whitegrid", context="notebook")
@@ -117,11 +117,11 @@ def main():
     fig.suptitle("Numerical variables by category: strongest associations (Kruskal-Wallis)",
                  fontsize=13.5, fontweight="bold", y=1.0)
     fig.tight_layout()
-    out = os.path.join(ROOT, "figures", "numerical_vs_categorical.png")
+    out = os.path.join(ROOT, "figures", "bivariate_categorical", "numerical_vs_categorical.png")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     fig.savefig(out, dpi=200, bbox_inches="tight")
     plt.close(fig)
-    print(f"\nSaved: results/numerical_vs_categorical.csv, {out}")
+    print(f"\nSaved: results/bivariate_categorical/numerical_vs_categorical.csv, {out}")
 
 
 if __name__ == "__main__":

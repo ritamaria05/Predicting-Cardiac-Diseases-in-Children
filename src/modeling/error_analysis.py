@@ -17,8 +17,8 @@ AGE_ORDER = ["<1", "1-<2", "2-<6", "6-<12", "12-<20"]
 
 def main():
     _, _, X_test, y_test = load_splits()
-    dt_pipe = joblib.load(os.path.join(ROOT, "results", "models", "decision_tree.joblib"))
-    rf_pipe = joblib.load(os.path.join(ROOT, "results", "models", "random_forest.joblib"))
+    dt_pipe = joblib.load(os.path.join(ROOT, "results", "modeling", "models", "decision_tree.joblib"))
+    rf_pipe = joblib.load(os.path.join(ROOT, "results", "modeling", "models", "random_forest.joblib"))
 
     rf_prob = rf_pipe.predict_proba(X_test)[:, 1]
     rf_pred = rf_pipe.predict(X_test)
@@ -82,7 +82,7 @@ def main():
     sub_res = pd.DataFrame(rows)
     print(sub_res.to_string(index=False))
 
-    out_csv = os.path.join(ROOT, "results", "rf_age_subgroup_metrics.csv")
+    out_csv = os.path.join(ROOT, "results", "modeling", "rf_age_subgroup_metrics.csv")
     sub_res.to_csv(out_csv, index=False)
     print(f"\nSaved: {out_csv}")
 

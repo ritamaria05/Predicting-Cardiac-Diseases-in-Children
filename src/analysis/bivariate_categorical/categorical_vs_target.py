@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 DATA = os.path.join(ROOT, "data", "UCMF_analysis.csv")
 TARGET = "normal_x_anormal"
 POSITIVE = "ANORMAL"
@@ -122,8 +122,8 @@ def main():
         print(f"\n[WARNING] chi-square assumptions not met (too many small expected counts): {bad}")
         print("          use the grouped/derived version of these variables for interpretation.")
 
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    out = os.path.join(ROOT, "results", "categorical_vs_target.csv")
+    os.makedirs(os.path.join(ROOT, "results", "bivariate_categorical"), exist_ok=True)
+    out = os.path.join(ROOT, "results", "bivariate_categorical", "categorical_vs_target.csv")
     results.to_csv(out, index=False)
     print(f"\nSaved: {out}")
 

@@ -78,7 +78,7 @@ for col, (low, high) in RANGES.items():
 print()
 print(table.to_string())
 
-os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-out_path = os.path.join(ROOT, "results", "numerical_summary.csv")
+os.makedirs(os.path.join(ROOT, "results", "data_description"), exist_ok=True)
+out_path = os.path.join(ROOT, "results", "data_description", "numerical_summary.csv")
 table.to_csv(out_path)
 print(f"\nSaved: {out_path}")

@@ -86,8 +86,8 @@ def main():
           f"Median [Q1, Q3] per group.\n")
     print(res[show].to_string(index=False))
 
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    res.to_csv(os.path.join(ROOT, "results", "numerical_vs_target.csv"), index=False)
+    os.makedirs(os.path.join(ROOT, "results", "bivariate_categorical"), exist_ok=True)
+    res.to_csv(os.path.join(ROOT, "results", "bivariate_categorical", "numerical_vs_target.csv"), index=False)
 
     sns.set_theme(style="whitegrid", context="notebook")
     n_rows = int(np.ceil(len(cols) / 4))
@@ -107,11 +107,11 @@ def main():
     fig.suptitle("Numerical variables by class: AUC > 0.5 means ANORMAL children have higher values",
                  fontsize=13, fontweight="bold", y=1.0)
     fig.tight_layout()
-    out = os.path.join(ROOT, "figures", "numerical_vs_target.png")
+    out = os.path.join(ROOT, "figures", "bivariate_categorical", "numerical_vs_target.png")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     fig.savefig(out, dpi=200, bbox_inches="tight")
     plt.close(fig)
-    print(f"\nSaved: results/numerical_vs_target.csv, {out}")
+    print(f"\nSaved: results/bivariate_categorical/numerical_vs_target.csv, {out}")
 
 
 if __name__ == "__main__":

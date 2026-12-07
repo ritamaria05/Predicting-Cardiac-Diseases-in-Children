@@ -1,6 +1,12 @@
 
 import pandas as pd
 
+import sys
+from pathlib import Path
+
+# remove_effect lives in the bivariate_numerical folder
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bivariate_numerical"))
+
 from correlations import remove_effect
 from mutual_info_perm import mi_permutation_test
 
@@ -14,4 +20,4 @@ fc_check = mi_permutation_test(df, "normal_x_anormal",
                                numeric_vars=["fc", "fc_adj_idade", "idade"],
                                categorical_vars=[], n_perm=100)
 print(fc_check)
-fc_check.to_csv("results/mi_fc_age_check.csv", index=False)
+fc_check.to_csv("results/feature_ranking/mi_fc_age_check.csv", index=False)

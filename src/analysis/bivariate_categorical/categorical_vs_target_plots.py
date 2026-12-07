@@ -78,8 +78,8 @@ def main():
                  fontsize=13.5, fontweight="bold", y=1.0)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
 
-    os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
-    out = os.path.join(ROOT, "figures", "categorical_vs_target.png")
+    os.makedirs(os.path.join(ROOT, "figures", "bivariate_categorical"), exist_ok=True)
+    out = os.path.join(ROOT, "figures", "bivariate_categorical", "categorical_vs_target.png")
     fig.savefig(out, dpi=200, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved: {out}")

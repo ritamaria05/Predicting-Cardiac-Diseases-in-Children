@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 from sklearn.metrics import mutual_info_score
-df = pd.read_csv("data/UCMF_analysis.csv")
 
 def discretize(df, categorical_vars, numeric_bins):
     # categóricas: valores em falta = "MISSING"
@@ -60,13 +59,19 @@ def mrmr_su(df, target, categorical_vars, numeric_bins):
     return pd.DataFrame(rows)
 
 
-cats_all = ["sopro", "b2", "pulsos", "motivo2_grupo", "motivo_1",
-            "sintomas", "convenio_grupo", "sexo", "age_group"]
-exam = ["sopro", "b2", "pulsos"]
-cats_no_exam = [v for v in cats_all if v not in exam]
+def main():
+    df = pd.read_csv("data/UCMF_analysis.csv")
+    cats_all = ["sopro", "b2", "pulsos", "motivo2_grupo", "motivo_1",
+                "sintomas", "convenio_grupo", "sexo", "age_group"]
+    exam = ["sopro", "b2", "pulsos"]
+    cats_no_exam = [v for v in cats_all if v not in exam]
 
-res_all = mrmr_su(df, "normal_x_anormal", cats_all, {"fc": 5})
-res_no_exam = mrmr_su(df, "normal_x_anormal", cats_no_exam, {"fc": 5})
+    res_all = mrmr_su(df, "normal_x_anormal", cats_all, {"fc": 5})
+    res_no_exam = mrmr_su(df, "normal_x_anormal", cats_no_exam, {"fc": 5})
 
-res_all.to_csv("results/mrmr_su_with_exam.csv", index=False)
-res_no_exam.to_csv("results/mrmr_su_without_exam.csv", index=False)
+    res_all.to_csv("results/feature_ranking/mrmr_su_with_exam.csv", index=False)
+    res_no_exam.to_csv("results/feature_ranking/mrmr_su_without_exam.csv", index=False)
+
+
+if __name__ == "__main__":
+    main()

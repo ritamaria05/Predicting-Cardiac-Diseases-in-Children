@@ -58,7 +58,7 @@ def audit_saved_results():
     print("CHECK 3: CROSS-TASK ARTIFACT & ASSUMPTION AUDIT")
     print("=" * 80)
 
-    cat_t = os.path.join(ROOT, "results", "categorical_vs_target.csv")
+    cat_t = os.path.join(ROOT, "results", "bivariate_categorical", "categorical_vs_target.csv")
     if os.path.exists(cat_t):
         df_ct = pd.read_csv(cat_t)
         sig_negl = df_ct[(df_ct["p_holm"] < 0.05) & (df_ct["cramers_v_corrected"] < 0.10)]
@@ -67,7 +67,7 @@ def audit_saved_results():
               f"{sig_negl['variable'].tolist()}")
         print(f"[categorical_vs_target] Chi-square assumption failures: {bad_assump['variable'].tolist()}")
 
-    cat_c = os.path.join(ROOT, "results", "categorical_vs_categorical.csv")
+    cat_c = os.path.join(ROOT, "results", "bivariate_categorical", "categorical_vs_categorical.csv")
     if os.path.exists(cat_c):
         df_cc = pd.read_csv(cat_c)
         small_n = df_cc[(~df_cc["structural"]) & (df_cc["n"] < 200)]
@@ -75,7 +75,7 @@ def audit_saved_results():
             print("\n[categorical_vs_categorical] Non-structural pairs with tiny overlap (n < 200):")
             print(small_n[["var1", "var2", "n", "cramers_v_corrected", "p_holm", "assumptions_ok"]].to_string(index=False))
 
-    num_t = os.path.join(ROOT, "results", "numerical_vs_target.csv")
+    num_t = os.path.join(ROOT, "results", "bivariate_categorical", "numerical_vs_target.csv")
     if os.path.exists(num_t):
         df_nt = pd.read_csv(num_t)
         flipped = df_nt[
@@ -105,8 +105,8 @@ def main():
 
     strat = pd.DataFrame(rows)
     strat["p_holm"] = holm(strat["p_value"])
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    out_csv = os.path.join(ROOT, "results", "age_stratified_target.csv")
+    os.makedirs(os.path.join(ROOT, "results", "bivariate_categorical"), exist_ok=True)
+    out_csv = os.path.join(ROOT, "results", "bivariate_categorical", "age_stratified_target.csv")
     strat.to_csv(out_csv, index=False)
 
     # Compact pivot summary: pooled V vs each age_group V
@@ -171,7 +171,7 @@ def main():
     plt.xticks(rotation=25, ha="right")
     fig.tight_layout()
 
-    out_png = os.path.join(ROOT, "figures", "age_stratified_cramers_v.png")
+    out_png = os.path.join(ROOT, "figures", "bivariate_categorical", "age_stratified_cramers_v.png")
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     fig.savefig(out_png, dpi=200, bbox_inches="tight")
     plt.close(fig)

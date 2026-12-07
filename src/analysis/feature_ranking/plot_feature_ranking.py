@@ -18,6 +18,11 @@ from matplotlib.patches import Patch
 from scipy import stats
 from sklearn.metrics import mutual_info_score
 
+import sys
+
+# remove_effect lives in the bivariate_numerical folder
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bivariate_numerical"))
+
 from correlations import remove_effect   # same age adjustment as the correlations
 
 TARGET = "normal_x_anormal"
@@ -213,16 +218,16 @@ def plot_redundancy(df, categorical_vars, numeric_bins):
     ax.set_title("Redundancy between variables")
     fig.tight_layout()
     save(fig, "redundancy_heatmap.png")
-    m.round(4).to_csv("results/redundancy_su.csv")
+    m.round(4).to_csv("results/feature_ranking/redundancy_su.csv")
 
 
 # ------------------------------------------------------------------- main
 def main():
     df = pd.read_csv("data/UCMF_analysis.csv")
-    perm = pd.read_csv("results/mi_ranking_permutation.csv")
-    mrmr_with = pd.read_csv("results/mrmr_su_with_exam.csv")
-    mrmr_without = pd.read_csv("results/mrmr_su_without_exam.csv")
-    fc_check = pd.read_csv("results/mi_fc_age_check.csv")
+    perm = pd.read_csv("results/feature_ranking/mi_ranking_permutation.csv")
+    mrmr_with = pd.read_csv("results/feature_ranking/mrmr_su_with_exam.csv")
+    mrmr_without = pd.read_csv("results/feature_ranking/mrmr_su_without_exam.csv")
+    fc_check = pd.read_csv("results/feature_ranking/mi_fc_age_check.csv")
 
     h = target_entropy(df)
     print(f"target uncertainty: {h:.3f} nats")

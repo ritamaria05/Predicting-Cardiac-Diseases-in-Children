@@ -2,7 +2,6 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_selection import mutual_info_classif
 
-df = pd.read_csv("data/UCMF_analysis.csv")
 def prepare(df, var, target, is_cat):
     # mesma preparação que no ranking: categoria "MISSING" e códigos
     x = df[var]
@@ -46,10 +45,16 @@ def mi_permutation_test(df, target, numeric_vars, categorical_vars,
             .sort_values("mi", ascending=False)
             .reset_index(drop=True))
 
-numeric_vars = ["idade", "fc", "pa_sistolica", "pa_diastolica", "bmiz", "haz"]
-categorical_vars = ["sexo", "sopro", "b2", "pulsos", "sintomas",
-                    "motivo_1", "motivo2_grupo", "convenio_grupo"]
+def main():
+    df = pd.read_csv("data/UCMF_analysis.csv")
+    numeric_vars = ["idade", "fc", "pa_sistolica", "pa_diastolica", "bmiz", "haz"]
+    categorical_vars = ["sexo", "sopro", "b2", "pulsos", "sintomas",
+                        "motivo_1", "motivo2_grupo", "convenio_grupo"]
 
-perm = mi_permutation_test(df, "normal_x_anormal", numeric_vars, categorical_vars)
-print(perm)
-perm.to_csv("results/mi_ranking_permutation.csv", index=False)
+    perm = mi_permutation_test(df, "normal_x_anormal", numeric_vars, categorical_vars)
+    print(perm)
+    perm.to_csv("results/feature_ranking/mi_ranking_permutation.csv", index=False)
+
+
+if __name__ == "__main__":
+    main()

@@ -7,8 +7,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 
 TARGET = "normal_x_anormal"
-FIG_DIR = Path("figures/pca")
-RES_DIR = Path("results")
+FIG_DIR = Path("figures/multivariate/pca")
+RES_DIR = Path("results/multivariate")
 
 
 def run_pca(df, features, label):

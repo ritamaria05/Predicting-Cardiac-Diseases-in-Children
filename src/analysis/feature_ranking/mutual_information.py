@@ -1,7 +1,6 @@
 from sklearn.feature_selection import mutual_info_classif
 import pandas as pd
 import numpy as np
-df = pd.read_csv("data/UCMF_analysis.csv")
 def mi_ranking(df, target, numeric_vars, categorical_vars, n_repeats=5, seed=5):
     y_all = df[target]
     rows = []
@@ -31,10 +30,16 @@ def mi_ranking(df, target, numeric_vars, categorical_vars, n_repeats=5, seed=5):
             .reset_index(drop=True))
 
 
-numeric_vars = ["idade", "fc", "pa_sistolica", "pa_diastolica", "bmiz", "haz"]
-categorical_vars = ["sexo", "sopro", "b2", "pulsos", "sintomas",
-                    "motivo_1", "motivo2_grupo", "convenio_grupo"]
+def main():
+    df = pd.read_csv("data/UCMF_analysis.csv")
+    numeric_vars = ["idade", "fc", "pa_sistolica", "pa_diastolica", "bmiz", "haz"]
+    categorical_vars = ["sexo", "sopro", "b2", "pulsos", "sintomas",
+                        "motivo_1", "motivo2_grupo", "convenio_grupo"]
 
-ranking = mi_ranking(df, "normal_x_anormal", numeric_vars, categorical_vars)
-print(ranking)
-ranking.to_csv("results/mi_ranking.csv", index=False)
+    ranking = mi_ranking(df, "normal_x_anormal", numeric_vars, categorical_vars)
+    print(ranking)
+    ranking.to_csv("results/feature_ranking/mi_ranking.csv", index=False)
+
+
+if __name__ == "__main__":
+    main()
