@@ -1,0 +1,229 @@
+"""
+Modeling:
+- Tune and evaluate a Decision Tree baseline and a Random Forest classifier
+  on the stratified split (UCMF_train.csv / UCMF_test.csv).
+- Save metrics (results/tree_rf_metrics.csv), fitted pipelines (results/models/),
+  top decision-tree rules plot (figures/decision_tree_top_rules.png),
+  and ROC / Precision-Recall comparison plot (figures/tree_rf_roc_pr_curves.png).
+"""
+import os
+import joblib
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (
+    accuracy_score,
+    average_precision_score,
+    confusion_matrix,
+    f1_score,
+    precision_recall_curve,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+    roc_curve,
+)
+from sklearn.model_selection import GridSearchCV, RandomizedSearchCV, StratifiedKFold
+from sklearn.pipeline import Pipeline
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+from prepare_split import (
+    ROOT,
+    RANDOM_STATE,
+    POSITIVE,
+    NEGATIVE,
+    build_preprocessor,
+    load_splits,
+)
+
+BLUE, ORANGE = "#2b5c8f", "#d95f02"
+
+
+def evaluate_classifier(name, search, X_test, y_test):
+    """Compute CV + held-out test metrics and confusion matrix."""
+    best_pipe = search.best_estimator_
+    y_prob = best_pipe.predict_proba(X_test)[:, 1]
+    y_pred = best_pipe.predict(X_test)
+
+    tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel()
+    specificity = tn / (tn + fp) if (tn + fp) > 0 else 0.0
+
+    metrics = {
+        "model": name,
+        "cv_roc_auc_mean": round(search.best_score_, 4),
+        "cv_roc_auc_std": round(search.cv_results_["std_test_score"][search.best_index_], 4),
+        "test_roc_auc": round(roc_auc_score(y_test, y_prob), 4),
+        "test_pr_auc": round(average_precision_score(y_test, y_prob), 4),
+        "test_accuracy": round(accuracy_score(y_test, y_pred), 4),
+        "test_f1": round(f1_score(y_test, y_pred), 4),
+        "test_precision": round(precision_score(y_test, y_pred), 4),
+        "test_recall_sensitivity": round(recall_score(y_test, y_pred), 4),
+        "test_specificity": round(specificity, 4),
+        "tn": int(tn),
+        "fp": int(fp),
+        "fn": int(fn),
+        "tp": int(tp),
+        "best_params": str(search.best_params_),
+    }
+    return metrics, y_prob, y_pred
+
+
+def plot_tree_rules(dt_pipe, out_path):
+    """Plot top 3 levels of the pruned Decision Tree for clinical rule inspection."""
+    prep = dt_pipe.named_steps["prep"]
+    clf = dt_pipe.named_steps["clf"]
+    clean_names = [
+        n.replace("num__missingindicator_", "miss_").replace("num__", "").replace("cat__", "")
+        for n in prep.get_feature_names_out()
+    ]
+
+    fig, ax = plt.subplots(figsize=(20, 9))
+    plot_tree(
+        clf,
+        max_depth=3,
+        feature_names=clean_names,
+        class_names=[NEGATIVE, POSITIVE],
+        filled=True,
+        rounded=True,
+        proportion=True,
+        impurity=False,
+        fontsize=8,
+        ax=ax,
+    )
+    ax.set_title(
+        f"Decision Tree: Top 3 Split Levels (Full tree depth={clf.get_depth()}, leaves={clf.get_n_leaves()})",
+        fontsize=13,
+        fontweight="bold",
+        loc="left",
+    )
+    fig.tight_layout()
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    fig.savefig(out_path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_roc_pr(y_test, probs_dict, out_path):
+    """Side-by-side ROC and Precision-Recall curves on the held-out test set."""
+    sns.set_theme(style="whitegrid", context="notebook")
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.2))
+    colors = {"Decision Tree": BLUE, "Random Forest": ORANGE}
+
+    # ROC
+    ax = axes[0]
+    for name, y_prob in probs_dict.items():
+        fpr, tpr, _ = roc_curve(y_test, y_prob)
+        auc_val = roc_auc_score(y_test, y_prob)
+        ax.plot(fpr, tpr, lw=2.2, color=colors[name], label=f"{name} (AUC = {auc_val:.3f})")
+    ax.plot([0, 1], [0, 1], "--", color="#888888", lw=1.2, label="Random baseline (0.500)")
+    ax.set_xlabel("False Positive Rate (1 - Specificity)")
+    ax.set_ylabel("True Positive Rate (Sensitivity)")
+    ax.set_title("ROC Curve (Held-out Test Set)", fontsize=11.5, fontweight="bold", loc="left")
+    ax.legend(loc="lower right", frameon=True)
+
+    # Precision-Recall
+    ax = axes[1]
+    prevalence = y_test.mean()
+    for name, y_prob in probs_dict.items():
+        prec, rec, _ = precision_recall_curve(y_test, y_prob)
+        ap_val = average_precision_score(y_test, y_prob)
+        ax.plot(rec, prec, lw=2.2, color=colors[name], label=f"{name} (PR-AUC = {ap_val:.3f})")
+    ax.axhline(prevalence, ls="--", color="#888888", lw=1.2, label=f"Prevalence ({prevalence:.3f})")
+    ax.set_xlabel("Recall (Sensitivity)")
+    ax.set_ylabel("Precision (PPV)")
+    ax.set_title("Precision-Recall Curve (Held-out Test Set)", fontsize=11.5, fontweight="bold", loc="left")
+    ax.legend(loc="lower left", frameon=True)
+
+    fig.tight_layout()
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    fig.savefig(out_path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def main():
+    X_train, y_train, X_test, y_test = load_splits()
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+
+    # ---- 1. Decision Tree ----
+    dt_pipe = Pipeline([
+        ("prep", build_preprocessor()),
+        ("clf", DecisionTreeClassifier(random_state=RANDOM_STATE)),
+    ])
+    dt_grid = {
+        "clf__max_depth": [4, 6, 8, 12, None],
+        "clf__min_samples_leaf": [10, 25, 50, 100],
+        "clf__ccp_alpha": [0.0, 0.0005, 0.001, 0.005],
+        "clf__class_weight": [None, "balanced"],
+    }
+    print("Tuning Decision Tree (5-fold Stratified CV)...")
+    dt_search = GridSearchCV(
+        dt_pipe,
+        param_grid=dt_grid,
+        scoring="roc_auc",
+        cv=cv,
+        n_jobs=-1,
+        refit=True,
+    )
+    dt_search.fit(X_train, y_train)
+    dt_metrics, dt_prob, _ = evaluate_classifier("Decision Tree", dt_search, X_test, y_test)
+
+    # ---- 2. Random Forest ----
+    rf_pipe = Pipeline([
+        ("prep", build_preprocessor()),
+        ("clf", RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=-1)),
+    ])
+    rf_dist = {
+        "clf__n_estimators": [200, 300, 500],
+        "clf__max_depth": [8, 12, 16, 20, None],
+        "clf__min_samples_leaf": [2, 5, 10, 20],
+        "clf__max_features": ["sqrt", "log2", 0.25, 0.4],
+        "clf__class_weight": [None, "balanced", "balanced_subsample"],
+    }
+    print("Tuning Random Forest (5-fold Stratified CV, 25 candidates)...")
+    rf_search = RandomizedSearchCV(
+        rf_pipe,
+        param_distributions=rf_dist,
+        n_iter=25,
+        scoring="roc_auc",
+        cv=cv,
+        random_state=RANDOM_STATE,
+        n_jobs=-1,
+        refit=True,
+    )
+    rf_search.fit(X_train, y_train)
+    rf_metrics, rf_prob, _ = evaluate_classifier("Random Forest", rf_search, X_test, y_test)
+
+    # ---- Summary Table ----
+    res = pd.DataFrame([dt_metrics, rf_metrics])
+    pd.set_option("display.width", 260)
+    pd.set_option("display.max_columns", 25)
+    show = [
+        "model", "cv_roc_auc_mean", "cv_roc_auc_std", "test_roc_auc", "test_pr_auc",
+        "test_accuracy", "test_f1", "test_precision", "test_recall_sensitivity",
+        "test_specificity", "tn", "fp", "fn", "tp",
+    ]
+    print("\nMODEL COMPARISON (5-Fold CV & Held-Out Test Set):\n")
+    print(res[show].to_string(index=False))
+    print(f"\nBest Decision Tree params : {dt_search.best_params_}")
+    print(f"Best Random Forest params : {rf_search.best_params_}")
+
+    # ---- Save outputs ----
+    os.makedirs(os.path.join(ROOT, "results", "models"), exist_ok=True)
+    out_csv = os.path.join(ROOT, "results", "tree_rf_metrics.csv")
+    res.to_csv(out_csv, index=False)
+
+    dt_model_path = os.path.join(ROOT, "results", "models", "decision_tree.joblib")
+    rf_model_path = os.path.join(ROOT, "results", "models", "random_forest.joblib")
+    joblib.dump(dt_search.best_estimator_, dt_model_path)
+    joblib.dump(rf_search.best_estimator_, rf_model_path)
+
+    tree_png = os.path.join(ROOT, "figures", "decision_tree_top_rules.png")
+    curves_png = os.path.join(ROOT, "figures", "tree_rf_roc_pr_curves.png")
+    plot_tree_rules(dt_search.best_estimator_, tree_png)
+    plot_roc_pr(y_test, {"Decision Tree": dt_prob, "Random Forest": rf_prob}, curves_png)
+
+    print(f"\nSaved:\n  {out_csv}\n  {dt_model_path}\n  {rf_model_path}\n  {tree_png}\n  {curves_png}")
+
+
+if __name__ == "__main__":
+    main()
