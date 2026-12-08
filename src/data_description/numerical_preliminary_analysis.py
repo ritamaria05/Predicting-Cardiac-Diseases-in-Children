@@ -11,7 +11,8 @@ df = load_dataset(path)
 tag = tag_for(path)
 label = data_label(tag)
 sns.set_theme(style="whitegrid", context="notebook")
-
+names = {"idade": "IDADE", "peso": "Peso", "altura": "Altura", "imc": "IMC",
+         "pa_sistolica": "PA SISTOLICA", "pa_diastolica": "PA DIASTOLICA", "fc": "FC"}
 num_cols = ["idade", "peso", "altura", "imc", "pa_sistolica", "pa_diastolica", "fc"]
 units = {
     "idade": "years",
@@ -28,8 +29,8 @@ df_num = pd.DataFrame(
     {col: pd.to_numeric(df[col], errors="coerce") for col in num_cols}
 )
 
-fig = plt.figure(figsize=(16, 15))
-outer_grid = gridspec.GridSpec(4, 2, wspace=0.22, hspace=0.45)
+fig = plt.figure(figsize=(8.5, 12.5))
+outer_grid = gridspec.GridSpec(4, 2, figure=fig, left=0.08, right=0.98, top=0.97, bottom=0.04, wspace=0.25, hspace=0.45)
 
 for i, col in enumerate(num_cols):
     inner_grid = gridspec.GridSpecFromSubplotSpec(
@@ -63,7 +64,7 @@ for i, col in enumerate(num_cols):
     ax_hist.axvline(s.max(), color="#7570b3", linestyle=":", linewidth=1.2, label=f"Max: {s.max():.1f}")
 
     ax_hist.set_title(
-        f"{col} ({units[col]}) — {label} (n={len(s):,})",
+        f"{names[col]} ({units[col]}) — {label} (n={len(s):,})",
         fontsize=10.5,
         fontweight="bold",
         loc="left",
@@ -80,21 +81,15 @@ for i, col in enumerate(num_cols):
         fliersize=3.5,
         flierprops=dict(marker="o", markerfacecolor="#d95f02", markeredgecolor="none", alpha=0.75),
     )
-    ax_box.set_xlabel(f"{col} ({units[col]})  |  Range: [{s.min():.1f}, {s.max():.1f}]", fontsize=9)
+    ax_box.set_xlabel(f"{names[col]} ({units[col]})  |  Range: [{s.min():.1f}, {s.max():.1f}]", fontsize=9)
     ax_box.set_yticks([])
 
 ax_empty = fig.add_subplot(outer_grid[7])
 ax_empty.axis("off")
 
 suffix = " (W/ Outliers)" if tag == "raw" else ""
-fig.suptitle(
-    f"Visual Analysis of Numerical Variables with {label}{suffix}",
-    fontsize=13.5,
-    fontweight="bold",
-    y=0.995,
-)
 out = figure_path("numerical_preliminary_analysis", tag)
-plt.savefig(out, dpi=200, bbox_inches="tight")
+plt.savefig(out, dpi=300, bbox_inches="tight", pad_inches=0.05)
 plt.close()
 
 print(f"Input: {path}")
