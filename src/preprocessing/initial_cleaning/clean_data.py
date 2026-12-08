@@ -10,10 +10,10 @@ from preprocessing.initial_cleaning.mappings import (
     get_bounds_by_age
 )
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 RAW_PATH = os.path.join(ROOT, 'UCMF(5).xls')
 OUT_DIR = os.path.join(ROOT, "data")
-OUT_PATH = os.path.join(OUT_DIR, "UCMF_cleaned_new.csv")
+OUT_PATH = os.path.join(OUT_DIR, "UCMF_cleaned.csv")
 
 # resolving inconsistencies
 def rename_columns(df):
