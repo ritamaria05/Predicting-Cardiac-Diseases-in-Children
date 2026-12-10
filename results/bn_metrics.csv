@@ -1,0 +1,4 @@
+model,test_roc_auc,test_pr_auc,test_accuracy,test_f1,test_precision,test_recall_sensitivity,test_specificity,tn,fp,fn,tp
+BN Constrained (explicit MISSING),0.9463,0.9396,0.9313,0.9105,0.9558,0.8693,0.973,1873,52,169,1124
+BN Constrained (Bayesian marginalization),0.9459,0.9381,0.9301,0.9089,0.9533,0.8685,0.9714,1870,55,170,1123
+BN Unconstrained (explicit MISSING),0.9388,0.9349,0.9313,0.9104,0.9566,0.8685,0.9735,1874,51,170,1123
