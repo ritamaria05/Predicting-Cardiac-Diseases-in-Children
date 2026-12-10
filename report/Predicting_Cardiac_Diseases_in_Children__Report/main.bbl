@@ -17,7 +17,130 @@
 \endgroup
 
 \datalist[entry]{nty/global//global/global/global}
-  \entry{guinness_wadlow}{online}{}{}
+  \entry{blood_pressure_percentiles}{manual}{}{}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{title}{Blood Pressure Levels for Boys by Age and Height Percentile}
+  \endentry
+
+  \entry{chhabra2012}{article}{}{}
+    \name{author}{5}{}{%
+      {{hash=CL}{%
+         family={Chhabra},
+         familyi={C\bibinitperiod},
+         given={L.},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=GN}{%
+         family={Goel},
+         familyi={G\bibinitperiod},
+         given={N.},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=PL}{%
+         family={Prajapat},
+         familyi={P\bibinitperiod},
+         given={L.},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=SDH}{%
+         family={Spodick},
+         familyi={S\bibinitperiod},
+         given={D.\bibnamedelima H.},
+         giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={Goyal},
+         familyi={G\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CL+1}
+    \strng{fullhash}{CLGNPLSDHGS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{title}{Mouse heart rate in a human: diagnostic mystery of an extreme tachyarrhythmia}
+    \verb{url}
+    \verb https://pmc.ncbi.nlm.nih.gov/articles/PMC3273956/
+    \endverb
+    \field{journaltitle}{Indian Pacing and Electrophysiology Journal}
+    \field{year}{2012}
+  \endentry
+
+  \entry{cdc}{online}{}{}
+    \name{author}{2}{}{%
+      {{hash=fDCC}{%
+         prefix={for},
+         prefixi={f\bibinitperiod},
+         family={Disease\bibnamedelima Control},
+         familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+         given={Centers},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={(CDC)},
+         familyi={C\bibinitperiod},
+         given={Prevention},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DCCfCP1}
+    \strng{fullhash}{DCCfCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{CDC Growth Charts for the United States: Methods and Development}
+    \verb{url}
+    \verb https://www.cdc.gov/nchs/data/series/sr_11/sr11_246.pdf
+    \endverb
+  \endentry
+
+  \entry{pews_elht}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=E}{%
+         family={{East Lancashire Hospitals NHS Trust}},
+         familyi={E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{E1}
+    \strng{fullhash}{E1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{E}
+    \field{sortinithash}{E}
+    \field{title}{Paediatric Early Warning Scoring Tool ({PEWS})}
+    \verb{url}
+    \verb https://generalpracticemedicine.org/PEWSSheetApril2017Final2.pdf
+    \endverb
+    \field{year}{2017}
+  \endentry
+
+  \entry{guinness_shortest}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=G}{%
+         family={{Guinness World Records}},
+         familyi={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{G1}
+    \strng{fullhash}{G1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{title}{Shortest man ever}
+    \verb{url}
+    \verb https://www.guinnessworldrecords.com.br/world-records/67521-shortest-
+    \verb man-ever
+    \endverb
+  \endentry
+
+  \entry{guinness_tallest}{online}{}{}
     \name{author}{1}{}{%
       {{hash=G}{%
          family={{Guinness World Records}},
@@ -35,34 +158,178 @@
     \verb https://www.guinnessworldrecords.com/records/hall-of-fame/robert-wadl
     \verb ow-tallest-man-ever
     \endverb
-    \field{urlday}{10}
-    \field{urlmonth}{12}
-    \field{urlyear}{2026}
   \endentry
 
   \entry{guinness_teen_height}{online}{}{}
     \name{author}{1}{}{%
-      {{hash=RGW}{%
-         family={Records)},
-         familyi={R\bibinitperiod},
-         given={(Guinness\bibnamedelima World},
-         giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod},
+      {{hash=G}{%
+         family={{Guinness World Records}},
+         familyi={G\bibinitperiod},
       }}%
     }
-    \strng{namehash}{RGW1}
-    \strng{fullhash}{RGW1}
+    \strng{namehash}{G1}
+    \strng{fullhash}{G1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{sortinit}{R}
-    \field{sortinithash}{R}
-    \field{title}{Young Achievers - Olivier Rioux}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{title}{Tallest teen ever}
     \verb{url}
     \verb https://kids.guinnessworldrecords.com/records/young-achievers/olivier
     \verb -rioux
     \endverb
-    \field{urlday}{10}
-    \field{urlmonth}{12}
-    \field{urlyear}{2026}
+  \endentry
+
+  \entry{guyton2016}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=HJE}{%
+         family={Hall},
+         familyi={H\bibinitperiod},
+         given={John\bibnamedelima E.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{HJE1}
+    \strng{fullhash}{HJE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{edition}{13}
+    \field{note}{Chapter 17, p.~211}
+    \field{title}{Guyton and Hall Textbook of Medical Physiology}
+    \list{location}{1}{%
+      {Philadelphia}%
+    }
+    \field{year}{2016}
+  \endentry
+
+  \entry{philips_monitor}{manual}{}{}
+    \name{author}{1}{}{%
+      {{hash=K}{%
+         family={{Koninklijke Philips N.V.}},
+         familyi={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{K1}
+    \strng{fullhash}{K1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{title}{Philips {G30E} and {G40E} Patient Monitors: Specifications}
+    \field{year}{2023}
+  \endentry
+
+  \entry{macdougall1985}{article}{}{}
+    \name{author}{5}{}{%
+      {{hash=MJD}{%
+         family={MacDougall},
+         familyi={M\bibinitperiod},
+         given={J.\bibnamedelima D.},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=TD}{%
+         family={Tuxen},
+         familyi={T\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=SDG}{%
+         family={Sale},
+         familyi={S\bibinitperiod},
+         given={D.\bibnamedelima G.},
+         giveni={D\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+      {{hash=MJR}{%
+         family={Moroz},
+         familyi={M\bibinitperiod},
+         given={J.\bibnamedelima R.},
+         giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=SJR}{%
+         family={Sutton},
+         familyi={S\bibinitperiod},
+         given={J.\bibnamedelima R.},
+         giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MJD+1}
+    \strng{fullhash}{MJDTDSDGMJRSJR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{title}{Arterial blood pressure response to heavy resistance exercise}
+    \verb{url}
+    \verb https://pubmed.ncbi.nlm.nih.gov/3980383/
+    \endverb
+    \field{journaltitle}{Journal of Applied Physiology}
+    \field{year}{1985}
+  \endentry
+
+  \entry{rch_svt}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=T}{%
+         family={{The Royal Children's Hospital Melbourne}},
+         familyi={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{T1}
+    \strng{fullhash}{T1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{T}
+    \field{sortinithash}{T}
+    \field{title}{Clinical Practice Guideline: Supraventricular Tachycardia ({SVT})}
+    \verb{url}
+    \verb https://www.rch.org.au/clinicalguide/guideline_index/Supraventricular
+    \verb _Tachycardia_SVT/
+    \endverb
+    \field{year}{2022}
+  \endentry
+
+  \entry{tiniest_babies}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=U}{%
+         family={{University of Iowa}},
+         familyi={U\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{U1}
+    \strng{fullhash}{U1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{U}
+    \field{sortinithash}{U}
+    \field{title}{The Tiniest Babies Registry}
+    \verb{url}
+    \verb https://webapps1.healthcare.uiowa.edu/tiniestbabies/Infant/List/All
+    \endverb
+  \endentry
+
+  \entry{who_growth_standards}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=WWHO}{%
+         family={(WHO)},
+         familyi={W\bibinitperiod},
+         given={World Health\bibnamedelima Organization},
+         giveni={W\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WWHO1}
+    \strng{fullhash}{WWHO1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{title}{Child Growth Standards}
+    \verb{url}
+    \verb https://www.who.int/tools/child-growth-standards/standards
+    \endverb
   \endentry
 \enddatalist
 \endinput

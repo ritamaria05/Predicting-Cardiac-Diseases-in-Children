@@ -1,8 +1,8 @@
-PWD /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/report/Predicting_Cardiac_Diseases_in_Children__Report
+PWD /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report
 INPUT /usr/local/texlive/2026/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex
+INPUT /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex
 OUTPUT main.log
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
@@ -301,6 +301,14 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.def
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.def
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.def
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.cfg
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.cfg
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.cfg
 OUTPUT main.idx
 INPUT ./main.aux
 INPUT ./main.aux

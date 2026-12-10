@@ -17,7 +17,7 @@
 \usepackage{listings}
 \usepackage[nottoc]{tocbibind}
 \usepackage{gensymb}
-\usepackage[backend=bibtex]{biblatex}
+\usepackage[backend=bibtex, defernumbers=true]{biblatex}
 \addbibresource{refs.bib}
 \DeclareBibliographyCategory{Other References}
 \addtocategory{Other References}{guinness_teen_height}
@@ -25,6 +25,7 @@
 \usepackage{booktabs}
 \usepackage{imakeidx}
 \usepackage{hyperref}
+\usepackage{csquotes}
 \makeindex[columns=3, title=Alphabetical Index, intoc]
 
 % Meta content 
@@ -277,9 +278,9 @@ $$idade_{calc}=\frac{atendimento-data\_nascimento(days)}{365.25}$$
 
 When the calculated age was between 0 and 20 years, we used it. When it was negative, meaning the visit occurred before birth, we considered the dates unreliable and set the age to missing. When we could not calculate the age because one of the dates was missing, or when it was above 20 years, we kept the recorded age if it was between 0 and 20 years. Otherwise, we set the age to NaN. Finally, we created an auxiliary variable, idade\_origem, indicating whether each age was calculated, taken from the original data, or missing.
 
-After that, we cleaned the numerical measurements: weight, height, IMC, blood pressure (systolic and diastolic), and heart rate. First, we checked each variable against plausibility limits defined for each age group (Table X). These limits are deliberately large: they are not meant to identify abnormal values clinically, which would remove exactly the patients the models need to learn from, but only to discard values that cannot correspond to a real measurement. We set the limits conservatively and then verified them against independent references, as described below. We applied stricter checks in later steps: checking consistency between related variables and identifying implausible growth measurements using z-scores. 
+After that, we cleaned the numerical measurements: weight, height, IMC, blood pressure (systolic and diastolic), and heart rate. First, we checked each variable against plausibility limits defined for each age group (Table~\ref{fig:weight_height_plausibility} and ~\ref{fig:heart_rate_limits}). These limits are deliberately large: they are not meant to identify abnormal values clinically, which would remove exactly the patients the models need to learn from, but only to discard values that cannot correspond to a real measurement. We set the limits conservatively and then verified them against independent references, as described below. We applied stricter checks in later steps: checking consistency between related variables and identifying implausible growth measurements using z-scores. 
 
-Every limit lies at least 4, and in almost all cases more than 5, standard deviations from the median of the WHO (0 to 2 years) and CDC (2 to 20 years) growth references, for all ages within the group and for both sexes. At the extremes, the limits also agree with the documented limits of the human body: the maximum height (273 cm) is just above the tallest person ever reliably measured (272 cm)~\cite{guinness_wadlow}, the minimum height (54 cm) is the smallest adult height ever recorded (54.6 cm), while the minimum newborn weight and length (0.4 kg and 25 cm) exclude only a handful of record cases of extremely premature babies (0.2 kg and 23 cm), which are very unlikely in an outpatient cardiology clinic.
+Every limit lies at least 4, and in almost all cases more than 5, standard deviations from the median of the WHO (0 to 2 years) and CDC (2 to 20 years) growth references~\cite{who_growth_standards}~\cite{cdc}, for all ages within the group and for both sexes. At the extremes, the limits also agree with the documented limits of the human body: the maximum height (273 cm) is just above the tallest person ever reliably measured (272 cm)~\cite{guinness_tallest}, the minimum height (54 cm) is the smallest adult height ever recorded (54.6 cm)~\cite{guinness_shortest}, while the minimum newborn weight and length (0.4 kg and 25 cm) exclude only a handful of record cases of extremely premature babies (0.2 kg and 23 cm), which are very unlikely in an outpatient cardiology clinic~\cite{tiniest_babies}.
 
 \begin{table}[H]
 \centering
@@ -311,20 +312,21 @@ Unknown age   & 0.4  & 250 & 25 & 273 \\
     \label{fig:weight_height_plausibility}
 \end{figure}
 
-After cleaning weight and height, the body mass index (BMI) was recalculated from them:$$BMI (kg/cm^2) = \frac{weight (kg)}{height^2 (cm)},$$ replacing the stored value. Since IMC is derived from the other two variables, the recalculated value is by definition the correct one; the stored values had been rounded to whole numbers, and 131 of them did not match their own weight and height. IMC was kept only when both measurements were available. When weight or height did not fit the recorded age, we also considered that the age, rather than the measurements, could be wrong. If weight and height were plausible for a child of some age and produced a consistent BMI ($10$ to $40 kg/m^2$), it is very unlikely that both were typing errors, so we discarded the age and flagged the record (81). Combinations of weight and height that are each plausible but implausible together were handled in the z-score step.
+After cleaning weight and height, the body mass index (BMI) was recalculated from them:
+$$\text{IMC}\ (\text{kg/m}^2) = \frac{\text{weight (kg)}}{\text{height}^2\ (\text{m}^2)},$$
+replacing the stored value. Since IMC is derived from the other two variables, the recalculated value is by definition the correct one; the stored values had been rounded to whole numbers, and 131 of them did not match their own weight and height. IMC was kept only when both measurements were available. When weight or height did not fit the recorded age, we also considered that the age, rather than the measurements, could be wrong. If weight and height were plausible for a child of some age and produced a consistent BMI ($10$ to $40 kg/m^2$), it is very unlikely that both were typing errors, so we discarded the age and flagged the record (81). Combinations of weight and height that are each plausible but implausible together were handled in the z-score step.
 
-Blood pressure has a physical upper limit. According to Laplace’s law, wall stress in a blood vessel increases with the pressure inside it:
-$$\sigma = \frac{P \cdot r}{2h},$$
+Blood pressure has a physical upper limit. According to Laplace's law~\cite{guyton2016}, wall stress in a blood vessel increases with the pressure inside it:
+$$T = r \cdot P,$$
 \begin{itemize}
-    \item $\sigma$ (sigma) is the wall stress, the tension within the heart muscle;
-    \item $P$ is the pressure inside the chamber, the load he heart is working against;
-    \item $r$ is the internal radius of the chamber;
-    \item $h$ is the wall thickness.
+    \item T is the wall tension, i.e. the force per unit length that stretches the vessel wall;
+    \item $P$ is the pressure inside the vessel, the load he heart is working against;
+    \item $r$ is the internal radius of the vessel;
 \end{itemize}
 
-So pressures far above the physiological range cannot be sustained without damaging the vessels. Our limits (up to 300 mmHg systolic and 200 mmHg diastolic) lie far above the highest 99th percentile of the pediatric blood pressure reference tables, 147/97 mmHg, and are equal to or wider than the measurement ranges of standard clinical devices: automatic monitors measure cuff pressures up to about 300 mmHg, and patient monitors measure diastolic pressures from 10 mmHg. A value outside these ranges could not have been obtained with a standard device. In practice, the limits removed only a few clearly erroneous readings, such as systolic pressures of 700 and 990 mmHg, or diastolic pressures of 6/7 mmHg recorded together with normal systolic values, which are more likely typing errors.
+So pressures far above the physiological range cannot be sustained without damaging the vessels. Our limits (up to 300 mmHg systolic and 200 mmHg diastolic) lie far above the highest 99th percentile of the pediatric blood pressure reference tables~\cite{blood_pressure_percentiles}, 147/97 mmHg, and are equal to or wider than the measurement ranges of standard clinical devices: automatic monitors measure cuff pressures up to about 300 mmHg, and patient monitors measure diastolic pressures from 10 mmHg. A value outside these ranges could not have been obtained with a standard device. In practice, the limits removed only a few clearly erroneous readings, such as systolic pressures of 700 and 990 mmHg, or diastolic pressures of 6/7 mmHg recorded together with normal systolic values, which are more likely typing errors.
 
-A Paediatric Early Warning Score (PEWS) tool assigns its highest alert level to heart rates above 180/190 bpm in children under two years and above 150 bpm in older children. These values indicate a critically ill child, not impossible measurements, so the limits were set well beyond them: 320 bpm in infants and 300 bpm in older children. These limits exceed rates reported even in severe arrhythmias, such as supraventricular tachycardia in infants, which typically reaches 250/300 bpm, and match the range pediatric patient monitors can measure. The removed values, between 780 and 9288 bpm, exceed the fastest heart rate ever recorded in a human (600 bpm) and are therefore recording errors. No value in the data falls between our limit and that record, so the exact limit does not affect which records were removed.
+A Paediatric Early Warning Score (PEWS) tool assigns its highest alert level to heart rates above 180/190 bpm in children under two years and above 150 bpm in older children~\cite{pews_elht}. These values indicate a critically ill child, not impossible measurements, so the limits were set well beyond them: 320 bpm in infants and 300 bpm in older children. These limits exceed rates reported even in severe arrhythmias, such as supraventricular tachycardia in infants, which typically reaches 250/300 bpm~\cite{rch_svt}, and match the range pediatric patient monitors can measure~\cite{philips_monitor}. The removed values, between 780 and 9288 bpm, exceed the fastest heart rate ever recorded in a human (600 bpm)~\cite{chhabra2012}~\cite{macdougall1985} and are therefore recording errors. No value in the data falls between our limit and that record, so the exact limit does not affect which records were removed.
 
 \begin{table}[H]
 \centering
