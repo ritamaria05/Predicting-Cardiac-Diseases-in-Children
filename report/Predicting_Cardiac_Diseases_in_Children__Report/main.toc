@@ -13,11 +13,12 @@
 \contentsline {subsection}{\numberline {3.2}Data Transformation}{15}{subsection.3.2}%
 \contentsline {subsubsection}{\numberline {3.2.1}PPA and FC analysis}{15}{subsubsection.3.2.1}%
 \contentsline {subsubsection}{\numberline {3.2.2}New features}{15}{subsubsection.3.2.2}%
-\contentsline {section}{\numberline {4}Basic Description}{15}{section.4}%
-\contentsline {section}{\numberline {5}Analysis}{15}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Bivariate Analysis}{15}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Multivariate Analysis}{15}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Predictive Models}{15}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Comparison}{15}{subsection.5.4}%
-\contentsline {section}{\numberline {6}Discussion and Main Conclusions}{15}{section.6}%
-\contentsline {section}{\numberline {7}Bibliography}{15}{section.7}%
+\contentsline {subsubsection}{\numberline {3.2.3}Normalization and Standardization}{16}{subsubsection.3.2.3}%
+\contentsline {section}{\numberline {4}Basic Description}{16}{section.4}%
+\contentsline {section}{\numberline {5}Analysis}{16}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Bivariate Analysis}{16}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Multivariate Analysis}{16}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Predictive Models}{16}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Comparison}{16}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Discussion and Main Conclusions}{16}{section.6}%
+\contentsline {section}{\numberline {7}Bibliography}{16}{section.7}%

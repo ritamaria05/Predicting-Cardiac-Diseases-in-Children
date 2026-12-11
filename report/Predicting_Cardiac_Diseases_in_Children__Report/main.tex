@@ -424,7 +424,7 @@ BMI-for-age       & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
 
 We automatically removed some records when the cause was clearly an error, while flagging others for manual review because, depending on clinical context, they may be plausible.
 
-Some records couldn’t be scored because age or sex was missing, but we checked them with alternative references (weight-for-length, which does not require age, or both genders) and removed them only if they were implausible in every case. 
+Some records couldn't be scored because age or sex was missing, but we checked them with alternative references (weight-for-length, which does not require age, or both genders) and removed them only if they were implausible in every case. 
 
 With this cleanup, we removed 274 records, leaving a final count of 16288 rows. In addition, 318 records were flagged: 123 were removed automatically, and 186 were reviewed manually (142 removed, 44 kept); 9 of the unscored records were removed. AI aided the manual reviews by summarising the evidence for each case.
 
@@ -434,13 +434,44 @@ The dataset given has a limitation: no gestational age. Because WHO standards as
 We then applied a row-level cleanup again to remove rows without information (none of age, sex, weight, height, BMI, systolic and diastolic pressure were filled in), with a contradictory target (same child, same visit date, with a different label), and duplicates that weren’t as complete, by keeping the more complete row in that case. This removed 200 records, so the dataset now has 16088 lines. This was done after the BIV analysis because removing rows earlier would shift row positions, and the manual BIV decisions would point to the wrong children.
 
 \subsection{Data Transformation}
-
+Data transformation refers to converting and optimizing data for various purposes, such as analytics, reporting, or storage. It involves cleaning, structuring, and enriching data to ensure accuracy and relevance.
 \subsubsection{PPA and FC analysis}
+Because the original blood pressure category (PPA) was missing or invalid in most records and was computed from uncleaned values, we created a new blood pressure category (bp\_cat) using the pediatric reference tables. For each child, we looked up the 90th, 95th, and 99th percentiles of blood pressure for their sex, age, and height percentile. We then classified each child, as shown in Table~\ref{tab:bp_categories}. We did this separately for systolic and diastolic pressure, and chose the higher of the two as the category. Since the tables sed only cover 1 to 17 years, we rounded each age to the nearest year, and children outside this range could not be classified. 
 
+The new category could be computed for 7476 records. Most others had no blood pressure recorded (6226), and the rest lacked height, sex, or an age within the table range. Where both the original PPA and the new category exist (6933 records), they agree in 94.8\% of the cases. When they differ, they differ by only one level. Also, 543 records had no usable original PPA (Não Calculado or \#VALUE!) and now have a category.
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Category} & \textbf{Blood pressure} \\
+\midrule
+Normal & below the 90th percentile \\
+Pre-hypertension & 90th to below the 95th percentile \\
+Stage 1 hypertension & 95th to below the 99th percentile \\
+Stage 2 hypertension & 99th percentile or above \\
+\bottomrule
+\end{tabular}
+\caption{Blood pressure categories, based on the percentiles for the child's sex, age and height~\cite{blood_pressure_percentiles}.}
+\label{tab:bp_categories}
+\end{table}
 \subsubsection{New features}
+We also simplified many features into categories. We grouped age into bins: [0,1[ (2591), [1,2[ (961), [2,6[ (4655), [6,12[ (5431), [12,20[ (1802), because these cuts follow the actual growth of a child (infancy, early childhood, school age and adolescence), and coincide with the points where the references change.
+
+The body mass index was also grouped into categories, using the CDC BMI-for-age percentile, the DGS definitions, and the CDC definition for low weight: low weight (<P5, 581), normal ([P5, P85[, 5455), overweight ([P85, P95[, 1373), and obesity (>=P95, 1715). Since these curves start at 2 years, younger children were classified using the WHO weight-for-length z-score and their cut-offs: severe low weight (< -3), low weight ([-3, -2[), normal ([-2, 1]), possible overweight (]1, 2]), overweight (]2,3]), and obesity (> 3). Once again, WHO assumes the babies are full-term, so we couldn’t identify premature babies here. The two categories complement each other by age: 11450 records have one of them, and the rest lack the measurements needed.
+
+To make it easier to compare symptoms with the target, we combined all symptoms in the HDA into a single category (sintomas), turning 8 symptom categories into a binary yes (symptoms)/no (no symptoms) answer. When HDA1 is NÃO REGISTADO, we set it to missing. We also combined motivo2 into 8 groups (motivo2\_grupo), because many have a similar meaning: cardiopatia (congenital or acquired), cirurgia, atividade física, sopro, sintomas (chest pain, palpitations, dyspnoea, cyanosis, tiredness, pulse changes), fatores de risco (hypertension, dyslipidemia, obesity, family history), outro, nenhum. Lastly, convenio was also combined (convenio\_grupo) to decrease the number of values (62). We kept only those with at least 400 records; the rest were coded as OUTRO. DESCONHECIDO becomes missing here. We did this because many rare categories are hard for models and statistical tests to use.
+
+The last stage of data transformation was adding (normal) z-scores as variables, not just auxiliary values. This was helpful because height and weight depend strongly on age, and the z-score removes that dependency, so the models can compare children of different ages and sexes directly.
+
+The final dataset, used for analyses and models that follow, keeps 16088 records and 30 columns: the cleaned originals, the target, PPA, the reference used, the four z-scores, the blood pressure category, and the six new variables. It also dropped the percentiles, BP thresholds, and dates, and treated placeholders like NÃO CALCULADO, NÃO REGISTADO, and DESCONHECIDO as missing values. We also kept a full CSV file that doesn’t drop any columns, just for comparison. 
+
+\subsubsection{Normalization and Standardization}
+Normalization, missing-value imputation, and encoding were applied not to the dataset itself, but within each model’s pipeline. Missing numerical values were replaced with the training-set median, with an additional missingness indicator, and missing categorical values were assigned their own category; categorical variables were then one-hot encoded\footnote{One-hot encoding turns a categorical variable into several binary columns, one per category, so that models that only work with numbers can use it.}. Numerical variables were standardized (equation), only for the methods that depend on distances or coefficients. Standardization was preferred to min-max normalization because, even after cleaning, some variables keep extreme but plausible values, which would compress the remaining values into a narrow interval. In addition, z-scores are already standardized.
+
 
 \section{Basic Description}
-
+Dates were used only to derive age and were not themselves corrected. A small number of inconsistent dates remain (64 records where the visit precedes birth or the implied age exceeds 20 years); for these, age was set to missing rather than guessed, and the dates were excluded from the analysis dataset.
 \section{Analysis}
 
 \subsection{Bivariate Analysis}
