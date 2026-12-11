@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex main"] 1797018355.02525 "main.aux" "main.bbl" "main" 1797018360.48271 0
-  "./main-blx.bib" 1797018360.08131 342 20d1170ef6c1d70c658d70e011e08dba ""
+["bibtex main"] 1797027769.63406 "main.aux" "main.bbl" "main" 1797028174.54257 0
+  "./main-blx.bib" 1797028174.14453 342 20d1170ef6c1d70c658d70e011e08dba ""
   "./refs.bib" 1797006575.67051 3313 d1884b98d7f6d9758ef6b69905ab7198 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/biblatex/biblatex.bst" 1752177141 65510 9a2a51799b543ff279b8ea2dd91ec499 ""
-  "main.aux" 1797018360.07791 14534 31152b72761dd8c87ed522aa8cd5ae25 "pdflatex"
+  "main.aux" 1797028174.1413 15260 e1f8239bf65b0815013a98238bfe7962 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797018355.13331 "/Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex" "main.pdf" "main" 1797018360.4829 0
-  "/Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex" 1797018349.05247 49512 20c32be6cd7be2c16c88c9c099586af0 ""
+["pdflatex"] 1797028169.08997 "/Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex" "main.pdf" "main" 1797028174.54276 0
+  "/Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex" 1797028168.86606 51851 2dff1784837c694fefe994826277aa0a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -58,6 +58,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1248133631 36094 798f80770b3b148ceedd006d487db67c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb" 1248133631 32734 69e00a6b65cedb993666e42eedb3d48f ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb" 1248133631 33993 9b89b85fd2d9df0482bd47194d1d3bf3 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
@@ -179,12 +180,12 @@
   "cleaning_strategies/weight_height_plausibility.png" 1796922814.46014 553683 1c2ce23a8c557bfbba810c71c77e76e9 ""
   "logos/dcc.png" 1796923802.82377 22364 fe7284e26f82bea2acdcd3be6bee3a0e ""
   "logos/fcup.png" 1796923801.21668 4745 f77665395894e988a9cbc62d43304aba ""
-  "main.aux" 1797018360.07791 14534 31152b72761dd8c87ed522aa8cd5ae25 "pdflatex"
-  "main.bbl" 1797018355.13048 11028 8082bf8049ab8e816db2452cb28880e8 "bibtex main"
-  "main.out" 1797018360.08033 3232 39da5e4bbc005f1f9b1ee8f5ddabf4f1 "pdflatex"
-  "main.run.xml" 1797018360.0819 2516 536d7343c39e11e05cdd0f2fd3f4c396 "pdflatex"
-  "main.tex" 1797018349.05247 49512 20c32be6cd7be2c16c88c9c099586af0 ""
-  "main.toc" 1797018360.08195 1935 6b3753f13c02469bdd52be3442ac4d6c "pdflatex"
+  "main.aux" 1797028174.1413 15260 e1f8239bf65b0815013a98238bfe7962 "pdflatex"
+  "main.bbl" 1797027769.73041 11028 8082bf8049ab8e816db2452cb28880e8 "bibtex main"
+  "main.out" 1797028174.14354 3232 39da5e4bbc005f1f9b1ee8f5ddabf4f1 "pdflatex"
+  "main.run.xml" 1797028174.14513 2516 536d7343c39e11e05cdd0f2fd3f4c396 "pdflatex"
+  "main.tex" 1797028168.86606 51851 2dff1784837c694fefe994826277aa0a ""
+  "main.toc" 1797028174.14535 1935 6b3753f13c02469bdd52be3442ac4d6c "pdflatex"
   "preliminary_analysis_raw/categorical_preliminary_analysis_raw.png" 1796745395.77075 646866 7d184ca5eb133dd176650766ece6d5d6 ""
   "preliminary_analysis_raw/date_preliminary_analysis_raw.png" 1796745396.57008 82399 6234a89e5ded67aece7515ae7ebd489b ""
   "preliminary_analysis_raw/numerical_preliminary_analysis_raw.png" 1796741792.2354 525834 f060034be4b2393150d89804ccce6e85 ""
