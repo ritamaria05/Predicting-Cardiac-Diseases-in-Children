@@ -1,4 +1,3 @@
 file,rows,NORMAL,ANORMAL,missing,other_labels,NORMAL_%,ANORMAL_%,imbalance_ratio,baseline_accuracy_%
 raw,17873,9992,6713,1168,0,59.8,40.2,1.49,59.8
-UCMF_cleaned,16957,9933,6629,395,0,60.0,40.0,1.5,60.0
-UCMF_final,16088,9622,6466,0,0,59.8,40.2,1.49,59.8
+UCMF_analysis,16088,9622,6466,0,0,59.8,40.2,1.49,59.8

@@ -469,8 +469,39 @@ The final dataset, used for analyses and models that follow, keeps 16088 records
 \subsubsection{Normalization and Standardization}
 Normalization, missing-value imputation, and encoding were applied not to the dataset itself, but within each model’s pipeline. Missing numerical values were replaced with the training-set median, with an additional missingness indicator, and missing categorical values were assigned their own category; categorical variables were then one-hot encoded\footnote{One-hot encoding turns a categorical variable into several binary columns, one per category, so that models that only work with numbers can use it.}. Numerical variables were standardized (equation), only for the methods that depend on distances or coefficients. Standardization was preferred to min-max normalization because, even after cleaning, some variables keep extreme but plausible values, which would compress the remaining values into a narrow interval. In addition, z-scores are already standardized.
 
-
 \section{Basic Description}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/numerical_preliminary_analysis_UCMF_analysis.png}
+    \caption{Numerical analysis on the final dataset.}
+    \label{fig:final_numerical_analysis}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/categorical_cleaned_UCMF_analysis.png}
+    \caption{Categorical analysis of the cleaned, original variables on the final dataset.}
+    \label{fig:final_cat_cleaned_analysis}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/categorical_new_variables_UCMF_analysis.png}
+    \caption{Categorical analysis of the new features created on the final dataset.}
+    \label{fig:final_cat_new_features_analysis}
+\end{figure}
+Figure~\ref{fig:final_numerical_analysis} shows the distribution of each main numerical variable (the ones kept from the original columns) after cleaning. Age (idade) and height (altura) no longer have any outliers. The remaining outliers in the other variables are explained by the population rather than by errors. Most BMI (IMC) values above the IQR upper fence belong to children classified as obese by the CDC percentiles, and those below the lower fence were assumed to be newborns. The weight outliers are mostly adolescents aged 12 or older; their normal weight is above the fence because a single IQR is computed for ages 0 to 19, and about half are obese. For heart rate (FC), 80\% of the values above 130 bpm belong to infants under one year, whose normal heart rate is higher. In blood pressure, rounding measurements to multiples of 5 and 10 mmHg makes the interquartile range very narrow, so common values already fall outside the fence. Because these values are physiologically plausible, we kept them.
+
+Figure~\ref{fig:final_cat_cleaned_analysis} shows that male patients slightly exceed the records, with 58\%. Pulse (pulsos) and B2 are almost constant, so they carry little information overall. However, this also suggests that the rare categories (amplos, femorais diminuídos; diminuídos, …) may indicate specific heart conditions, so they still matter for the target. Murmur (sopro) is the most common reason for referral, with 35\% of children having one, so it is a strong predictor. Most children are asymptomatic, and many have no history at all, so the new feature sintomas is useful for summarizing this. 
+
+Figure~\ref{fig:final_cat_new_features_analysis} shows that blood pressure could be classified for only 46.5\% of records because the rest lack BP, height, or sex, or fall outside the required age range. Of those, 15\% are pre-hypertensive or hypertensive. BMI and weight-for-height categories together cover 11450 children, split by age. Among them, 1715 children above 2 and 97 below 2 are obese. Also, 1373 children aged 2 and older and 252 children aged under 2 are overweight. These categories can’t be compared because they use different references. Additionally, most patients are aged 2 to 12 years old, and most patients don’t have or didn’t record their insurance group. In convenio, OUTRO is the second largest group because it merged many small insurers.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/target_distribution.png}
+    \caption{Target distribution (Normal, Anormal) through the entire pipeline:Initial -> After initial cleaning -> Final.}
+    \label{fig:target_distribution}
+\end{figure}
+As shown in Figure~\ref{fig:target_distribution}, the final dataset has 9622 normal (59.8\%) and 6466 anormal (40.2\%) records. This proportion is practically unchanged at every cleaning stage, so the removed records did not favour either class.
+
 Dates were used only to derive age and were not themselves corrected. A small number of inconsistent dates remain (64 records where the visit precedes birth or the implied age exceeds 20 years); for these, age was set to missing rather than guessed, and the dates were excluded from the analysis dataset.
 \section{Analysis}
 

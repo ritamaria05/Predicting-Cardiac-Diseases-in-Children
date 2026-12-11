@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import seaborn as sns
-
+import numpy as np
 from load_data import get_input_path, load_dataset, tag_for, data_label, figure_path
 
 path = get_input_path("Preliminary analysis of numerical variables")
@@ -23,6 +23,7 @@ units = {
     "pa_diastolica": "mmHg",
     "fc": "bpm",
 }
+STEP5 = {"pa_sistolica", "pa_diastolica", "fc"}
 
 num_cols = [col for col in num_cols if col in df.columns]
 df_num = pd.DataFrame(
@@ -40,11 +41,17 @@ for i, col in enumerate(num_cols):
     ax_box = fig.add_subplot(inner_grid[1], sharex=ax_hist)
 
     s = df_num[col].dropna()
+    title_name = names[col] if tag == "raw" else col
+    if col in STEP5:
+        bins = np.arange(np.floor(s.min() / 5) * 5 - 2.5, s.max() + 5, 5)   # one bar per multiple of 5
+        use_kde = False
+    else:
+        bins, use_kde = 50, True
 
     sns.histplot(
         s,
-        bins=50,
-        kde=True,
+        bins=bins,          # <- was 50
+        kde=use_kde,        # <- was True
         kde_kws={"cut": 0},
         stat="count",
         color="#2b5c8f",
@@ -53,9 +60,13 @@ for i, col in enumerate(num_cols):
         linewidth=0.5,
         ax=ax_hist,
     )
+        
+    
 
-    ax_hist.set_yscale("log")
-    ax_hist.set_ylim(0.8, len(s) * 2.5)
+    log = (tag == "raw")
+    ax_hist.set_yscale("log" if log else "linear")
+    if log:
+        ax_hist.set_ylim(0.8, len(s) * 2.5)
     ax_hist.set_xlabel("")
 
     med = s.median()
@@ -64,12 +75,12 @@ for i, col in enumerate(num_cols):
     ax_hist.axvline(s.max(), color="#7570b3", linestyle=":", linewidth=1.2, label=f"Max: {s.max():.1f}")
 
     ax_hist.set_title(
-        f"{names[col]} ({units[col]}) — {label} (n={len(s):,})",
+        f"{title_name} ({units[col]}) — {label} (n={len(s):,})",
         fontsize=10.5,
         fontweight="bold",
         loc="left",
     )
-    ax_hist.set_ylabel("Count (log scale)", fontsize=8.5)
+    ax_hist.set_ylabel("Count (log scale)" if log else "Count", fontsize=8.5)
     ax_hist.legend(fontsize=8, loc="upper right", frameon=True)
     plt.setp(ax_hist.get_xticklabels(), visible=False)
 
@@ -81,7 +92,7 @@ for i, col in enumerate(num_cols):
         fliersize=3.5,
         flierprops=dict(marker="o", markerfacecolor="#d95f02", markeredgecolor="none", alpha=0.75),
     )
-    ax_box.set_xlabel(f"{names[col]} ({units[col]})  |  Range: [{s.min():.1f}, {s.max():.1f}]", fontsize=9)
+    ax_box.set_xlabel(f"{title_name} ({units[col]})  |  Range: [{s.min():.1f}, {s.max():.1f}]", fontsize=9)
     ax_box.set_yticks([])
 
 ax_empty = fig.add_subplot(outer_grid[7])

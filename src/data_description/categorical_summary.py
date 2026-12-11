@@ -16,13 +16,13 @@ import unicodedata
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-
+from matplotlib.ticker import FuncFormatter
 from load_data import ROOT, FIG_DIR, load_dataset, tag_for
 
 DEFAULT_FILES = ["UCMF(5).xls", "data/UCMF_cleaned.csv", "data/UCMF_final.csv"]
 TARGET = "normal_x_anormal"
 BLUE, ORANGE, GREY = "#2b5c8f", "#d95f02", "#9e9e9e"
-
+STAGE_NAMES = {"raw": "Raw", "UCMF_cleaned": "After initial cleaning", "UCMF_final": "Final"}
 CAT_COLS = ["sexo", "normal_x_anormal", "pulsos", "b2", "sopro", "ppa",
             "convenio", "motivo_1", "motivo_2", "hda_1", "hda_2"]
 
@@ -169,6 +169,7 @@ print(balance.to_string())
 # Figure: counts per file
 sns.set_theme(style="whitegrid", context="notebook")
 fig, ax = plt.subplots(figsize=(9, 5))
+ymax = balance["rows"].max()
 for i, (tag, r) in enumerate(balance.iterrows()):
     bottom = 0
     for label, color in [("NORMAL", BLUE), ("ANORMAL", ORANGE), ("missing", GREY)]:
@@ -176,14 +177,18 @@ for i, (tag, r) in enumerate(balance.iterrows()):
                label=label if i == 0 else None)
         if r[label] > 0:
             pct = f"\n({r[label + '_%']}%)" if label != "missing" else ""
-            ax.text(i, bottom + r[label] / 2, f"{int(r[label]):,}{pct}", ha="center", va="center",
-                    color="white", fontsize=9, fontweight="bold")
-        bottom += r[label]
+            text = f"{int(r[label]):,}{pct}"
+            if r[label] >= 0.05 * ymax:      # big enough: label inside
+                ax.text(i, bottom + r[label] / 2, text, ha="center", va="center",
+                        color="white", fontsize=9, fontweight="bold")
+            else:                            # thin segment: label above the bar
+                ax.text(i, bottom + r[label] + 0.01 * ymax, f"{text} missing",
+                        ha="center", va="bottom", color="white", fontsize=9)
+ax.set_ylim(0, ymax * 1.08)
+ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
 ax.set_xticks(range(len(balance)))
-ax.set_xticklabels(balance.index)
+ax.set_xticklabels([STAGE_NAMES.get(tag, tag) for tag in balance.index], rotation=0, fontsize=10)
 ax.set_ylabel("Rows")
-ax.set_title("Target distribution (NORMAL x ANORMAL) before and after cleaning",
-             fontsize=12, fontweight="bold", loc="left")
 ax.legend(frameon=True, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3)
 os.makedirs(FIG_DIR, exist_ok=True)
 fig_path = os.path.join(FIG_DIR, "target_distribution.png")

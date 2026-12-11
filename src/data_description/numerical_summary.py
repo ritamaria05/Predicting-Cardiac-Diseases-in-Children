@@ -13,6 +13,7 @@ import os
 import sys
 import pandas as pd
 
+
 from load_data import ROOT, load_dataset, tag_for
 
 DEFAULT_FILES = ["UCMF(5).xls", "data/UCMF_cleaned.csv", "data/UCMF_final.csv"]
@@ -42,6 +43,9 @@ def summarise(df, col, low, high):
     s = pd.to_numeric(original, errors="coerce")
     n = int(s.count())
     out = int(((s < low) | (s > high)).sum())
+    q1, q3 = s.quantile(0.25), s.quantile(0.75)
+    iqr = q3 - q1
+    iqr_out = int(((s < q1 - 1.5 * iqr) | (s > q3 + 1.5 * iqr)).sum())
     return {
         "rows": len(df),
         "n": n,
@@ -52,6 +56,8 @@ def summarise(df, col, low, high):
         "mean": s.mean(), "std": s.std(), "skew": s.skew(),
         "zeros": int((s == 0).sum()), "negatives": int((s < 0).sum()),
         "out_of_range": out, "out_%": round(out / n * 100, 2) if n else 0.0,
+        "iqr_out": iqr_out, "iqr_out_%": round(iqr_out / n * 100, 2) if n else 0.0,
+        "iqr": iqr
     }
 
 
