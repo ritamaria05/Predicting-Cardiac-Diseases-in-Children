@@ -96,7 +96,38 @@
     \field{sortinithash}{D}
     \field{title}{CDC Growth Charts for the United States: Methods and Development}
     \verb{url}
-    \verb https://www.cdc.gov/nchs/data/series/sr_11/sr11_246.pdf
+    \verb https://www.cdc.gov/growth-chart-training/hcp/overview/features-and-d
+    \verb ata.html
+    \endverb
+  \endentry
+
+  \entry{cdc_sas}{online}{}{}
+    \name{author}{2}{}{%
+      {{hash=fDCC}{%
+         prefix={for},
+         prefixi={f\bibinitperiod},
+         family={Disease\bibnamedelima Control},
+         familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+         given={Centers},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={(CDC)},
+         familyi={C\bibinitperiod},
+         given={Prevention},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DCCfCP1}
+    \strng{fullhash}{DCCfCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{SAS Program for CDC Growth Charts}
+    \verb{url}
+    \verb https://www.cdc.gov/growth-chart-training/hcp/computer-programs/sas.h
+    \verb tml
     \endverb
   \endentry
 
@@ -329,6 +360,28 @@
     \field{title}{Child Growth Standards}
     \verb{url}
     \verb https://www.who.int/tools/child-growth-standards/standards
+    \endverb
+  \endentry
+
+  \entry{who_sas}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=WWHO}{%
+         family={(WHO)},
+         familyi={W\bibinitperiod},
+         given={World Health\bibnamedelima Organization},
+         giveni={W\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WWHO1}
+    \strng{fullhash}{WWHO1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{title}{SAS Program for WHO Growth Charts}
+    \verb{url}
+    \verb https://www.cdc.gov/growth-chart-training/hcp/computer-programs/sas-w
+    \verb ho.html
     \endverb
   \endentry
 \enddatalist

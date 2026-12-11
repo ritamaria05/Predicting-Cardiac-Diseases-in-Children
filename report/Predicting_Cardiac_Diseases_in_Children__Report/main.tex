@@ -21,12 +21,9 @@
 \addbibresource{refs.bib}
 \DeclareBibliographyCategory{Other References}
 \addtocategory{Other References}{guinness_teen_height}
-\usepackage{tikz,tkz-tab}
 \usepackage{booktabs}
-\usepackage{imakeidx}
 \usepackage{hyperref}
 \usepackage{csquotes}
-\makeindex[columns=3, title=Alphabetical Index, intoc]
 
 % Meta content 
 \title{
@@ -268,6 +265,15 @@ These steps are described in detail in Section 3.
 \section{Preprocessed data}
 After the initial analysis and understanding of the data, we cleaned and transformed it. 
 \subsection{Data Cleaning}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{cleaning_strategies/cleaning_pipeline_h.png}
+    \caption{Data cleaning pipeline, with the number of records after each step and the records removed in each one.}
+    \label{fig:cleaning_pipeline}
+\end{figure}
+
+\subsubsection{Initial Cleaning}
 To simplify the process, we first renamed the variables to snake\_case (lowercase with underscores instead of spaces, e.g., PA SISTOLICA → pa\_sistolica). The mapping is shown in the Appendix. 
 
 Next, we cleaned the visit and birth dates. First, we mapped birth dates to ages when the value was incorrectly placed in that column or misplaced. By extracting those lines, we entered the correct ages into the missing or erroneous cells and removed the birth date values, cleaning two variables at once. After that, we applied manual fixes we identified while checking distinct date formats. Some had an alternative format, and others were inconclusive, leading to their removal. Then, we normalized the remaining dates that didn't need manual intervention. That normalization parsed symbols like backslashes and commas and changed them to ‘/’, and symbols like ‘*’ and ‘?’ and removed them, converted Excel serial numbers to dates (e.g., 39370 $\xrightarrow{}$ 15/10/2007), and changed the dd/mm/yy format to dd/mm/yyyy. It also fixed the two-digit year problem: any date after 2025 is moved back 100 years so it doesn’t appear in the future, which would be inaccurate. Lastly, we recovered dates misplaced in the convenio column as Excel serial numbers. If the birth date was empty and the visit date was equal to or more recent than it, we placed the recovered date in the birth date. If the visit date was empty and the birth date was equal to or older than the visit date, we placed the recovered date in the visit date. We then cleaned the convenio cell (NaN). 
@@ -358,8 +364,81 @@ Unknown age   & 20 & 300 & 10 & 200 & 15 & 320 \\
     \label{fig:heart_rate_limits}
 \end{figure}
 
+After applying the plausibility limits, we checked the relation between systolic and diastolic pressure through the pulse pressure (PP), the difference between the two (equation).
+
+By definition, systolic pressure is the highest and diastolic pressure is the lowest in each cardiac cycle, so PP > 0. Since 99\% of the blood pressure values were recorded in 5 mmHg increments, a common rounding habit in clinical practice, any positive difference between them is at least 5 mmHg. We therefore required DBP <= SBP - 5. 
+
+We also set an upper threshold of 160 mmHg (SBP - DBP <= 160) as a wide safety margin. This is well above the value at which a pulse pressure is considered abnormally wide (100 mmHg) and above any combination allowed by the pediatric reference tables. Even combining the highest 99th percentile of systolic pressure (147 mmHg) with the lowest median diastolic pressure (34 mmHg) gives a PP of 113 mmHg. In practice, this rule removed no records, since the largest pulse pressure in the data was 130 mmHg. 
+
+We also checked heart rate and systolic pressure together using the shock index, SI = FC/SBP, a ratio used to assess hemodynamic instability. Its normal range is about 0.5/0.7, and in children, values above 0.9/1.22, depending on age, already indicate shock. We set a much wider interval, 0.15 <= SI <= 5, to remove only combinations that cannot correspond to a child attending an outpatient visit. When a record failed this check, we set heart rate and blood pressure to null. In practice, the index ranged from 0.13 to 2.13, and the rule removed a single record: a heart rate of 16 bpm together with a normal systolic pressure of 120 mmHg in an 8-year-old child. This value was within the individual heart rate limit but is incompatible with a normal blood pressure, which illustrates why variables must also be checked in combination. We did not use the age-adjusted shock index thresholds (SIPA) for cleaning, since they identify children in shock rather than measurement errors: in our data, 439 of the 9123 children aged 1 to 17 (4.8\%) exceeded the threshold for their age, and removing them would discard exactly the abnormal cases the models need to learn from.
+
+Now that all numerical and date variables are initially cleaned, it is for the categorical variables to be normalized and grouped. We started with convenio by converting each value to uppercase and removing accents, punctuation, and whitespace. Then, using a map of all insurance values, we grouped them into a single insurance group name. One example of this is REAL SAUDE, which had values like REAL S, REAL, S REAL, REALS, and RELA SAUDE. The missing values were renamed to DESCONHECIDO for clarity. Numerical values were set to missing.
+
+Other categorical variables, such as pulsos, ppa, b2, sexo, sopro, and normal\_x\_anormal, only needed normalization and simple mapping.
+
+The remaining categories (hda1 and hda2, motivo1 and motivo2) needed specific rules for missing values. Starting with hda, after normalization:
+\begin{itemize}
+    \item If hda2 is missing, and hda1 is non-null, hda2 turns into NENHUM;
+    \item If hda1 is missing, and hda2 is non-null, hda2 is promoted to hda1, and hda2 turns into NENHUM;
+    \item If hda1 is Assintomático, but hda2 has an actual symptom, hda2 is promoted to hda1, and hda2 turns into NENHUM, due to contradiction;
+    \item If hda2 is Assintomático, but hda1 has an actual symptom, hda2 is turned into NENHUM;
+    \item If hda2 has the same symptom as hda1, hda2 turns into NENHUM;
+    \item If both hda values are missing, we set them to NAO REGISTADO.
+\end{itemize}
+
+For motivo1 and motivo2, we applied similar rules after normalization. 
+
+Then, we removed rows with fewer than 3 non-null fields in the key columns (where DESCONHECIDO and NAO REGISTADO are missing values), 100\% duplicate rows, duplicate rows with the same features but different IDs, and, lastly, the ID column, since it was not useful after cleaning. 
+
+After this first cleaning process, the dataset went from 17873 lines to 16957 lines, with 781 almost-empty rows removed and 135 duplicates removed.
+
+\subsubsection{Split data}
+After the initial cleaning process, records without a label (395) were separated from the labeled ones (16562), since they cannot be used to train or evaluate supervised models. They were not used in the rest of this work, and all subsequent steps were applied only to the labeled records. Most also lack clinical examination data (heart murmur, second heart sound, and pulses are missing in 373), suggesting the visit was not completed or not recorded. Nevertheless, we kept them in a separate file for reference.
+
+\subsubsection{BIV analysis}
+Using only the labeled records, we analyzed reference growth curves for children by calculating percentiles and z-scores to identify biologically implausible values for each child’s weight, height, BMI, etc. For children aged 2 to 20 years, we used the CDC 2000 growth charts, developed by the US National Center for Health Statistics and also the basis of the growth curves adopted by the Portuguese Directorate-General of Health (DGS). For children under 2 years, we used the WHO Child Growth Standards, as recommended by the CDC for this age group. 
+
+Percentiles are the most commonly used clinical indicator to assess child and adolescent growth patterns. Percentiles show a person's position by indicating what percentage of the reference population the person equals or exceeds. Percentile curves indicate how a child compares to other children of the same sex and age from the growth chart reference population. A z-score is a statistical measure indicating how far a given measure is from the mean (or average). Z-scores have direct relationships with percentiles - every z-score has a corresponding percentile. Since weight and BMI are skewed, the growth charts compute z-scores with the LMS method, which corrects for this skewness. At the extremes, however, this method compresses the scale, so very high values receive z-scores that do not look extreme. For this reason, the CDC flags outliers with a modified z-score, which measures the distance from the median in units of half the distance between the median and the value at z = 2.
+
+The CDC provides SAS programs and reference files for both its charts (2 to 20 years) and WHO charts (0 to 2 years) that calculate percentiles and z-scores for a child's sex and age for BMI, weight, height, and head circumference, as well as other measurements not needed for this project. We translated them into Python to follow the official method. These programs also flag biologically implausible values (BIV): a BIV is an extreme measurement in growth chart data that falls outside realistic biological limits and is likely due to a data-entry or measurement error. The limits, defined by the WHO and applied by the CDC to the modified z-score, are shown in Table X.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{\textbf{WHO, 0-2 years}} & \multicolumn{2}{c}{\textbf{CDC, 2-20 years}} \\
+ & \multicolumn{2}{c}{(z-score)} & \multicolumn{2}{c}{(modified z-score)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Measure} & \textbf{Low} & \textbf{High} & \textbf{Low} & \textbf{High} \\
+\midrule
+Weight-for-age    & $< -6$ & $\geq 5$ & $< -5$ & $> 8$ \\
+Height-for-age    & $< -6$ & $\geq 6$ & $< -5$ & $> 4$ \\
+Weight-for-height & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
+BMI-for-age       & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut-offs used to flag biologically implausible values (BIVs)~\cite{who_sas, cdc_sas}.}
+\label{tab:biv_limits}
+\end{table}
+
+We automatically removed some records when the cause was clearly an error, while flagging others for manual review because, depending on clinical context, they may be plausible.
+
+Some records couldn’t be scored because age or sex was missing, but we checked them with alternative references (weight-for-length, which does not require age, or both genders) and removed them only if they were implausible in every case. 
+
+With this cleanup, we removed 274 records, leaving a final count of 16288 rows. In addition, 318 records were flagged: 123 were removed automatically, and 186 were reviewed manually (142 removed, 44 kept); 9 of the unscored records were removed. AI aided the manual reviews by summarising the evidence for each case.
+
+The dataset given has a limitation: no gestational age. Because WHO standards assume full-term babies, we carefully analyzed z-scores for very small infants and kept many, assuming this possibility.
+
+\subsubsection{Row cleaning}
+We then applied a row-level cleanup again to remove rows without information (none of age, sex, weight, height, BMI, systolic and diastolic pressure were filled in), with a contradictory target (same child, same visit date, with a different label), and duplicates that weren’t as complete, by keeping the more complete row in that case. This removed 200 records, so the dataset now has 16088 lines. This was done after the BIV analysis because removing rows earlier would shift row positions, and the manual BIV decisions would point to the wrong children.
 
 \subsection{Data Transformation}
+
+\subsubsection{PPA and FC analysis}
+
+\subsubsection{New features}
+
 \section{Basic Description}
 
 \section{Analysis}

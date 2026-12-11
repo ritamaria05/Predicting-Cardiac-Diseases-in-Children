@@ -26,7 +26,6 @@
 \newlabel{fig:raw_categorical}{{3}{6}{Frequency of each category in the categorical variables of the raw data. Missing values are shown in orange}{figure.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Main Changes Needed}{8}{subsection.2.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Preprocessed data}{8}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Data Cleaning}{8}{subsection.3.1}\protected@file@percent }
 \citation{who_growth_standards}
 \abx@aux@cite{0}{who_growth_standards}
 \abx@aux@segm{0}{0}{who_growth_standards}
@@ -42,10 +41,14 @@
 \citation{tiniest_babies}
 \abx@aux@cite{0}{tiniest_babies}
 \abx@aux@segm{0}{0}{tiniest_babies}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Data Cleaning}{9}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Data cleaning pipeline, with the number of records after each step and the records removed in each one.}}{9}{figure.4}\protected@file@percent }
+\newlabel{fig:cleaning_pipeline}{{4}{9}{Data cleaning pipeline, with the number of records after each step and the records removed in each one}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.1}Initial Cleaning}{9}{subsubsection.3.1.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Plausibility limits for weight and height by age group. When the age is unknown, the widest limits are used.}}{10}{table.3}\protected@file@percent }
 \newlabel{tab:limits_weight_height}{{3}{10}{Plausibility limits for weight and height by age group. When the age is unknown, the widest limits are used}{table.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Weight and height in the raw data, coloured by the outcome of the plausibility check. Records whose age was discarded lie on the normal weight–height curve, indicating that the age, not the measurements, was wrong. Records with zero or missing weight or height (4,836) are not shown.}}{10}{figure.4}\protected@file@percent }
-\newlabel{fig:weight_height_plausibility}{{4}{10}{Weight and height in the raw data, coloured by the outcome of the plausibility check. Records whose age was discarded lie on the normal weight–height curve, indicating that the age, not the measurements, was wrong. Records with zero or missing weight or height (4,836) are not shown}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Weight and height in the raw data, coloured by the outcome of the plausibility check. Records whose age was discarded lie on the normal weight–height curve, indicating that the age, not the measurements, was wrong. Records with zero or missing weight or height (4,836) are not shown.}}{10}{figure.5}\protected@file@percent }
+\newlabel{fig:weight_height_plausibility}{{5}{10}{Weight and height in the raw data, coloured by the outcome of the plausibility check. Records whose age was discarded lie on the normal weight–height curve, indicating that the age, not the measurements, was wrong. Records with zero or missing weight or height (4,836) are not shown}{figure.5}{}}
 \citation{guyton2016}
 \abx@aux@cite{0}{guyton2016}
 \abx@aux@segm{0}{0}{guyton2016}
@@ -67,38 +70,55 @@
 \citation{macdougall1985}
 \abx@aux@cite{0}{macdougall1985}
 \abx@aux@segm{0}{0}{macdougall1985}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Plausibility limits for blood pressure and heart rate by age group. When the age is unknown, the widest limits are used. Each age group includes its lower bound and excludes its upper bound.}}{11}{table.4}\protected@file@percent }
-\newlabel{tab:limits_bp_hr}{{4}{11}{Plausibility limits for blood pressure and heart rate by age group. When the age is unknown, the widest limits are used. Each age group includes its lower bound and excludes its upper bound}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Plausibility limits for blood pressure and heart rate by age group. When the age is unknown, the widest limits are used. Each age group includes its lower bound and excludes its upper bound.}}{12}{table.4}\protected@file@percent }
+\newlabel{tab:limits_bp_hr}{{4}{12}{Plausibility limits for blood pressure and heart rate by age group. When the age is unknown, the widest limits are used. Each age group includes its lower bound and excludes its upper bound}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Raw heart rate values (log scales) with the clinical and physiological references used to set the limits. Values outside the age-specific limits are shown in orange. No value lies between the upper limit and the fastest heart rate ever reported.}}{12}{figure.6}\protected@file@percent }
+\newlabel{fig:heart_rate_limits}{{6}{12}{Raw heart rate values (log scales) with the clinical and physiological references used to set the limits. Values outside the age-specific limits are shown in orange. No value lies between the upper limit and the fastest heart rate ever reported}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.2}Split data}{13}{subsubsection.3.1.2}\protected@file@percent }
+\citation{who_sas}
+\abx@aux@cite{0}{who_sas}
+\abx@aux@segm{0}{0}{who_sas}
+\citation{cdc_sas}
+\abx@aux@cite{0}{cdc_sas}
+\abx@aux@segm{0}{0}{cdc_sas}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.3}BIV analysis}{14}{subsubsection.3.1.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Cut-offs used to flag biologically implausible values (BIVs)~\blx@tocontentsinit {0}\cite {who_sas, cdc_sas}.}}{14}{table.5}\protected@file@percent }
+\newlabel{tab:biv_limits}{{5}{14}{Cut-offs used to flag biologically implausible values (BIVs)~\cite {who_sas, cdc_sas}}{table.5}{}}
 \citation{guinness_teen_height}
 \abx@aux@cite{0}{guinness_teen_height}
 \abx@aux@segm{0}{0}{guinness_teen_height}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Raw heart rate values (log scales) with the clinical and physiological references used to set the limits. Values outside the age-specific limits are shown in orange. No value lies between the upper limit and the fastest heart rate ever reported.}}{12}{figure.5}\protected@file@percent }
-\newlabel{fig:heart_rate_limits}{{5}{12}{Raw heart rate values (log scales) with the clinical and physiological references used to set the limits. Values outside the age-specific limits are shown in orange. No value lies between the upper limit and the fastest heart rate ever reported}{figure.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Data Transformation}{12}{subsection.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Basic Description}{12}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Analysis}{12}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Bivariate Analysis}{12}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Multivariate Analysis}{12}{subsection.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Predictive Models}{12}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Comparison}{12}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Main Conclusions}{12}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Bibliography}{12}{section.7}\protected@file@percent }
-\abx@aux@number{12}{blood_pressure_percentiles}{0}{nty/global//global/global/global}{1}
-\abx@aux@number{13}{chhabra2012}{0}{nty/global//global/global/global}{2}
-\abx@aux@number{14}{cdc}{0}{nty/global//global/global/global}{3}
-\abx@aux@number{15}{pews_elht}{0}{nty/global//global/global/global}{4}
-\abx@aux@number{16}{guinness_shortest}{0}{nty/global//global/global/global}{5}
-\abx@aux@number{17}{guinness_tallest}{0}{nty/global//global/global/global}{6}
-\abx@aux@number{19}{philips_monitor}{0}{nty/global//global/global/global}{7}
-\abx@aux@number{20}{macdougall1985}{0}{nty/global//global/global/global}{8}
-\abx@aux@number{21}{rch_svt}{0}{nty/global//global/global/global}{9}
-\abx@aux@number{22}{tiniest_babies}{0}{nty/global//global/global/global}{10}
-\abx@aux@number{23}{who_growth_standards}{0}{nty/global//global/global/global}{11}
-\abx@aux@number{24}{guinness_teen_height}{0}{nty/global//global/global/global}{12}
-\abx@aux@read@bbl@mdfivesum{2469EFB2B1C50518C0198495F0FC18B9}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.4}Row cleaning}{15}{subsubsection.3.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Data Transformation}{15}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.1}PPA and FC analysis}{15}{subsubsection.3.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.2}New features}{15}{subsubsection.3.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Basic Description}{15}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Analysis}{15}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Bivariate Analysis}{15}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Multivariate Analysis}{15}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Predictive Models}{15}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Comparison}{15}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Main Conclusions}{15}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Bibliography}{15}{section.7}\protected@file@percent }
+\abx@aux@number{14}{blood_pressure_percentiles}{0}{nty/global//global/global/global}{1}
+\abx@aux@number{15}{chhabra2012}{0}{nty/global//global/global/global}{2}
+\abx@aux@number{16}{cdc}{0}{nty/global//global/global/global}{3}
+\abx@aux@number{17}{cdc_sas}{0}{nty/global//global/global/global}{4}
+\abx@aux@number{18}{pews_elht}{0}{nty/global//global/global/global}{5}
+\abx@aux@number{19}{guinness_shortest}{0}{nty/global//global/global/global}{6}
+\abx@aux@number{20}{guinness_tallest}{0}{nty/global//global/global/global}{7}
+\abx@aux@number{21}{guyton2016}{0}{nty/global//global/global/global}{8}
+\abx@aux@number{22}{philips_monitor}{0}{nty/global//global/global/global}{9}
+\abx@aux@number{23}{macdougall1985}{0}{nty/global//global/global/global}{10}
+\abx@aux@number{24}{rch_svt}{0}{nty/global//global/global/global}{11}
+\abx@aux@number{25}{tiniest_babies}{0}{nty/global//global/global/global}{12}
+\abx@aux@number{26}{who_growth_standards}{0}{nty/global//global/global/global}{13}
+\abx@aux@number{27}{who_sas}{0}{nty/global//global/global/global}{14}
+\abx@aux@number{28}{guinness_teen_height}{0}{nty/global//global/global/global}{15}
+\abx@aux@read@bbl@mdfivesum{8082BF8049AB8E816DB2452CB28880E8}
 \abx@aux@defaultrefcontext{0}{blood_pressure_percentiles}{nty/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{chhabra2012}{nty/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{cdc}{nty/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{cdc_sas}{nty/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{pews_elht}{nty/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{guinness_shortest}{nty/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{guinness_tallest}{nty/global//global/global/global}
@@ -108,10 +128,12 @@
 \abx@aux@defaultrefcontext{0}{rch_svt}{nty/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{tiniest_babies}{nty/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{who_growth_standards}{nty/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{who_sas}{nty/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{guinness_teen_height}{nty/global//global/global/global}
 \abx@aux@defaultlabelprefix{0}{blood_pressure_percentiles}{}
 \abx@aux@defaultlabelprefix{0}{chhabra2012}{}
 \abx@aux@defaultlabelprefix{0}{cdc}{}
+\abx@aux@defaultlabelprefix{0}{cdc_sas}{}
 \abx@aux@defaultlabelprefix{0}{pews_elht}{}
 \abx@aux@defaultlabelprefix{0}{guinness_shortest}{}
 \abx@aux@defaultlabelprefix{0}{guinness_tallest}{}
@@ -121,5 +143,6 @@
 \abx@aux@defaultlabelprefix{0}{rch_svt}{}
 \abx@aux@defaultlabelprefix{0}{tiniest_babies}{}
 \abx@aux@defaultlabelprefix{0}{who_growth_standards}{}
+\abx@aux@defaultlabelprefix{0}{who_sas}{}
 \abx@aux@defaultlabelprefix{0}{guinness_teen_height}{}
-\gdef \@abspage@last{14}
+\gdef \@abspage@last{17}
