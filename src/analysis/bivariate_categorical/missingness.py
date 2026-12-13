@@ -108,8 +108,10 @@ def main():
     out_csv = os.path.join(ROOT, "results", "bivariate_categorical", "missingness_analysis.csv")
     res.to_csv(out_csv, index=False)
 
-    # ---- Dumbbell plot: ANORMAL rate when present vs. missing (for features with >= 1% missing) ----
-    plot_df = res.loc[res["missing_%"] >= 1.0].sort_values("v_target", ascending=True)
+        # ---- Dumbbell plot: ANORMAL rate when present vs. missing (for features with >= 1% missing) ----
+    EXCLUDE_PLOT = {"ppa", "motivo_1"}   # same missing rows as bp_cat / motivo2_grupo
+    plot_df = (res.loc[(res["missing_%"] >= 1.0) & ~res["variable"].isin(EXCLUDE_PLOT)]
+                  .sort_values("v_target", ascending=True))
     if len(plot_df):
         sns.set_theme(style="whitegrid", context="notebook")
         fig, ax = plt.subplots(figsize=(10, max(4.5, 0.45 * len(plot_df))))
@@ -120,15 +122,17 @@ def main():
         ax.scatter(plot_df["abnormal_rate_present_%"], y, color=BLUE, s=65, label="Present", zorder=2)
         ax.scatter(plot_df["abnormal_rate_missing_%"], y, color=ORANGE, s=65, label="Missing", zorder=2)
 
-        labels = [
-            f"{r['variable']} ({r['missing_%']:.1f}% miss | V={r['v_target']:.2f})"
-            for _, r in plot_df.iterrows()
-        ]
         ax.set_yticks(y)
-        ax.set_yticklabels(labels, fontsize=9.5)
-        ax.set_xlabel("ANORMAL diagnosis rate (%)")
-        ax.set_title("Is missingness informative? ANORMAL rate when variable is Present vs. Missing",
-                     fontsize=11.5, fontweight="bold", loc="left")
+        ax.set_yticklabels([f"{r['variable']} ({r['missing_%']:.1f}% missing)"
+                            for _, r in plot_df.iterrows()], fontsize=9.5)
+
+        # right side: association of missingness with the target and with age
+        for yi, (_, r) in zip(y, plot_df.iterrows()):
+            v_age = f"{r['v_age_group']:.2f}" if pd.notna(r["v_age_group"]) else "  –  "
+            ax.text(1.01, yi, f"V target {r['v_target']:.2f} | V age {v_age}",
+                    transform=ax.get_yaxis_transform(), va="center", fontsize=8.5, color="#4d4d4d")
+
+        ax.set_xlabel("ANORMAL rate (%)")
         ax.legend(frameon=True, loc="lower right")
         fig.tight_layout()
 

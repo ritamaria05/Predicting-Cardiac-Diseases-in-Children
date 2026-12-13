@@ -151,6 +151,26 @@
     \field{year}{2017}
   \endentry
 
+  \entry{auc_google}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=G}{%
+         family={Google},
+         familyi={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{G1}
+    \strng{fullhash}{G1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{title}{Classification: ROC and AUC}
+    \verb{url}
+    \verb https://developers.google.com/machine-learning/crash-course/classific
+    \verb ation/roc-and-auc
+    \endverb
+  \endentry
+
   \entry{guinness_shortest}{online}{}{}
     \name{author}{1}{}{%
       {{hash=G}{%
@@ -158,8 +178,8 @@
          familyi={G\bibinitperiod},
       }}%
     }
-    \strng{namehash}{G1}
-    \strng{fullhash}{G1}
+    \strng{namehash}{G2}
+    \strng{fullhash}{G2}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
     \field{sortinit}{G}
@@ -178,8 +198,8 @@
          familyi={G\bibinitperiod},
       }}%
     }
-    \strng{namehash}{G1}
-    \strng{fullhash}{G1}
+    \strng{namehash}{G2}
+    \strng{fullhash}{G2}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
     \field{sortinit}{G}
@@ -198,8 +218,8 @@
          familyi={G\bibinitperiod},
       }}%
     }
-    \strng{namehash}{G1}
-    \strng{fullhash}{G1}
+    \strng{namehash}{G2}
+    \strng{fullhash}{G2}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
     \field{sortinit}{G}

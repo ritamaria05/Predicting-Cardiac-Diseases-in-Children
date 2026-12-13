@@ -104,8 +104,6 @@ def main():
         ax.set_ylabel("")
     for ax in list(axes.flat)[len(cols):]:
         ax.axis("off")
-    fig.suptitle("Numerical variables by class: AUC > 0.5 means ANORMAL children have higher values",
-                 fontsize=13, fontweight="bold", y=1.0)
     fig.tight_layout()
     out = os.path.join(ROOT, "figures", "bivariate_categorical", "numerical_vs_target.png")
     os.makedirs(os.path.dirname(out), exist_ok=True)

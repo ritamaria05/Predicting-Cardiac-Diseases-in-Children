@@ -21,7 +21,7 @@ VARIABLES = ["normal_x_anormal", "sexo", "age_group", "growth_ref",
 STRUCTURAL = {frozenset(p) for p in [
     ("hda_1", "sintomas"), ("hda_2", "sintomas"), ("hda_1", "hda_2"),
     ("ppa", "bp_cat"), ("age_group", "growth_ref"),
-    ("age_group", "ppa"), ("age_group", "bp_cat"), ("sexo", "ppa"), ("sexo", "bp_cat"),
+    ("age_group", "ppa"), ("age_group", "bp_cat"), ("sexo", "ppa"), ("sexo", "bp_cat"), ("motivo_1", "motivo2_grupo")
 ]}
 
 BLUE_CMAP = sns.light_palette("#2b5c8f", as_cmap=True)
@@ -89,9 +89,6 @@ def main():
     sns.heatmap(mat, mask=mask, cmap=BLUE_CMAP, vmin=0, vmax=1, annot=labels.values, fmt="",
                 annot_kws={"fontsize": 8}, linewidths=0.5, linecolor="white",
                 cbar_kws={"label": "Cramér's V (bias-corrected)", "shrink": 0.7}, ax=ax)
-    ax.set_title("Association between categorical variables (Cramér's V)\n"
-                 "* associated by construction (derived variables), not interpreted",
-                 fontsize=12.5, fontweight="bold", loc="left")
     plt.xticks(rotation=45, ha="right")
     plt.yticks(rotation=0)
     fig.tight_layout()

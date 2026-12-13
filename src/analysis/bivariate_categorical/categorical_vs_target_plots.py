@@ -74,8 +74,6 @@ def main():
 
     handles, labels = axes.flat[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper right", ncol=2, frameon=True)
-    fig.suptitle("Abnormal rate by category: strongest categorical variables vs target",
-                 fontsize=13.5, fontweight="bold", y=1.0)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
 
     os.makedirs(os.path.join(ROOT, "figures", "bivariate_categorical"), exist_ok=True)

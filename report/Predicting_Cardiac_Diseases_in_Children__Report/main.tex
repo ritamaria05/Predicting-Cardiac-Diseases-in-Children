@@ -20,7 +20,7 @@
 \usepackage[backend=bibtex, defernumbers=true]{biblatex}
 \addbibresource{refs.bib}
 \DeclareBibliographyCategory{Other References}
-\addtocategory{Other References}{guinness_teen_height}
+\addtocategory{Other References}{guinness_teen_height, auc_google}
 \usepackage{booktabs}
 \usepackage{hyperref}
 \usepackage{csquotes}
@@ -203,7 +203,7 @@ The histograms presented below use a logarithmic scale on the vertical axis. Bec
     \label{fig:raw_numerical}
 \end{figure}
 % description of the plots %
-The plots in Figure~\ref{fig:raw_numerical} and the statistics in Table~\ref{tab:raw_summary} reveal several values that are physically impossible for children aged 0 to 19. IDADE contains 122 negative values, as well as ages above 19 ($\geq 20$), while Peso has a minimum of -40kg. Extremely high values also appear in IMC (up to 848kg/m2), PA SISTOLICA (700 and 900 mmHg), and FC (up to 9288 bpm), which are most likely typing errors. 
+The plots in Figure~\ref{fig:raw_numerical} and the statistics in Table~\ref{tab:raw_summary} reveal several values that are physically impossible for children aged 0 to 19. IDADE contains 122 negative values, as well as ages above 19 ($\geq 20$), while Peso has a minimum of -40kg. Extremely high values also appear in IMC (up to 848kg/m2), PA SISTOLICA (700 and 990 mmHg), and FC (up to 9288 bpm), which are most likely typing errors. 
 
 We concluded that zeros have been used to record missing measurements. Altura contains 4460 zeros, and Peso contains 2609, so zero is the most frequent value (mode) in both variables. That said, the real proportion of missing data is higher than the number of recorded empty cells. 
 
@@ -284,7 +284,7 @@ $$idade_{calc}=\frac{atendimento-data\_nascimento(days)}{365.25}$$
 
 When the calculated age was between 0 and 20 years, we used it. When it was negative, meaning the visit occurred before birth, we considered the dates unreliable and set the age to missing. When we could not calculate the age because one of the dates was missing, or when it was above 20 years, we kept the recorded age if it was between 0 and 20 years. Otherwise, we set the age to NaN. Finally, we created an auxiliary variable, idade\_origem, indicating whether each age was calculated, taken from the original data, or missing.
 
-After that, we cleaned the numerical measurements: weight, height, IMC, blood pressure (systolic and diastolic), and heart rate. First, we checked each variable against plausibility limits defined for each age group (Table~\ref{fig:weight_height_plausibility} and ~\ref{fig:heart_rate_limits}). These limits are deliberately large: they are not meant to identify abnormal values clinically, which would remove exactly the patients the models need to learn from, but only to discard values that cannot correspond to a real measurement. We set the limits conservatively and then verified them against independent references, as described below. We applied stricter checks in later steps: checking consistency between related variables and identifying implausible growth measurements using z-scores. 
+After that, we cleaned the numerical measurements: weight, height, IMC, blood pressure (systolic and diastolic), and heart rate. First, we checked each variable against plausibility limits defined for each age group (Table~\ref{tab:weight_height_plausibility} and ~\ref{fig:heart_rate_limits}). These limits are deliberately large: they are not meant to identify abnormal values clinically, which would remove exactly the patients the models need to learn from, but only to discard values that cannot correspond to a real measurement. We set the limits conservatively and then verified them against independent references, as described below. We applied stricter checks in later steps: checking consistency between related variables and identifying implausible growth measurements using z-scores. 
 
 Every limit lies at least 4, and in almost all cases more than 5, standard deviations from the median of the WHO (0 to 2 years) and CDC (2 to 20 years) growth references~\cite{who_growth_standards}~\cite{cdc}, for all ages within the group and for both sexes. At the extremes, the limits also agree with the documented limits of the human body: the maximum height (273 cm) is just above the tallest person ever reliably measured (272 cm)~\cite{guinness_tallest}, the minimum height (54 cm) is the smallest adult height ever recorded (54.6 cm)~\cite{guinness_shortest}, while the minimum newborn weight and length (0.4 kg and 25 cm) exclude only a handful of record cases of extremely premature babies (0.2 kg and 23 cm), which are very unlikely in an outpatient cardiology clinic~\cite{tiniest_babies}.
 
@@ -364,7 +364,7 @@ Unknown age   & 20 & 300 & 10 & 200 & 15 & 320 \\
     \label{fig:heart_rate_limits}
 \end{figure}
 
-After applying the plausibility limits, we checked the relation between systolic and diastolic pressure through the pulse pressure (PP), the difference between the two (equation).
+After applying the plausibility limits on Table~\ref{tab:limits_bp_hr}, we checked the relation between systolic and diastolic pressure through the pulse pressure (PP), the difference between the two (equation).
 
 By definition, systolic pressure is the highest and diastolic pressure is the lowest in each cardiac cycle, so PP > 0. Since 99\% of the blood pressure values were recorded in 5 mmHg increments, a common rounding habit in clinical practice, any positive difference between them is at least 5 mmHg. We therefore required DBP <= SBP - 5. 
 
@@ -468,21 +468,20 @@ The final dataset, used for analyses and models that follow, keeps 16088 records
 
 \subsubsection{Normalization and Standardization}
 Normalization, missing-value imputation, and encoding were applied not to the dataset itself, but within each model’s pipeline. Missing numerical values were replaced with the training-set median, with an additional missingness indicator, and missing categorical values were assigned their own category; categorical variables were then one-hot encoded\footnote{One-hot encoding turns a categorical variable into several binary columns, one per category, so that models that only work with numbers can use it.}. Numerical variables were standardized (equation), only for the methods that depend on distances or coefficients. Standardization was preferred to min-max normalization because, even after cleaning, some variables keep extreme but plausible values, which would compress the remaining values into a narrow interval. In addition, z-scores are already standardized.
-
+\newpage
 \section{Basic Description}
-\begin{figure}[H]
+\begin{figure}[p]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/numerical_preliminary_analysis_UCMF_analysis.png}
-    \caption{Numerical analysis on the final dataset.}
-    \label{fig:final_numerical_analysis}
+    \caption{Numerical analysis on the final dataset.\label{fig:final_numerical_analysis}}
 \end{figure}
-\begin{figure}[H]
+\begin{figure}[p]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/categorical_cleaned_UCMF_analysis.png}
     \caption{Categorical analysis of the cleaned, original variables on the final dataset.}
     \label{fig:final_cat_cleaned_analysis}
 \end{figure}
-\begin{figure}[H]
+\begin{figure}[p]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/categorical_new_variables_UCMF_analysis.png}
     \caption{Categorical analysis of the new features created on the final dataset.}
@@ -530,6 +529,8 @@ hda\_2   & 96.4 & 25.0 & 8   & 8  \\
 \label{tab:cat_summary}
 \end{table}
 
+Table X summarises the categorical variables. After cleaning, every value belongs to a fixed set of labels. The largest reduction is in the health insurer (convenio), whose 439 different spellings correspond to 61 insurer companies. The percentage of missing values decreases in most variables, mainly because nearly empty records were removed. Two exceptions need attention: In hda\_2 and motivo\_2, a blank field was recoded as NENHUM when the main field was filled in, so the lower missing rate reflects this interpretation and not recovered information. In sexo, the missing rate increases because 1417 records labeled “Indeterminado” were set to missing. We removed the 1168 records without a target value, and the class proportions remain unchanged (Figure X). 
+
 \begin{table}[H]
 \centering
 \small
@@ -552,14 +553,63 @@ fc (bpm)             & 11.5 & 5.3  & 8        & 43   & 9,288  & 300   & 93.8  & 
 \bottomrule
 \end{tabular}
 }
-\caption{Numerical variables before (raw, 17,873 records) and after cleaning (16,088 records).
-$^{a}$ Visits on the day of birth.}
+\caption{Numerical variables before (raw, 17,873 records) and after cleaning (16,088 records).}
 \label{tab:num_summary}
 \end{table}
+
+Table X compares the numerical variables before and after cleaning. The cleaning removed the impossible values that distorted the raw statistics: negative ages and weights, a maximum BMI of $848 kg/m^2$, a systolic pressure of 990 mmHg, and a heart rate of 9288 bpm. As a result, the standard deviation of heart rate fell from 100.4 to 16.9 bpm, and that of BMI from 12.1 to 3.6 $kg/m^2$. The medians and quartiles, in contrast, are practically unchanged: the errors were few but extreme, so they affected the mean, spread, and skewness rather than the center of the distributions. The percentage of missing weights and heights increases after cleaning because 2609 weights and 4460 heights recorded as 0 in the raw data were in fact missing values and are now treated as such. The 159 ages defined as zero that remain correspond to visits on the day of birth. The remaining IQR outliers are plausible values, as explained in the discussion of Figure Y.
+
 
 \section{Analysis}
 
 \subsection{Bivariate Analysis}
+
+Bivariate analysis is a statistical method used to examine the relationship between two variables (often labeled X and Y) to see how they connect, correlate, or influence one another. It helps you spot patterns, associations, or trends. Examples are scatter plots, correlation coefficients, linear regression or box-plots.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/numerical_vs_target.png}
+    \caption[Distribution of numerical variables by target class.]{Distribution of the numerical variables in NORMAL (blue) and ANORMAL (orange) children. Each panel shows the AUC\protect\footnotemark. The value in parentheses is the AUC after adjusting for age (each value compared with the median of children of the same age).}
+    \footnotetext{AUC (Area Under the Curve) is the probability that a randomly chosen ANORMAL child has a higher value than a randomly chosen NORMAL child: 0.5 means no difference, values below 0.5 mean lower values in ANORMAL children, and values above 0.5 mean higher values.}
+    \label{fig:numerical_vs_target}
+\end{figure}
+
+Figure X compares the distribution of each numerical variable between NORMAL and ANORMAL children. We tested the differences using the Mann-Whitney U test and measured their size using AUC. ANORMAL children are younger (AUC = 0.38), which explains their lower weight, height, and BMI: once each value is compared with children of the same age, these differences become negligible (AUC = 0.46/0.47), as they already were for the z-scores. Heart rate is the only variable with an effect beyond age (AUC = 0.64, 0.56 after age adjustment), and blood pressure shows no difference between classes. The numerical variables are, therefore, weak predictors of the target on their own.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/categorical_vs_target.png}
+    \caption{Proportion of ANORMAL children (orange) in each category of the categorical variables most
+associated with the target. The dashed line marks the overall ANORMAL rate among records with that
+variable recorded. Panel titles give the bias-corrected Cramér's V and its strength; categories with
+fewer than 30 records are not shown.}
+    \label{fig:categorical_vs_target}
+\end{figure}
+
+The relationship between categorical variables and the target was measured with the chi-square test and the bias-corrected Cramer's V. Where rare categories violated the test's assumptions (more than 20\% of expected counts below 5), the grouped version of the variable was used. The presence of a murmur is by far the strongest association (V=0.85): 96\% of children with a systolic murmur are ANORMAL, compared with 9\% of those without one. The reasons for referral follow (V=0.34-0.42), with higher abnormal rates for children referred for a murmur or a known heart condition. The second heart sound and the pulses have low V values (0.23 and 0.09), because almost all children are normal for them, yet their rare abnormal categories are highly informative (83-98\% ANORMAL). A low V therefore does not mean an irrelevant variable. Infants under one year are more often ANORMAL (61\%) than adolescents (28\%), consistent with the age effect observed for the numerical variables. Symptoms, sex, blood pressure, and BMI categories show negligible associations. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/categorical_heatmap.png}
+    \caption{Association between pairs of categorical variables (bias-corrected Cramér's V; 0 = no association,
+1 = perfect association). Values marked with * correspond to variables derived from one another and are
+not interpreted. Empty cells are pairs that cannot be computed because the two variables apply to
+different age groups (e.g.\ \texttt{bmi\_cat} and \texttt{whz\_cat}).}
+    \label{fig:categorical_heatmap}
+\end{figure}
+
+Figure X shows the relation between pairs of categorical variables, used to identify redundant predictors. The strongest relationships are structural: growth reference is determined by age; sintomas is a binary summary of hda\_1; ppa and bp\_cat are two classifications of the same blood pressure; and the second reason for referral is a subcategory of the first (V=0.74). Only one variable of each pair should therefore be kept for modeling. Apart from these, the relations are weak: the three physical exam findings (pulses, second heart sound, and murmur) are nearly independent of each other (V<=0.13), so each one contributes distinct information despite the low association of the pulses and the second heart sound with the target.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/categorical_heatmap.png}
+    \caption{Spearman correlation between the numerical variables. Each coefficient is computed on the
+records where both variables are present, so the number of records varies between pairs
+(e.g.\ fewer for blood pressure and for \texttt{whz}, which exists only for young children).}
+    \label{fig:spearman_heatmap}
+\end{figure}
+
+Spearman's correlation was used because the numerical features are skewed and their relationships are monotonic but not always linear. Age, weight, and height are almost perfectly correlated, since all three increase together during childhood and carry nearly the same information. The growth z-scores remove this dependence: their correlation with age is close to zero, confirming that they describe body size relative to children of the same age and sex. Heart rate decreases with age, as expected physiologically, while blood pressure increases with body size, so it is classified by age, sex, and height percentile. BMI-related measures are strongly correlated, so they are redundant. 
 
 \subsection{Multivariate Analysis}
 
@@ -568,7 +618,7 @@ $^{a}$ Visits on the day of birth.}
 \subsection{Comparison}
 
 \section{Discussion and Main Conclusions}
-\nocite{guinness_teen_height}
+\nocite{guinness_teen_height,auc_google}
 \section{Bibliography}
 \printbibliography[notcategory=Other References, heading=subbibliography, title={References}]
 \printbibliography[category=Other References, heading=subbibliography, title={Other references}]
