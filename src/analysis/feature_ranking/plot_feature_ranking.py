@@ -83,7 +83,6 @@ def plot_mi_ranking(perm, h_target):
                color="black", zorder=3)
     ax.set_xlim(0, xmax)
     ax.set_xlabel("Mutual information with the diagnosis (% of the target's uncertainty)")
-    ax.set_title("Mutual information ranking")
     ax.legend(handles=[
         Patch(color=COLOR_INFO, label="Above chance (p < 0.05)"),
         Patch(color=COLOR_NOISE, label="Not distinguishable from chance"),
@@ -112,17 +111,20 @@ def plot_mrmr(with_exam, without_exam):
                   (COLOR_REDUNDANT if v < -0.01 else COLOR_NOISE) for v in s]
         labels = [f"{r}. {v}" for r, v in zip(res["rank"], res["variable"])]
         clipped_barh(ax, labels, s, colors, xmax, fmt=lambda v: f"{v:.2f}")
+        for yi, v in enumerate(s):
+            if v <= xmax:
+                ax.text(v + (0.002 if v >= 0 else -0.002), yi, f"{v:.3f}",
+                        va="center", ha="left" if v >= 0 else "right", fontsize=8)
         ax.axvline(0, color="black", linewidth=0.8)
         ax.set_xlim(xmin, xmax)
         ax.set_title(title)
         ax.set_xlabel("mRMR score (relevance − redundancy, symmetric uncertainty)")
 
-    axes[1].legend(handles=[
+    fig.legend(handles=[
         Patch(color=COLOR_INFO, label="Adds new information"),
         Patch(color=COLOR_NOISE, label="Adds nothing (≈ 0)"),
         Patch(color=COLOR_REDUNDANT, label="Redundant with variables already chosen"),
-    ], loc="lower right", fontsize=9)
-    fig.suptitle("mRMR feature selection (order of selection on the left)")
+    ], loc="lower center", ncol=3, fontsize=9, bbox_to_anchor=(0.5, -0.06))
     fig.tight_layout()
     save(fig, "mrmr_scores.png")
 
@@ -148,7 +150,6 @@ def plot_fc_age(fc_check, df, h_target):
         ax1.text(xi, v, f"{v:.1f}%", ha="center", va="bottom", fontsize=9)
     ax1.set_xticks(x, [names[v] for v in order], fontsize=9)
     ax1.set_ylabel("MI with the diagnosis (% of uncertainty)")
-    ax1.set_title("Does heart rate add information beyond age?")
     ax1.legend(fontsize=9)
 
     # b) direction of the effect: heart rate vs same-age peers, by diagnosis
@@ -165,8 +166,6 @@ def plot_fc_age(fc_check, df, h_target):
     medians = {g: x.median() for g, x in zip(groups, data)}
     diff = medians.get("ANORMAL", np.nan) - medians.get("NORMAL", np.nan)
     p_txt = "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
-    ax2.set_title(f"Median difference (abnormal − normal): {diff:+.1f} bpm, "
-                  f"Mann-Whitney {p_txt}", fontsize=10)
     print(f"medians vs same-age peers: {medians}, difference {diff:+.2f} bpm, {p_txt}")
 
     fig.tight_layout()
@@ -215,7 +214,6 @@ def plot_redundancy(df, categorical_vars, numeric_bins):
                 ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8,
                         color="white" if v > 0.6 * vmax else "black")
     fig.colorbar(im, ax=ax, label="Symmetric uncertainty (0 = independent, 1 = identical)")
-    ax.set_title("Redundancy between variables")
     fig.tight_layout()
     save(fig, "redundancy_heatmap.png")
     m.round(4).to_csv("results/feature_ranking/redundancy_su.csv")

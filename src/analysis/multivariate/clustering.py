@@ -134,7 +134,6 @@ def plot_silhouette(sil_table, k, suffix):
     ax.axvline(k, color="grey", linestyle="--", label=f"chosen k = {k}")
     ax.set_xlabel("Number of clusters (k)")
     ax.set_ylabel("Average silhouette (Gower)")
-    ax.set_title("Choosing the number of clusters")
     ax.legend()
     fig.tight_layout()
     save(fig, f"cluster_{suffix}_silhouette_by_k.png")
@@ -150,7 +149,6 @@ def plot_abnormal(prof, overall, suffix):
         ax.text(i, v + 1, f"{v:.0f}%", ha="center", fontsize=9)
     ax.set_ylabel("% with abnormal diagnosis")
     ax.set_ylim(0, 105)
-    ax.set_title("Diagnosis by cluster (target not used to build the clusters)")
     ax.legend()
     fig.tight_layout()
     save(fig, f"cluster_{suffix}_abnormal_by_cluster.png")
@@ -176,7 +174,7 @@ def plot_profile_heatmap(d, labels, categorical, suffix):
 
     fig, ax = plt.subplots(figsize=(1.3 * table.shape[1] + 4, 0.38 * table.shape[0] + 2))
     lim = np.nanmax(np.abs(table.to_numpy()))
-    im = ax.imshow(table.to_numpy(), cmap="RdBu_r", vmin=-lim, vmax=lim, aspect="auto")
+    im = ax.imshow(table.to_numpy(), cmap="Dark2", vmin=-lim, vmax=lim, aspect="auto")
     ax.set_xticks(range(table.shape[1]), [f"Cluster {c}" for c in table.columns])
     ax.set_yticks(range(table.shape[0]), table.index, fontsize=8)
     for i in range(table.shape[0]):
@@ -210,7 +208,7 @@ def plot_cluster_map(D, labels, medoid_idx, sample, suffix):
     jitter = rng.normal(0, 0.004, coords.shape)
     xy = coords + jitter
     k = len(medoid_idx)
-    cmap = plt.get_cmap("tab10")
+    cmap = plt.get_cmap("Dark2")
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6.5), sharex=True, sharey=True)
 

@@ -58,19 +58,19 @@ def plot_scree(res, fname):
     ax.set_xticks(x, exp.index)
     ax.set_ylabel("% of total variance")
     ax.set_ylim(0, 105)
-    ax.set_title(f"PCA: variance explained\n{res['label']}, n = {res['n']}")
     ax.legend(fontsize=9, loc="center right")
     fig.tight_layout()
     save(fig, fname)
 
 
-def plot_loadings(res, fname):
+def plot_loadings(res, fname, n_show=3):
     """Heatmap of the loadings: which variables make up each component."""
-    L = res["loadings"]
+    L = res["loadings"].iloc[:, :n_show]
+    explained = res["explained"].iloc[:n_show]
     fig, ax = plt.subplots(figsize=(1.1 * L.shape[1] + 3, 0.6 * L.shape[0] + 2))
     im = ax.imshow(L.to_numpy(), cmap="RdBu_r", vmin=-1, vmax=1)
     ax.set_xticks(range(L.shape[1]),
-                  [f"{pc}\n({100 * v:.0f}%)" for pc, v in res["explained"].items()])
+                  [f"{pc}\n({100 * v:.0f}%)" for pc, v in explained.items()])
     ax.set_yticks(range(L.shape[0]), L.index)
     for i in range(L.shape[0]):
         for j in range(L.shape[1]):
@@ -78,7 +78,6 @@ def plot_loadings(res, fname):
             ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=9,
                     color="white" if abs(v) > 0.5 else "black")
     fig.colorbar(im, ax=ax, label="Loading")
-    ax.set_title(f"PCA loadings\n{res['label']}")
     fig.tight_layout()
     save(fig, fname)
 
@@ -127,8 +126,6 @@ def plot_scores(res, fname, pcs=("PC1", "PC2")):
     ex = res["explained"]
     ax.set_xlabel(f"{a} ({100 * ex[a]:.0f}% of variance)")
     ax.set_ylabel(f"{b} ({100 * ex[b]:.0f}% of variance)")
-    ax.set_title(f"Children in PCA space, by diagnosis\n{res['label']}  |  "
-                 "X = group mean, arrows = variable loadings")
     leg = ax.legend(loc="upper right", fontsize=9, markerscale=3)
     for h in leg.legend_handles:
         h.set_alpha(1)

@@ -613,7 +613,91 @@ Spearman's correlation was used because the numerical features are skewed and th
 
 \subsection{Multivariate Analysis}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{multivariate_analysis/mi_ranking.png}
+    \caption{Mutual information between each variable and the target, as a percentage of the target's
+entropy (the maximum information any variable could provide). The black marks show the chance level
+(95th percentile of the mutual information obtained after randomly permuting the target 100 times);
+blue bars are above chance ($p < 0.01$) and grey bars are not. Hatched bars are physical exam findings.
+Missing values of categorical variables are treated as a separate category. The bar for
+\texttt{sopro} (62\%) is cut.}
+    \label{fig:mi_ranking}
+\end{figure}
+
+Mutual information measures how much knowing a variable reduces uncertainty about the target and, unlike correlation, captures non-linear relationships and applies to both numerical and categorical variables. To decide whether a value was meaningful, we compared each MI with the values obtained after randomly permuting the target (Figure X). The murmur alone accounts for 62\% of the target’s uncertainty, far above every other variable. It is followed by the reasons for referral (13\% and 9\%), heart rate (5\%), the second heart sound (4\%), and age (4\%). Blood pressure and the height and BMI z-scores are not distinguishable from chance. Sex is above chance only because of its missing values.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{multivariate_analysis/mrmr_scores.png}
+    \caption{Variables selected by mRMR (minimum redundancy, maximum relevance), with and without the physical
+exam findings. Variables are chosen one at a time; each score is the relevance of the variable to the
+target minus its average redundancy with the variables already selected, both measured by symmetric
+uncertainty. The candidates are the variables whose mutual information with the target was above chance
+(Figure~\ref{fig:mi_ranking}); numerical variables were discretised into quantile bins. The bar for
+\texttt{sopro} (0.62) is cut.}
+    \label{fig:mrmr}
+\end{figure}
+
+Because several variables carry overlapping information, we refined the ranking with mRMR, which selects variables relevant to the target but not redundant with those already chosen (Figure X). With the physical exam findings, only four variables add new information: the murmur, the second heart sound, the main reason for referral, and heart rate. The detailed reason for referral, second in the MI ranking, is selected last because its information is already contained in the main reason and in the murmur. Without exam findings, the detailed reason for referral is the only variable that clearly adds information, and the main reason becomes redundant. A low or negative score does not mean that a variable is useless: the pulses add almost nothing on average, but their rare abnormal values are highly informative.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r lrrr lrrr}
+\toprule
+ & \multicolumn{4}{c}{\textbf{With exam findings}} & \multicolumn{4}{c}{\textbf{Without exam findings}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\# & Variable & LR $\chi^2$ & df & $p$ & Variable & LR $\chi^2$ & df & $p$ \\
+\midrule
+1  & sopro           & 7052.7 & 2 & $<0.001$ & motivo2\_grupo  & 1627.0 & 8 & $<0.001$ \\
+2  & b2              & 253.0  & 5 & $<0.001$ & sintomas        & 114.7  & 2 & $<0.001$ \\
+3  & motivo2\_grupo  & 67.1   & 8 & $<0.001$ & fc              & 65.0   & 1 & $<0.001$ \\
+4  & fc              & 46.2   & 1 & $<0.001$ & convenio\_grupo & 62.9   & 9 & $<0.001$ \\
+5  & convenio\_grupo & 24.3   & 9 & 0.004    & idade           & 25.2   & 1 & $<0.001$ \\
+6  & pulsos          & 24.0   & 4 & $<0.001$ & haz             & 10.8   & 1 & 0.001    \\
+7  & sintomas        & 16.4   & 2 & $<0.001$ & bmiz            & 7.4    & 1 & 0.006    \\
+8  & haz             & 2.5    & 1 & 0.114    & sexo            & 3.3    & 1 & 0.068    \\
+9  & idade           & 1.1    & 1 & 0.290    &                 &        &   &          \\
+10 & sexo            & 0.4    & 1 & 0.509    &                 &        &   &          \\
+11 & bmiz            & 0.4    & 1 & 0.525    &                 &        &   &          \\
+\bottomrule
+\end{tabular}
+\caption{Importance of each variable in the multiple logistic regression, measured by the likelihood-ratio
+test: the increase in deviance when the variable is removed from the model with all the others
+($\chi^2$, with df equal to the number of parameters removed). The models use the 10,969 children with all
+numerical variables recorded; missing values of categorical variables are a separate category.}
+\label{tab:logit_importance}
+\end{table}
+To assess the effect of each variable while accounting for the others, we fitted two multiple logistic regression models, with and without exam findings (Table X). This is an explanatory analysis, rather than predictive performance (evaluated in Section X). We measured the importance of each variable using the likelihood-ratio test, which compares the model with and without that variable. With the exam findings, the murmur is by far the most important variable: a systolic murmur multiplies the odds of an abnormal diagnosis by 359 compared with no murmur. The second heart sound, the reason for referral, and heart rate follow the same selection criteria as mRMR. Heart rate remains significant in both models, confirming that its effect is independent of age and of the other variables. Age, on the other hand, is only significant without the exam findings: once the murmur and the other findings are in the model, age adds no information, so its effect in the reason for referral becomes the dominant variable: children referred for a murmur or a known heart condition have about 10 and 7 times higher odds of an abnormal diagnosis than those referred before surgery. The importance of the symptoms comes mainly from their missing values: children without a recorded history have about half the odds of an abnormal diagnosis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{multivariate_analysis/scores_pca.png}
+    \caption{Children projected onto the first two principal components of the standardised numerical
+variables (7,014 children with all six variables recorded). Points are coloured by diagnosis and the
+crosses mark the mean of each group; arrows show the loading of each variable on the two components.}
+    \label{fig:pca}
+\end{figure}
+
+Principal component analysis (PCA) was applied to the six standardized numerical variables, using the 7014 children with all of them recorded (Figure X). No single component dominates: the first three explain 36\%, 24\% and 16\% of the variance (76\% together). The first component combines blood pressure and age, since older children have higher blood pressure. The second describes body size relative to age (BMI and height z-scores), and the third mainly heart rate. Because the growth z-scores already remove the effect of age, the variables carry fairly independent information and cannot be reduced to a single dimension. The NORMAL and ANORMAL groups overlap almost completely in the space of the first two components, with nearly identical means, confirming that the numerical variables alone do not separate the classes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{multivariate_analysis/cluster_w_exam.png}
+    \caption{Map of a random sample of 4,000 children by Gower distance, projected onto two dimensions with
+principal coordinates analysis (PCoA). Left: the two clusters found by k-medoids (crosses mark the medoids,
+the most typical child of each cluster). Right: the same map coloured by diagnosis, which was not used to
+build the clusters.}
+    \label{fig:cluster_map}
+\end{figure}
+
+To find groups of similar patients, we clustered the children without using the target. Because the data mix numerical and categorical variables, we measured dissimilarity with the Gower distance, which compares each variable by type. We built the groups with k-medoids, which represents each cluster by a real child (the medoid). We computed the clusters on a random sample of 4000 children, chose the number of clusters using the silhouette coefficient, and assigned each remaining child to its nearest medoid. Based on the physical exam findings, the best solution has two clusters. Figure Y shows the sample projected onto two dimensions with principal coordinates analysis (PCoA), the equivalent of PCA for a distance matrix. The two clusters coincide almost exactly with the diagnosis: the first contains 66\% of the children, almost all without a murmur (97\%), of whom only 12\% are ANORMAL; the second contains the remaining 34\%, almost all with a systolic murmur (94\%), of whom 92\% are ANORMAL. The natural structure of the data, found without the target, therefore matches the clinical diagnosis, mainly through the murmur. The ANORMAL children in the first cluster are the hardest cases: abnormal, but similar to normal children on every recorded variable.
+
+Without the physical exam findings, the clustering (eight clusters) mainly reproduces the reason for referral and whether the symptoms were recorded, which together account for 66\% of the distance between children. The ANORMAL rate of these clusters (26-79\%) mirrors that of the corresponding reasons for referral (Figure X), so they reveal no structure beyond what this variable already shows.
 \subsection{Predictive Models}
+
 
 \subsection{Comparison}
 
