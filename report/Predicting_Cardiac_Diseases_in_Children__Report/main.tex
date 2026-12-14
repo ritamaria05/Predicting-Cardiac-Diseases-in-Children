@@ -796,6 +796,31 @@ Figure X compares the models on the test set. The ROC curves show, for every pos
 
 
 \section{Discussion and Main Conclusions}
+The main goal of this work was to rank the variables that best predict cardiac pathologies in children referred to a cardiology clinic. Several methods with different assumptions agree on the same ranking: the chi-square test and Cramér’s V, mutual information, mRMR, multiple logistic regression, permutation importance for the random forest, and the Markov blanket of the Bayesian network. The murmur is by far the most informative variable: on its own, it accounts for 62\% of the uncertainty of the diagnosis, and 96\% of the children with a systolic murmur are ANORMAL. It is followed by the second heart sound, the reason for referral, and heart rate. Heart rate is the only numerical feature whose effect remains after accounting for age. The pulses and second heart sound show that a variable can be weakly associated with the target overall and still be decisive when abnormal values occur. Sex, blood pressure, BMI, and the insurer carry little to no information. Age looks important in the bivariate analysis, but most of its effect disappears once the exam findings are considered, because younger children are most often referred with a murmur.
+
+
+
+All predictive models performed similarly, with test ROC-AUC between 0.937 (SVM) and 0.952 (random forest). A linear logistic regression (0.945) and a single decision tree (0.944) perform as well as the more complex models, and the non-linear SVM brings no improvement. The problem is therefore very simple: one dominant variable, plus small additive effects. For practical use, the interpretable models, namely the decision tree, the logistic regression, and the Bayesian network, are preferable, since they lose almost nothing in performance and make their decisions explicit. The Bayesian network, in particular, can be queried directly and provides probabilities based on a combination of findings.
+
+
+
+Interpret these results with caution. The cardiologist probably assigned the diagnosis partly based on the auscultation itself, so the dominance of the murmur reflects how the label was produced. For this reason, the model was also trained without physical exam findings. Without them, the ROC-AUC drops to about 0.75: the reason for referral becomes the main predictor, followed by heart rate, symptoms, and age. Information available before examination allows a moderate, but not sufficient, discrimination.
+
+
+
+The error analysis shows the main limitation shared by all models. Every false negative is a child without a murmur, and only 15\% of the ANORMAL children without a murmur were detected. These children are indistinguishable from normal children in every recorded variable, as the cluster analysis suggested, so the absence of a murmur cannot be used to rule out disease. Most false positives , on the other hand, are children with a systolic murmur and a normal diagnosis. Sensitivity also decreases with age, from 93\% in infants to 78\% in adolescents.
+
+
+
+The work has further limitations. The patient identifier was removed during cleaning, so the training and test sets were split by record, and the same child may appear in both, which could overestimate performance. Blood pressure was missing in 39\% of records, mostly in infants, and gestational age was unavailable, limiting assessment of very small infants. The diagnosis is binary, with no information on the type of heart disease, and the data come from a single hospital, recorded mostly between 2003 and 2010, which limits how far the results generalize. Part of the manual review of implausible growth values was assisted by AI. Finally, we corrected the Bayesian network structure after learning to respect the clinical constraints, and we did not train any Bayesian network without the exam findings.
+
+
+
+Future work could use the best model to predict the 395 unlabelled records, adjust the decision threshold to favor sensitivity (more appropriate for a screening setting), and calibrate the predicted probabilities. A patient-level split, if identifiers become additional clinical data, such as the electrocardiogram or the echocardiogram, would be needed to detect children with heart disease but no murmur.
+
+
+
+In conclusion, after extensive cleaning of a noisy clinical dataset, all analyses point to one answer: the physical examination, and above all the murmur, is what separates healthy from sick hearts in this population. Routine first-visit measurements add little beyond that, and the children whose disease leaves no trace on examination remain the main challenge. 
 \nocite{guinness_teen_height,auc_google}
 \section{Bibliography}
 \printbibliography[notcategory=Other References, heading=subbibliography, title={References}]
