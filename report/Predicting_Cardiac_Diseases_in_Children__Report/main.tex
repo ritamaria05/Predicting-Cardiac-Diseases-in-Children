@@ -112,30 +112,53 @@ Predicting Cardiac Diseases in Children}
 \tableofcontents
 \newpage
 \section{Introduction}
-A stethoscope, a blood pressure cuff, and a scale: the routine measurements from a first cardiology visit may already contain the signals that separate a healthy heart from a sick one. This work asks which of those signals matter most.
+A stethoscope, a blood pressure cuff, and a scale: the routine measurements from a first cardiology visit may already 
+contain the signals that separate a healthy heart from a sick one. This work asks which of those signals matter most.
 
-Using data from children aged 0 to 19 referred to the cardiology clinic of the Real Hospital Português (Brazil), we applied feature importance methods to rank variables that best predict cardiac pathologies in children. Our dataset includes descriptions of each child’s body measurements, blood pressure, heart examination findings, medical history, and referral reasons, along with dates of birth and visit. We aimed to predict whether a child has a normal or abnormal cardiac condition based on their data. 
+Using data from children aged 0 to 19 referred to the cardiology clinic of the Real Hospital Português (Brazil), 
+we applied feature importance methods to rank variables that best predict cardiac pathologies in children. 
+Our dataset includes descriptions of each child's body measurements, blood pressure, heart examination findings, 
+medical history, and referral\footnote{Specialist consultation request/Doctor's note} reasons, 
+along with dates of birth and visit. We aimed to predict whether a child 
+has a normal or abnormal cardiac condition based on their data. 
 
-To accomplish this, we first described, reviewed, and cleaned the original dataset, transformed it into more relevant and informative variables, and normalized it. Finally, we analyzed the processed data using statistical methods and supervised machine learning models.
+To accomplish this, we first described, reviewed, and cleaned the original dataset (17873 rows), 
+transformed it, and normalized it. 
+Finally, we analyzed the processed data using statistical methods and supervised machine learning models.
 
 \section{Raw data}
 \subsection{Data Description}
-Attributes can be broadly classified into two main types: \textbf{qualitative and quantitative}. Each type has different measurement scales, defined below:
+Attributes can be broadly classified into two main types: \textbf{qualitative and quantitative}.
+ Each type has different measurement scales, defined below:
 
 \textbf{Qualitative (categorical)}:
 \begin{itemize}
-    \item \textbf{Nominal}: values that represent different categories or labels without any inherent order or ranking (e.g., type of health insurance);
-    \item \textbf{Binary}: nominal variables that can take on only two distinct values or states. They can be symmetric when both values are equally important (e.g., gender), and asymmetric when one value is more significant than the other (e.g., presence vs. absence of pathology: \textbf{target variable});
-    \item \textbf{Ordinal}: data that possess a meaningful order or ranking, but the magnitude between values is not precisely quantified (e.g., blood pressure classification).
+    \item \textbf{Nominal}: values that represent different categories or labels without any inherent order or ranking 
+    (e.g., type of health insurance);
+    \item \textbf{Binary}: nominal variables that can take on only two distinct values or states. 
+    They can be symmetric when both values are equally important (e.g., gender), 
+    and asymmetric when one value is more significant than the other 
+    (e.g., presence vs. absence of pathology: \textbf{target variable});
+    \item \textbf{Ordinal}: data that possesses a meaningful order or ranking, 
+    but the magnitude between values is not precisely quantified (e.g., blood pressure classification).
 \end{itemize}
 
 \textbf{Quantitative (numerical)}:
 \begin{itemize}
-    \item \textbf{Interval-scaled}: values are measured on a scale of equal units, so differences are meaningful, but there is no true zero point, so ratios are not (e.g., dates); 
-    \item \textbf{Ratio-scaled}: values have a true zero point, so both differences and ratios are meaningful (e.g., weight, height, or age).
+    \item \textbf{Interval-scaled}: values are measured on a scale of equal units, so differences are meaningful, 
+    but there is no true zero point\footnote{Complete absense of the trait}, so ratios (multiplication, division) 
+    are not important (e.g., dates); 
+    \item \textbf{Ratio-scaled}: values have a true zero point, so both differences and ratios are meaningful 
+    (e.g., weight, height, or age).
 \end{itemize}
 
-Independently of their measurement scale, attributes can also be classified as discrete or continuous. A discrete attribute has a finite or countably infinite set of values, commonly represented as integers (e.g., any categorical attribute). Continuous attributes can take any value within a given range, including decimals and fractions. They can be measured very precisely and are infinitely divisible (e.g., weight or height). Dates can be a separate classification or a special case of discrete attributes.
+Independently of their measurement scale, attributes can also be classified as discrete or continuous. 
+A \textbf{discrete} attribute has a finite or countably infinite set of values, commonly represented as integers 
+(e.g., any categorical attribute). 
+\textbf{Continuous} attributes can take any value within a given range, including decimals and fractions. 
+They can be measured very precisely and are infinitely divisible (e.g., weight or height). 
+Dates can be a separate classification or a special case of discrete attributes.
+The description of the given features are presented in Table~\ref{tab:attribute_description}.
 
 \begin{table}[h]
     \centering
@@ -149,10 +172,10 @@ Independently of their measurement scale, attributes can also be classified as d
     Altura & Height (cm) & Ratio-scaled & Continuous \\
     IMC &  Body mass index & Ratio-scaled & Continuous \\
     Atendimento &  Date of visit & Interval-scaled & Date (discrete) \\
-    DN &  Birth date & Interval-scaled & Date (discrete) \\
+    DN &  Date of birth & Interval-scaled & Date (discrete) \\
     IDADE &  Age & Ratio-scaled & Continuous \\
     Convenio &  Health insurance & Nominal & Discrete \\
-    PULSOS &  Pulses & Nominal & Discrete \\
+    PULSOS &  Pulses classification & Nominal & Discrete \\
     PA SISTOLICA &  Systolic blood pressure & Ratio-scaled & Continuous \\
     PA DIASTOLICA &  Diastolic blood pressure & Ratio-scaled & Continuous \\
     PPA &  Blood pressure classification & Ordinal & Discrete \\
@@ -160,17 +183,27 @@ Independently of their measurement scale, attributes can also be classified as d
     B2 &  Second heart sound type & Nominal & Discrete \\
     SOPRO &  Murmur type & Nominal & Discrete \\
     FC &  Heart rate (bpm) & Ratio-scaled & Discrete \\
-    HDA1 / HDA2 &  Disease history & Nominal & Discrete \\
+    HDA 1 / HDA2 &  Disease history & Nominal & Discrete \\
     SEXO &  Gender & Binary (symmetric) & Discrete \\
     MOTIVO1 / MOTIVO2 &  Reasons for referral & Nominal & Discrete \\
     \hline
     \end{tabularx}
-    \caption{Attributes of the dataset and their description}
+    \caption{Attributes of the dataset and their description.}
     \label{tab:attribute_description}
 \end{table}
 
 \subsection{Preliminary Analysis}
-Initially, we analyzed the raw data visually and statistically to identify the problems that needed addressing. For each numerical attribute, we computed a statistical summary in Python: missing values, mean, median, mode, standard deviation, minimum and maximum values, quartiles, interquartile range (IQR)\footnote{The interquartile range is the difference between the third and first quartiles, $\mathrm{IQR} = Q_3 - Q_1$, and contains the middle 50\% of the data. Values below $Q_1 - 1.5\,\mathrm{IQR}$ or above $Q_3 + 1.5\,\mathrm{IQR}$ are considered outliers.}, number of outliers, and zeros (Table~\ref{tab:raw_summary}). We complemented these with histograms and box-plots. For the categorical attributes, we examined the frequency of each category, the number of distinct values, and the percentage of missing values. 
+Initially, we analyzed the raw data visually and statistically to identify the problems that needed addressing more easily. 
+For each numerical attribute, we computed a statistical summary in Python: 
+missing values, mean, median, mode, standard deviation, minimum and maximum values, quartiles, 
+interquartile range (IQR)\footnote{The interquartile range is the difference between the third and first quartiles ( 
+$\mathrm{IQR} = Q_3 - Q_1$), and contains the middle 50\% of the data. Values below $Q_1 - 1.5\,\mathrm{IQR}$ 
+or above $Q_3 + 1.5\,\mathrm{IQR}$ are considered outliers.}, number of outliers, and zeros (Table~\ref{tab:raw_summary}). 
+We complemented these with histograms and box-plots (Figure~\ref{fig:raw_numerical}). 
+For the dates, we computed histograms to check the frequency of each and to see possible outliers (Figure~\ref{fig:raw_dates}).
+For the categorical attributes, 
+we examined the frequency of each category, the number of distinct values, and the percentage of missing values 
+(Figure~\ref{fig:raw_categorical}). 
 
 This analysis provided insight into how the values were recorded and revealed inconsistencies, noise, and outliers in the data.
 
@@ -194,74 +227,152 @@ FC & 15816 & 11.4 & 93.80 & 90 & 80 & 100.43 & 8 & 80 & 100 & 20 & 9288 & 503 & 
 \caption{Summary statistics of the numerical variables in the raw data.}
 \label{tab:raw_summary}
 \end{table}
-The histograms presented below use a logarithmic scale on the vertical axis. Because most values are concentrated in a narrow range while a few errors are far away, a linear scale would make bars with only one or two records invisible next to bars with thousands. The logarithmic scale keeps these rare values visible, which is precisely what this preliminary analysis aims to detect.
+The histograms presented below use a logarithmic scale on the vertical axis. 
+Because most values are concentrated in a narrow range while a few errors are far away, 
+a linear scale would make bars with only one or two records invisible next to bars with thousands. 
+The logarithmic scale keeps these rare values visible, which is precisely what this preliminary analysis aims to detect.
 % plot analysis for numerical categories %
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{preliminary_analysis_raw/numerical_preliminary_analysis_raw.png}
-    \caption{Histograms (log scale) and box-plots of the numerical variables in the raw data. Dashed lines mark the median, dotted lines the minimum and maximum.}
+    \caption{Histograms and box-plots of the numerical variables in the raw data. 
+    Dashed lines mark the median; dotted lines mark the minimum and maximum.}
     \label{fig:raw_numerical}
 \end{figure}
 % description of the plots %
-The plots in Figure~\ref{fig:raw_numerical} and the statistics in Table~\ref{tab:raw_summary} reveal several values that are physically impossible for children aged 0 to 19. IDADE contains 122 negative values, as well as ages above 19 ($\geq 20$), while Peso has a minimum of -40kg. Extremely high values also appear in IMC (up to 848kg/m2), PA SISTOLICA (700 and 990 mmHg), and FC (up to 9288 bpm), which are most likely typing errors. 
+The plots in Figure~\ref{fig:raw_numerical} and the statistics in Table~\ref{tab:raw_summary} reveal several values 
+that are physically impossible for children aged 0 to 19. 
+IDADE contains 122 negative values, as well as ages equal or above 20 ($\geq 20$), 
+while Peso has a minimum of -40 kg. Extremely high values also appear in IMC (up to 848 kg/m$^2$), 
+PA SISTOLICA (700 and 990 mmHg), and FC (up to 9288 bpm), which are probably typing errors. 
 
-We concluded that zeros have been used to record missing measurements. Altura contains 4460 zeros, and Peso contains 2609, so zero is the most frequent value (mode) in both variables. That said, the real proportion of missing data is higher than the number of recorded empty cells. 
+We concluded that zeros have been used to record missing measurements. 
+Altura contains 4460 zeros, and Peso contains 2609, so zero is the most frequent value (mode) in both variables. 
+That said, the real proportion of missing data is higher than the number of recorded empty cells. 
 
-Because of this noise, IQR proved inconsistent for detecting errors. In Altura, the large number of zeros broadens the IQR so much that it flags no values as outliers; in PA DIASTOLICA and FC, the narrow IQR flags clinically credible values, such as 90 mmHg or a heart rate of 140 bpm in infants. Therefore, Outlier detection should rely on age-appropriate clinical ranges rather than on the IQR alone.
+Because of this noise, IQR proved inconsistent for detecting errors. 
+In Altura, the large number of zeros spreaded the IQR so much that it does not flag any value as an outlier. 
+In PA DIASTOLICA and FC, the narrow IQR flags clinically credible values, such as 90 mmHg or a heart rate of 140 bpm in infants. 
+Therefore, outlier detection should rely on age-appropriate clinical ranges rather than on the IQR alone.
 
 % categorical analysis + plots %
 % dates %
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{preliminary_analysis_raw/date_preliminary_analysis_raw.png}
-    \caption{Number of visits (Atendimento) and births (DN) per year in the raw data (log scale).}
+    \caption{Number of visits (Atendimento) and births (DN) per year in the raw data.}
     \label{fig:raw_dates}
 \end{figure}
 
-Figure ~\ref{fig:raw_dates} shows the number of visits (Atendimento) and births (DN) per year. Both variables are stored as text in mixed formats: most entries are written as \textit{dd/mm/yy}, but 397 in Atendimento and 188 in DN are stored as Excel serial numbers, and 983 values in Atendimento and 1491 values in DN are null. Some unparsed dates were recorded as \textit{dd/mm/yyy}, \textit{d/m/yyy}, \textit{dd/mm/y}, ages, or notes such as “8anos/e/3/m” or “10/06/97arritmia”.We can also see that, in Atendimento, most records fall between 2003 and 2010, and in DN, most values fall between 1984 and 2010. Some future dates were also caught. To build these plots, we used only the raw valid dates, since this was an initial overview of the data.
+Figure~\ref{fig:raw_dates} shows the number of visits (Atendimento) and births (DN) per year. 
+Both variables are stored as text in mixed formats: most entries are written as \textit{dd/mm/yy}, 
+but 397 in Atendimento and 188 in DN are stored as Excel serial numbers, 
+and 983 values in Atendimento and 1491 values in DN are null. 
+Some unparsed dates were recorded as \textit{dd/mm/yyy}, \textit{d/m/yyy}, \textit{dd/mm/y}, ages, or notes 
+such as “8anos/e/3/m” or “10/06/97arritmia”. 
+We can also see that, in Atendimento, most records are between 2003 and 2010, and in DN, most values fall between 1984 and 2010. 
+To build these plots, we used only the raw valid dates, since this was an initial overview of the data.
+
 % categorical plots %
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{preliminary_analysis_raw/categorical_preliminary_analysis_raw.png}
-    \caption{Frequency of each category in the categorical variables of the raw data. Missing values are shown in orange.}
+    \includegraphics[width=\textwidth,height=0.92\textheight,
+    keepaspectratio]{preliminary_analysis_raw/categorical_preliminary_analysis_raw.png}
+    \caption{Frequency of each value in the categorical variables of the raw data. Missing values are shown in orange.}
     \label{fig:raw_categorical}
 \end{figure}
-Figure~\ref{fig:raw_categorical} doesn’t reveal outliers, but it shows that missing values are the most frequent category in variables such as Convenio, PPA, HDA2, and MOTIVO2; note that the last two don’t mean they weren’t annotated, but that there was no secondary information to put there. On the other hand, PPA has 9081 missing values, denoted by a category “Não Calculado”, and 6596 of these have no blood pressure recorded, so there was nothing to classify. Of the remaining 2485, 1837 have Altura = 0. Pediatric blood pressure classification depends on age, sex, and height, so without height, we can’t classify it. The other invalid values recorded are \#VALUE!, all with an invalid or missing age (needed for classification), and empty cells. Lastly, in Convenio we have 5304 missing values, which may correspond to patients without private insurance, although it may also not have been recorded. Many of the remaining values refer to the same insurer written differently, so the 439 distinct values drop to 317 once capitalization and spaces are ignored.
+Figure~\ref{fig:raw_categorical} shows that missing values are the most frequent category in variables 
+such as Convenio, PPA, HDA2, and MOTIVO2. Note that the last two don't mean they weren't annotated, 
+but that there was no secondary information to put there. 
+On the other hand, PPA has 9081 missing values, denoted by a category “Não Calculado”, 
+and 6596 of these have no blood pressure recorded, so there was nothing to classify. 
+Of the remaining 2485, 1837 have Altura = 0. 
+Pediatric blood pressure classification depends on age, sex, and height, so without height, we can't classify it. 
+The other invalid values recorded are \#VALUE!, all with an invalid or missing age (needed for classification), 
+and empty cells. Lastly, in Convenio we have 5304 missing values, which may correspond to patients without private insurance, 
+although it may also not have been recorded. 
+Many of the remaining values refer to the same insurer written differently, so the 439 distinct values drop to 317 
+once capitalization and spaces are ignored.
 
-From these plots, we can also quickly identify the dominant categories in some attributes. PULSOS has 16509 values of “Normais” (99\% of the non-null data). PPA’s most frequent value is a non-calculated one; after that, 6141 values are “Normal”. B2 also dominates with 15969 “Normal” values (96\%) and SOPRO with 10727 “ausente” values (64\%). 
+From these plots, we can also quickly identify the dominant categories in some attributes. 
+PULSOS has 16509 values of “Normais” (99\% of the non-null data). 
+PPA's most frequent value is a non-calculated one, and, after that, 6141 values are “Normal”. 
+B2 also dominates with 15969 “Normal” values (96\%) and SOPRO with 10727 “ausente” values (64\%). 
 
-Variables dominated by a single category, such as PULSOS (99\% Normais), carry little but important information for distinguishing patients.
+Variables dominated by a single category, such as PULSOS (99\% Normais), carry little but important information 
+for distinguishing patients.
 
-SEXO, which should be binary, has six distinct values, which are mostly inconsistent spellings of the same two values. The remaining values are “Indeterminado” (most likely unrecorded gender, i.e., null value) and empty cells, so the true proportion of missing values is much higher than it appears.
+SEXO, which should be binary, has six distinct values, which are mostly inconsistent spellings of the same two values (Male and Female). 
+The remaining values are “Indeterminado” (most likely unrecorded gender, i.e., null value) and empty cells, 
+so the true proportion of missing values is much higher than it appears.
 
-HDA 1 and HDA2 record the patient’s symptoms, with HDA 2 used only for a second symptom. This explains why HDA2 is missing in 96.4\% of the records: an empty value usually means that no second symptom was reported, not that information was lost. In HDA 1, most patients are “Assintomático” (9291, 75\% of the non-missing values), followed by “Dor precordial” (873), “Dispneia” (764) and “Palpitacao” (576). However, 30\% of HDA 1 is missing, and it is not possible to tell whether these patients had no symptoms or whether the information was not recorded.
+HDA 1 and HDA2 record the patient's symptoms, with HDA2 used only for a second symptom. 
+This explains why HDA2 is missing in 96.4\% of the records: an empty value usually means that no second symptom was reported, 
+not that information was lost. In HDA 1, most patients are “Assintomático” (9291, 75\% of the non-missing values), 
+followed by “Dor precordial” (873), “Dispneia” (764) and “Palpitacao” (576). However, 30\% of HDA 1 is missing, 
+and it is not possible to tell whether these patients had no symptoms (asymptomatic) or whether the information was not recorded.
 
-MOTIVO1 and MOTIVO2 follow a similar hierarchical structure, where MOTIVO1 gives the main reason for referral, coded with a number, and MOTIVO2 details it with the same number. For instance, “6 - Sopro” and “6 - Dispnéia” specify “6 - Suspeita de cardiopatia”. MOTIVO2 is mostly empty when no further detail is needed, and it is always empty when MOTIVO1 is missing. The most common referral reasons are “5 - Parecer cardiológico” (7981) and “6 - Suspeita de cardiopatia” (5863). Among the more detailed reasons, “5 - Cirurgia” (4212) and “6 - Sopro” (2997) are the most frequent.
+MOTIVO1 and MOTIVO2 follow a similar hierarchical structure, where MOTIVO1 gives the main reason for referral, 
+coded with a number, and MOTIVO2 details it with the same number. 
+For instance, “6 - Sopro” and “6 - Dispnéia” specify “6 - Suspeita de cardiopatia”. 
+MOTIVO2 is mostly empty when no further detail is needed, and it is always empty when MOTIVO1 is missing. 
+The most common referral reasons are “5 - Parecer cardiológico” (7981) and “6 - Suspeita de cardiopatia” (5863). 
+Among the more detailed reasons, “5 - Cirurgia” (4212) and “6 - Sopro” (2997) are the most frequent.
 
-The most important variable here is NORMAL X ANORMAL, the target variable. The goal of the assignment later on is to predict this value (normal or abnormal) based on the other variables. Only the labeled rows matter for this project, so the 1168 missing values are not necessary. In 1143 missing values, PULSOS, B2, and SOPRO are also empty, which suggests the clinical examination was not recorded. Among the labeled records, 60\% are “Normal” and 40\% “Anormal”, so the classes are moderately unbalanced. This must be considered when choosing evaluation metrics.
+The most important variable here is NORMAL X ANORMAL, the target variable. 
+The goal of the assignment later on is to predict this value (normal or abnormal) based on the other variables. 
+Only the labeled rows matter for this project, so the 1168 missing values are not necessary. 
+In 1143 missing values, PULSOS, B2, and SOPRO are also empty, which suggests the clinical examination was not recorded. 
+Among the labeled records, 60\% are “Normal” and 40\% “Anormal”, so the classes are moderately unbalanced. 
+This must be considered when choosing evaluation metrics.
 
-Figure 3 also reveals noise in the form of inconsistent spellings, where the same category is written in different ways. This happens in SOPRO (“Normais”, “NORMAIS”, “Contínuo”, “contínuo”), PULSOS (“Normais”, “NORMAIS”, “Amplos”, “AMPLOS”), the target variable (“anormal”, “Normais”), and Convenio (e.g., “CAMED”, “Camed”). These variants inflate the number of distinct values and must be unified before analysis.
+Figure~\ref{fig:raw_categorical} also reveals noise in the form of inconsistent spellings, 
+where the same category is written in different ways. 
+This happens in SOPRO (“Normais”, “NORMAIS”, “Contínuo”, “contínuo”), 
+PULSOS (“Normais”, “NORMAIS”, “Amplos”, “AMPLOS”), 
+the target variable (“anormal”, “Normais”), and Convenio (e.g., “CAMED”, “Camed”). 
+These variants inflate the number of distinct values and must be unified before analysis.
+
+\newpage
 \subsection{Main Changes Needed}
-These findings showed that several changes were needed before the data could be analysed. Data cleaning consists of correcting errors, typos, duplicates and missing entries in the raw data. All changes were applied to a copy of the dataset, saved as a \texttt{.csv} file, so the original file was never modified. 
+
+These findings showed that several changes were needed before the data could be analysed. 
+Data cleaning consists of correcting errors, typos, duplicates and missing entries in the raw data. 
+All changes were applied to a copy of the dataset, so the original file was never modified. 
+
 Before deciding how to handle missing data, we examined how it was distributed, guided by the following questions:
 \begin{itemize}
-    \item How many records are missing each variable?
+    \item How many records are missing in each variable?
     \item Are missing values concentrated in certain ages, genders, or outcome groups?
-    \item is BMI missing because weight or height are missing?
+    \item Is BMI missing because weight or height are missing?
     \item Are the same patients missing several measurements?
 \end{itemize}
 Based on this analysis and on the preliminary analysis, the following changes were needed:
 \begin{itemize}
-    \item Variable names: Rename variables into snake case (snake\_case, lowercase + underscore)
-    \item Categorical variables: unify inconsistent spellings and capitalisation (e.g., M, Masculino and masculino is SEXO) and remove trailing spaces; group the many Convenio categories; distinguish, in HDA and MOTIVO, between no second symptom/reason and not recorded. 
-    \item Hidden missing values: Treat placeholders as missing, namely zeros in Altura and Peso, indeterminado in SEXO; Não Calculado and \#VALUE! in PPA and IDADE. 
-    \item Dates and formats: convert all dates, including Excel serial numbers to a single format; recover dates entered in Convenio by mistake and ages written in DN; correct or discard inconsistent dates; convert FC ranges into a single value.
-    \item Impossible and implausible values: discard values outside age-dependent plausibility ranges; check consistency between variables (systolic and diastolic pressure, heart rate and blood pressure, body measurements and age); identify biologically implausible growth measurements using z-scores.
-    \item Derived variables: recalculate IDADE from the dates, IMC from weight and height, and the blood pressure category.
-    \item Records and attributes: remove duplicate records (and all copies of a record whose target values contradict each other), records with almost no information, and irrelevant attributes such as ID; separate the records without a target value.
+    \item \textbf{Variable names}: Rename variables into snake case (snake\_case, lowercase + underscore)
+    \item \textbf{Categorical variables}: unify inconsistent spellings and capitalisation (e.g., M, Masculino and masculino is SEXO) 
+    and remove trailing spaces; 
+    group the many Convenio categories; 
+    distinguish, in HDA and MOTIVO, between no second symptom/reason and not recorded. 
+    \item \textbf{Hidden missing values}: Treat placeholders as missing, namely zeros in Altura and Peso, 
+    indeterminado in SEXO; 
+    Não Calculado and \#VALUE! in PPA and IDADE. 
+    \item \textbf{Dates and formats}: convert all dates, including Excel serial numbers to a single format; 
+    recover dates entered in Convenio by mistake and ages written in DN; 
+    correct or remove inconsistent dates; 
+    convert FC intervals into a single value.
+    \item \textbf{Impossible and implausible values}: discard values outside age-dependent plausibility ranges; 
+    check consistency between variables (systolic and diastolic pressure, heart rate and blood pressure, body measurements and age); 
+    identify biologically implausible growth measurements using z-scores.
+    \item \textbf{Derived variables}: recalculate IDADE from the dates, IMC from weight and height, and PPA from blood pressure.
+    \item \textbf{Records and attributes}: remove duplicate rows 
+    (and all copies of a record whose target values contradict each other), 
+    records with almost no information, and irrelevant attributes such as ID; separate the records without a target value.
 \end{itemize}
 
-These steps are described in detail in Section 3.
+These steps are described in detail in the next section.
+\newpage
+
 \section{Preprocessed data}
 After the initial analysis and understanding of the data, we cleaned and transformed it. 
 \subsection{Data Cleaning}
@@ -274,19 +385,61 @@ After the initial analysis and understanding of the data, we cleaned and transfo
 \end{figure}
 
 \subsubsection{Initial Cleaning}
-To simplify the process, we first renamed the variables to snake\_case (lowercase with underscores instead of spaces, e.g., PA SISTOLICA → pa\_sistolica). The mapping is shown in the Appendix. 
+To simplify the process, we first renamed the variables to snake case\footnote{
+    lowercase with underscores instead of spaces, e.g., PA SISTOLICA → pa\_sistolica.}. 
+The mapping is shown in the Appendix (Table~\ref{tab:snake_case}). 
 
-Next, we cleaned the visit and birth dates. First, we mapped birth dates to ages when the value was incorrectly placed in that column or misplaced. By extracting those lines, we entered the correct ages into the missing or erroneous cells and removed the birth date values, cleaning two variables at once. After that, we applied manual fixes we identified while checking distinct date formats. Some had an alternative format, and others were inconclusive, leading to their removal. Then, we normalized the remaining dates that didn't need manual intervention. That normalization parsed symbols like backslashes and commas and changed them to ‘/’, and symbols like ‘*’ and ‘?’ and removed them, converted Excel serial numbers to dates (e.g., 39370 $\xrightarrow{}$ 15/10/2007), and changed the dd/mm/yy format to dd/mm/yyyy. It also fixed the two-digit year problem: any date after 2025 is moved back 100 years so it doesn’t appear in the future, which would be inaccurate. Lastly, we recovered dates misplaced in the convenio column as Excel serial numbers. If the birth date was empty and the visit date was equal to or more recent than it, we placed the recovered date in the birth date. If the visit date was empty and the birth date was equal to or older than the visit date, we placed the recovered date in the visit date. We then cleaned the convenio cell (NaN). 
+Then, we cleaned the visit and birth dates. 
+First, we mapped birth dates to ages when the value was incorrectly placed in that column or misplaced. 
+By extracting those lines, we entered the correct ages into the missing or flawed cells and removed the birth date values, 
+cleaning two variables at once. 
+After that, we applied manual fixes to errors we identified while checking distinct date formats. 
+Some had an alternative format, and others were inconclusive, leading to their removal. 
+Then, we normalized the remaining dates that didn't need manual intervention. 
+That normalization parsed symbols like backslashes and commas and changed them to '/', and symbols like '*' and '?' and removed them,
+ converted Excel serial numbers to dates (e.g., 39370 $\xrightarrow{}$ 15/10/2007), 
+and changed the format from dd/mm/yy to dd/mm/yyyy. 
+This also fixed the two-digit year problem: any date after 2025 is moved back 100 years so it doesn't appear in the future, 
+which would be inaccurate. Lastly, we recovered dates misplaced in the convenio column as Excel serial numbers. 
+If the birth date was empty and the visit date was equal to or more recent than it, we placed the recovered date in the birth date. 
+If the visit date was empty and the birth date was equal to or older than the visit date, 
+we placed the recovered date in the visit date. 
+We then cleared the convenio cell.
 
-Next, we cleaned the age variable. We converted the recorded values into numeric values and normalized them, treating entries such as \#VALUE! as missing, and compared them with the age calculated from the birth and visit dates:
+Later, we cleaned the age variable. 
+The recorded values were converted into numeric values and were normalized. 
+Entries such as \#VALUE! were treated as missing, and compared with the age calculated from the birth and visit dates:
 
 $$idade_{calc}=\frac{atendimento-data\_nascimento(days)}{365.25}$$
 
-When the calculated age was between 0 and 20 years, we used it. When it was negative, meaning the visit occurred before birth, we considered the dates unreliable and set the age to missing. When we could not calculate the age because one of the dates was missing, or when it was above 20 years, we kept the recorded age if it was between 0 and 20 years. Otherwise, we set the age to NaN. Finally, we created an auxiliary variable, idade\_origem, indicating whether each age was calculated, taken from the original data, or missing.
+When the calculated age resulted in a value between 0 and 20 years, we used it. 
+When it was negative, meaning the visit occurred before birth, we considered the dates unreliable and set the age to missing. 
+When we could not calculate the age because one of the dates was missing, or when it was above 20 years, 
+we kept the recorded age if it was between 0 and 20 years. 
+Otherwise, we set the age to missing. 
+Finally, we created an auxiliary variable (idade\_origem) that indicates whether each age was calculated, 
+taken from the original data, or missing.
 
-After that, we cleaned the numerical measurements: weight, height, IMC, blood pressure (systolic and diastolic), and heart rate. First, we checked each variable against plausibility limits defined for each age group (Table~\ref{tab:weight_height_plausibility} and ~\ref{fig:heart_rate_limits}). These limits are deliberately large: they are not meant to identify abnormal values clinically, which would remove exactly the patients the models need to learn from, but only to discard values that cannot correspond to a real measurement. We set the limits conservatively and then verified them against independent references, as described below. We applied stricter checks in later steps: checking consistency between related variables and identifying implausible growth measurements using z-scores. 
+After that, we cleaned the numerical measurements: weight, height, IMC, blood pressure (systolic and diastolic), and heart rate. 
+First, we checked each variable against plausibility extreme limits defined for each age group 
+(Table~\ref{tab:limits_weight_height} and ~\ref{fig:heart_rate_limits}). 
+These limits are deliberately large: they are not meant to identify abnormal values clinically, 
+which would remove exactly the patients the models need to learn from, 
+but only to discard values that cannot correspond to a real measurement. 
+We set the limits conservatively and then verified them against independent references, as described below. 
+We applied stricter checks in later steps: checking consistency between related variables and 
+identifying implausible growth measures using z-scores. 
 
-Every limit lies at least 4, and in almost all cases more than 5, standard deviations from the median of the WHO (0 to 2 years) and CDC (2 to 20 years) growth references~\cite{who_growth_standards}~\cite{cdc}, for all ages within the group and for both sexes. At the extremes, the limits also agree with the documented limits of the human body: the maximum height (273 cm) is just above the tallest person ever reliably measured (272 cm)~\cite{guinness_tallest}, the minimum height (54 cm) is the smallest adult height ever recorded (54.6 cm)~\cite{guinness_shortest}, while the minimum newborn weight and length (0.4 kg and 25 cm) exclude only a handful of record cases of extremely premature babies (0.2 kg and 23 cm), which are very unlikely in an outpatient cardiology clinic~\cite{tiniest_babies}.
+Every limit lies at least 4, and in almost all cases more than 5, standard deviations 
+from the median of the WHO\footnote{World Health Organization} (0 to 2 years) 
+and CDC\footnote{Centers for Disease Control and Prevention} (2 to 20 years) 
+growth references~\cite{who_growth_standards}~\cite{cdc}, 
+for all ages within the group and for both sexes. 
+At the extremes, the limits also agree with the documented limits of the human body: 
+the maximum height (273 cm) is just above the tallest person ever reliably measured (272 cm)~\cite{guinness_tallest}, 
+the minimum height (54 cm) is just bellow the smallest adult height ever recorded (54.6 cm)~\cite{guinness_shortest}, 
+while the minimum newborn weight and length (0.4 kg and 25 cm) exclude only a handful of record cases of extremely premature babies 
+(0.2 kg and 23 cm), which are very unlikely to be in a cardiology clinic~\cite{tiniest_babies}.
 
 \begin{table}[H]
 \centering
@@ -314,25 +467,50 @@ Unknown age   & 0.4  & 250 & 25 & 273 \\
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{cleaning_strategies/weight_height_plausibility.png}
-    \caption{Weight and height in the raw data, coloured by the outcome of the plausibility check. Records whose age was discarded lie on the normal weight–height curve, indicating that the age, not the measurements, was wrong. Records with zero or missing weight or height (4,836) are not shown.}
+    \caption{Weight and height in the raw data, coloured by the outcome of the plausibility check. 
+    Records with zero or missing weight or height (4,836) are not shown.}
     \label{fig:weight_height_plausibility}
 \end{figure}
 
-After cleaning weight and height, the body mass index (BMI) was recalculated from them:
+After cleaning weight and height, the body mass index (BMI/IMC) was recalculated from them:
 $$\text{IMC}\ (\text{kg/m}^2) = \frac{\text{weight (kg)}}{\text{height}^2\ (\text{m}^2)},$$
-replacing the stored value. Since IMC is derived from the other two variables, the recalculated value is by definition the correct one; the stored values had been rounded to whole numbers, and 131 of them did not match their own weight and height. IMC was kept only when both measurements were available. When weight or height did not fit the recorded age, we also considered that the age, rather than the measurements, could be wrong. If weight and height were plausible for a child of some age and produced a consistent BMI ($10$ to $40 kg/m^2$), it is very unlikely that both were typing errors, so we discarded the age and flagged the record (81). Combinations of weight and height that are each plausible but implausible together were handled in the z-score step.
+replacing the stored value. 
+Since BMI is derived from the other two variables, the recalculated value is by definition the correct one. 
+The stored values had been rounded to whole numbers, and 131 of them did not match their own weight and height. 
+BMI was only kept when both measures were available. 
+When weight or height did not fit the recorded age, we also considered that the age, rather than the measurements, could be wrong. 
+If weight and height were plausible for a child of some age and produced a consistent BMI (10 to 40 kg/m$^2$), 
+it is very unlikely that both were typing errors, so we discarded the age and flagged the record (81). 
+Combinations of weight and height that are each plausible but implausible together were handled in the z-score step.
 
-Blood pressure has a physical upper limit. According to Laplace's law~\cite{guyton2016}, wall stress in a blood vessel increases with the pressure inside it:
+Blood pressure has a physical upper limit. 
+According to Laplace's law~\cite{guyton2016}, wall stress in a blood vessel increases with the pressure inside it:
 $$T = r \cdot P,$$
 \begin{itemize}
     \item T is the wall tension, i.e. the force per unit length that stretches the vessel wall;
-    \item $P$ is the pressure inside the vessel, the load he heart is working against;
-    \item $r$ is the internal radius of the vessel;
+    \item $P$ is the pressure inside the vessel, the load the heart is working against;
+    \item $r$ is the internal radius of the vessel.
 \end{itemize}
 
-So pressures far above the physiological range cannot be sustained without damaging the vessels. Our limits (up to 300 mmHg systolic and 200 mmHg diastolic) lie far above the highest 99th percentile of the pediatric blood pressure reference tables~\cite{blood_pressure_percentiles}, 147/97 mmHg, and are equal to or wider than the measurement ranges of standard clinical devices: automatic monitors measure cuff pressures up to about 300 mmHg, and patient monitors measure diastolic pressures from 10 mmHg. A value outside these ranges could not have been obtained with a standard device. In practice, the limits removed only a few clearly erroneous readings, such as systolic pressures of 700 and 990 mmHg, or diastolic pressures of 6/7 mmHg recorded together with normal systolic values, which are more likely typing errors.
+So pressures far above the physiological range cannot be sustained without damaging the vessels. 
+Our limits (up to 300 mmHg systolic and 200 mmHg diastolic) lie far above the highest 99th percentile 
+of the pediatric blood pressure reference tables~\cite{blood_pressure_percentiles}, 
+147/97 mmHg, and are equal to or wider than the measurement ranges of standard clinical devices: 
+automatic monitors measure cuff pressures up to about 300 mmHg, and patient monitors measure diastolic pressures from 10 mmHg. 
+A value outside these ranges could not have been obtained with a standard device. 
+In practice, the limits removed only a few clearly invalid readings, such as systolic pressures of 700 and 990 mmHg, 
+or diastolic pressures of 6/7 mmHg recorded together with normal systolic values, which are more likely typing errors.
 
-A Paediatric Early Warning Score (PEWS) tool assigns its highest alert level to heart rates above 180/190 bpm in children under two years and above 150 bpm in older children~\cite{pews_elht}. These values indicate a critically ill child, not impossible measurements, so the limits were set well beyond them: 320 bpm in infants and 300 bpm in older children. These limits exceed rates reported even in severe arrhythmias, such as supraventricular tachycardia in infants, which typically reaches 250/300 bpm~\cite{rch_svt}, and match the range pediatric patient monitors can measure~\cite{philips_monitor}. The removed values, between 780 and 9288 bpm, exceed the fastest heart rate ever recorded in a human (600 bpm)~\cite{chhabra2012}~\cite{macdougall1985} and are therefore recording errors. No value in the data falls between our limit and that record, so the exact limit does not affect which records were removed.
+A Paediatric Early Warning Score (PEWS) tool assigns its highest alert level to heart rates above 180/190 bpm 
+in children under 2 years and above 150 bpm in older children~\cite{pews_elht}. 
+These values indicate a critically ill child, not impossible scores, 
+so the limits were set well beyond them: 320 bpm in infants and 300 bpm in older children. 
+These limits exceed rates reported even in severe arrhythmias, such as supraventricular tachycardia in infants, 
+which typically reaches 250/300 bpm~\cite{rch_svt}, 
+and match the range pediatric patient monitors can measure~\cite{philips_monitor}. 
+The removed values, between 780 and 9288 bpm, exceed the fastest heart rate ever recorded in a human 
+(600 bpm)~\cite{chhabra2012}~\cite{macdougall1985} and are therefore recording errors. 
+No value in the data falls between our limit and that record, so the exact limit does not affect which records were removed.
 
 \begin{table}[H]
 \centering
@@ -343,57 +521,114 @@ A Paediatric Early Warning Score (PEWS) tool assigns its highest alert level to 
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
 \textbf{Age} & \textbf{Min} & \textbf{Max} & \textbf{Min} & \textbf{Max} & \textbf{Min} & \textbf{Max} \\
 \midrule
-0--3 months   & 20 & 180 & 10 & 140 & 20 & 320 \\
-3--12 months  & 20 & 250 & 10 & 180 & 20 & 320 \\
-1--3 years    & 20 & 300 & 10 & 200 & 20 & 300 \\
-3--7 years    & 20 & 300 & 10 & 200 & 20 & 300 \\
-7--12 years   & 20 & 300 & 10 & 200 & 15 & 300 \\
-12--18 years  & 20 & 300 & 10 & 200 & 15 & 300 \\
-18--20 years  & 20 & 300 & 10 & 200 & 15 & 300 \\
+0-3 months   & 20 & 180 & 10 & 140 & 20 & 320 \\
+3-12 months  & 20 & 250 & 10 & 180 & 20 & 320 \\
+1-3 years    & 20 & 300 & 10 & 200 & 20 & 300 \\
+3-7 years    & 20 & 300 & 10 & 200 & 20 & 300 \\
+7-12 years   & 20 & 300 & 10 & 200 & 15 & 300 \\
+12-18 years  & 20 & 300 & 10 & 200 & 15 & 300 \\
+18-20 years  & 20 & 300 & 10 & 200 & 15 & 300 \\
 Unknown age   & 20 & 300 & 10 & 200 & 15 & 320 \\
 \bottomrule
 \end{tabular}
-\caption{Plausibility limits for blood pressure and heart rate by age group. When the age is unknown, the widest limits are used. Each age group includes its lower bound and excludes its upper bound.}
+\caption{Plausibility limits for blood pressure and heart rate by age group. 
+When the age is unknown, the widest limits are used. 
+Each age group includes its lower bound and excludes its upper bound.}
 \label{tab:limits_bp_hr}
 \end{table}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{cleaning_strategies/heart_rate_limits.png}
-    \caption{Raw heart rate values (log scales) with the clinical and physiological references used to set the limits. Values outside the age-specific limits are shown in orange. No value lies between the upper limit and the fastest heart rate ever reported.}
+    \caption{Raw heart rate values with the clinical and physiological references used to set the limits. 
+    Values outside the age-specific limits are shown in orange. 
+    No value lies between the upper limit and the fastest heart rate ever reported.}
     \label{fig:heart_rate_limits}
 \end{figure}
 
-After applying the plausibility limits on Table~\ref{tab:limits_bp_hr}, we checked the relation between systolic and diastolic pressure through the pulse pressure (PP), the difference between the two (equation).
+\newpage
 
-By definition, systolic pressure is the highest and diastolic pressure is the lowest in each cardiac cycle, so PP > 0. Since 99\% of the blood pressure values were recorded in 5 mmHg increments, a common rounding habit in clinical practice, any positive difference between them is at least 5 mmHg. We therefore required DBP <= SBP - 5. 
+After applying the plausibility limits on Table~\ref{tab:limits_bp_hr}, 
+we checked the relation between systolic and diastolic pressure through the pulse pressure (PP), 
+the difference between the two:
+$$ PP = SBP - DBP $$
 
-We also set an upper threshold of 160 mmHg (SBP - DBP <= 160) as a wide safety margin. This is well above the value at which a pulse pressure is considered abnormally wide (100 mmHg) and above any combination allowed by the pediatric reference tables. Even combining the highest 99th percentile of systolic pressure (147 mmHg) with the lowest median diastolic pressure (34 mmHg) gives a PP of 113 mmHg. In practice, this rule removed no records, since the largest pulse pressure in the data was 130 mmHg. 
+By definition, systolic pressure is the highest and diastolic pressure is the lowest in each cardiac cycle, 
+so $PP > 0$. 
+Since 99\% of the blood pressure values were recorded in 5 mmHg increments, 
+a common rounding habit in clinical practice, 
+any positive difference between them is at least 5 mmHg. We therefore required that $DBP \leq SBP - 5$. 
 
-We also checked heart rate and systolic pressure together using the shock index, SI = FC/SBP, a ratio used to assess hemodynamic instability. Its normal range is about 0.5/0.7, and in children, values above 0.9/1.22, depending on age, already indicate shock. We set a much wider interval, 0.15 <= SI <= 5, to remove only combinations that cannot correspond to a child attending an outpatient visit. When a record failed this check, we set heart rate and blood pressure to null. In practice, the index ranged from 0.13 to 2.13, and the rule removed a single record: a heart rate of 16 bpm together with a normal systolic pressure of 120 mmHg in an 8-year-old child. This value was within the individual heart rate limit but is incompatible with a normal blood pressure, which illustrates why variables must also be checked in combination. We did not use the age-adjusted shock index thresholds (SIPA) for cleaning, since they identify children in shock rather than measurement errors: in our data, 439 of the 9123 children aged 1 to 17 (4.8\%) exceeded the threshold for their age, and removing them would discard exactly the abnormal cases the models need to learn from.
+We also set an upper threshold of 160 mmHg ($SBP - DBP \leq 160$) as a wide safety margin. 
+This is well above the value at which a pulse pressure is considered abnormally wide (100 mmHg) 
+and above any combination allowed by the pediatric reference tables. 
+Even combining the highest 99th percentile of systolic pressure (147 mmHg) 
+with the lowest median diastolic pressure (34 mmHg) gives a PP of 113 mmHg. 
+In practice, this rule removed no records, since the largest pulse pressure in the data was 130 mmHg. 
 
-Now that all numerical and date variables are initially cleaned, it is for the categorical variables to be normalized and grouped. We started with convenio by converting each value to uppercase and removing accents, punctuation, and whitespace. Then, using a map of all insurance values, we grouped them into a single insurance group name. One example of this is REAL SAUDE, which had values like REAL S, REAL, S REAL, REALS, and RELA SAUDE. The missing values were renamed to DESCONHECIDO for clarity. Numerical values were set to missing.
+We also checked heart rate and systolic pressure together using the shock index, $SI = \frac{FC}{SBP}$, 
+a ratio used to assess hemodynamic instability\footnote{Hemodynamic instability is an insufficient 
+blood flow in the body, being a potential symptom of several conditions, 
+such as high blood pressure or heart disease}. 
+Its normal range is about 0.5/0.7, and, in children, values above 0.9/1.22, depending on age, 
+already indicate shock. 
+We set a much wider interval, 0.15 <= SI <= 5, to remove only combinations that cannot correspond 
+to a child attending an outpatient visit. 
+When a record failed this check, we set heart rate and blood pressure to null. 
+In practice, the index ranged from 0.13 to 2.13, and the rule removed a single record: 
+a heart rate of 16 bpm together with a normal systolic pressure of 120 mmHg in an 8-year-old child. 
+This value was within the individual heart rate limit but is incompatible with a normal blood pressure, 
+which illustrates why variables must also be checked in combination. 
+We did not use the age-adjusted shock index thresholds 
+(SIPA\footnote{SIPA (Shock Index, Pediatric Age-Adjusted) is a ratio of heart rate to systolic blood pressure
+tailored to children's normal age-based vital signs. It shares the same shock index formula, but the results
+interpretation vary with age, since it is adjusted for children, which have much higher
+baseline heart rates and lower blood pressures.}) for cleaning, 
+since they identify children in shock rather than measurement errors. 
+In our data, 439 of the 9123 children aged 1 to 17 (4.8\%) exceeded the threshold for their age, 
+and removing them would discard exactly the abnormal cases the models need to learn from.
 
-Other categorical variables, such as pulsos, ppa, b2, sexo, sopro, and normal\_x\_anormal, only needed normalization and simple mapping.
+Now that all numerical and date variables are initially cleaned, 
+it is time for the categorical variables to be normalized and grouped. 
+We started with convenio by converting each value to uppercase and removing accents, 
+punctuation, and whitespace. 
+Then, using a map of all insurance values, we grouped them, 
+manually and automatically, into a single insurance group name. 
+One example of this is REAL SAUDE, which had values like REAL S, REAL, S REAL, REALS, and RELA SAUDE. 
+The missing values were renamed to DESCONHECIDO for clarity. Numerical values were set to missing.
 
-The remaining categories (hda1 and hda2, motivo1 and motivo2) needed specific rules for missing values. Starting with hda, after normalization:
+Other categorical variables, such as pulsos, ppa, b2, sexo, sopro, and normal\_x\_anormal, 
+only needed normalization and simple mapping.
+
+The remaining categories (hda\_1 and hda\_2, motivo\_1 and motivo\_2) needed specific rules for missing values. 
+Starting with hda, after normalization:
 \begin{itemize}
-    \item If hda2 is missing, and hda1 is non-null, hda2 turns into NENHUM;
+    \item If hda2 is missing, and hda1 is non-null, hda2 turns into NENHUM (none);
     \item If hda1 is missing, and hda2 is non-null, hda2 is promoted to hda1, and hda2 turns into NENHUM;
-    \item If hda1 is Assintomático, but hda2 has an actual symptom, hda2 is promoted to hda1, and hda2 turns into NENHUM, due to contradiction;
+    \item If hda1 is Assintomático (asymptomatic), but hda2 has an actual symptom, 
+    hda2 is promoted to hda1, and hda2 turns into NENHUM, due to contradiction;
     \item If hda2 is Assintomático, but hda1 has an actual symptom, hda2 is turned into NENHUM;
     \item If hda2 has the same symptom as hda1, hda2 turns into NENHUM;
-    \item If both hda values are missing, we set them to NAO REGISTADO.
+    \item If both hda values are missing, we set them to NAO REGISTADO (not registered).
 \end{itemize}
 
-For motivo1 and motivo2, we applied similar rules after normalization. 
+For motivo\_1 and motivo\_2, we applied similar rules after normalization. 
 
-Then, we removed rows with fewer than 3 non-null fields in the key columns (where DESCONHECIDO and NAO REGISTADO are missing values), 100\% duplicate rows, duplicate rows with the same features but different IDs, and, lastly, the ID column, since it was not useful after cleaning. 
+Then, we removed rows with fewer than 3 non-null fields in the key columns 
+(where DESCONHECIDO and NAO REGISTADO are missing values), 
+100\% duplicate rows, duplicate rows with the same features but different IDs, and, lastly, 
+the ID column, since it was not useful after cleaning. 
 
-After this first cleaning process, the dataset went from 17873 lines to 16957 lines, with 781 almost-empty rows removed and 135 duplicates removed.
+After this first cleaning process, the dataset went from 17873 lines to 16957 lines, 
+with 781 almost-empty rows removed and 135 duplicates removed.
 
 \subsubsection{Split data}
-After the initial cleaning process, records without a label (395) were separated from the labeled ones (16562), since they cannot be used to train or evaluate supervised models. They were not used in the rest of this work, and all subsequent steps were applied only to the labeled records. Most also lack clinical examination data (heart murmur, second heart sound, and pulses are missing in 373), suggesting the visit was not completed or not recorded. Nevertheless, we kept them in a separate file for reference.
+After the initial cleaning process, records without a label (395) were separated from the labeled ones (16562), 
+since they cannot be used to train or evaluate supervised models. 
+They were not used in the rest of this work, and all subsequent steps were applied only to the labeled records. 
+Most also lack clinical examination data (heart murmur, second heart sound, and pulses are missing in 373 rows), 
+suggesting the visit was not completed or not recorded. 
+Nevertheless, we kept them in a separate file for reference.
 
 \subsubsection{BIV analysis}
 Using only the labeled records, we analyzed reference growth curves for children by calculating percentiles and z-scores to identify biologically implausible values for each child’s weight, height, BMI, etc. For children aged 2 to 20 years, we used the CDC 2000 growth charts, developed by the US National Center for Health Statistics and also the basis of the growth curves adopted by the Portuguese Directorate-General of Health (DGS). For children under 2 years, we used the WHO Child Growth Standards, as recommended by the CDC for this age group. 
@@ -825,6 +1060,44 @@ In conclusion, after extensive cleaning of a noisy clinical dataset, all analyse
 \section{Bibliography}
 \printbibliography[notcategory=Other References, heading=subbibliography, title={References}]
 \printbibliography[category=Other References, heading=subbibliography, title={Other references}]
+
+\section{Appendix}
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lr}
+\toprule
+Original column name & Standardized column name \\
+\midrule
+IDADE & idade  \\
+Peso & peso  \\
+Altura & altura  \\
+IMC & imc  \\
+PA SISTOLICA & pa\_sistolica  \\
+PA DIASTOLICA & pa\_diastolica  \\
+FC & fc \\
+ID & id \\
+Atendimento & atendimento \\
+DN & dia\_nascimento \\
+Convenio & convenio \\
+PULSOS & pulsos \\
+PPA & ppa \\
+NORMAL X ANORMAL & normal\_x\_anormal \\
+B2 & b2 \\
+SOPRO & sopro \\
+HDA 1 & hda\_1 \\
+HDA2 & hda\_2 \\
+SEXO & sexo \\
+MOTIVO1 & motivo\_1 \\
+MOTIVO2 & motivo\_2 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Standardization of the variable names into snake case.}
+\label{tab:snake_case}
+\end{table}
+
 \end{document}
 
 
