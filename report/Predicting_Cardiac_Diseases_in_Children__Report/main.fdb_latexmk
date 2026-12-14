@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex main"] 1797277514.16109 "main.aux" "main.bbl" "main" 1797277524.09783 0
-  "./main-blx.bib" 1797277523.57508 342 20d1170ef6c1d70c658d70e011e08dba ""
+["bibtex main"] 1797281555.73426 "main.aux" "main.bbl" "main" 1797281565.00455 0
+  "./main-blx.bib" 1797281564.48438 342 20d1170ef6c1d70c658d70e011e08dba ""
   "./refs.bib" 1797271915.04248 4284 630f533083a7a5a3725402ebab41e2bc ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/biblatex/biblatex.bst" 1752177141 65510 9a2a51799b543ff279b8ea2dd91ec499 ""
-  "main.aux" 1797277523.57028 30322 96dbf31d6577f303311cc6bdd81e79f1 "pdflatex"
+  "main.aux" 1797281564.47958 30318 f06885688c3aade1be94595a6655265b "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797277514.30402 "/Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex" "main.pdf" "main" 1797277524.09808 0
-  "/Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex" 1797277503.74193 91670 61b7d7743beb454f395855e4c9ecb3e2 ""
+["pdflatex"] 1797281555.85497 "/Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex" "main.pdf" "main" 1797281565.00479 0
+  "/Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/report/Predicting_Cardiac_Diseases_in_Children__Report/main.tex" 1797281545.32041 91391 6fad6234653e7e10f3233c1570428e8d ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -185,12 +185,12 @@
   "cleaning_strategies/weight_height_plausibility.png" 1796922814.46014 553683 1c2ce23a8c557bfbba810c71c77e76e9 ""
   "logos/dcc.png" 1796923802.82377 22364 fe7284e26f82bea2acdcd3be6bee3a0e ""
   "logos/fcup.png" 1796923801.21668 4745 f77665395894e988a9cbc62d43304aba ""
-  "main.aux" 1797277523.57028 30322 96dbf31d6577f303311cc6bdd81e79f1 "pdflatex"
-  "main.bbl" 1797277514.29878 14737 295899edf29901a1cf54735c3c1b7062 "bibtex main"
-  "main.out" 1797277523.57406 3316 49a56c7a25f222b40ae530d8ca4a8ba4 "pdflatex"
-  "main.run.xml" 1797277523.57572 2516 536d7343c39e11e05cdd0f2fd3f4c396 "pdflatex"
-  "main.tex" 1797277503.74193 91670 61b7d7743beb454f395855e4c9ecb3e2 ""
-  "main.toc" 1797277523.57577 2000 7c7021f60c16a2e3926948d659363709 "pdflatex"
+  "main.aux" 1797281564.47958 30318 f06885688c3aade1be94595a6655265b "pdflatex"
+  "main.bbl" 1797281555.85118 14737 295899edf29901a1cf54735c3c1b7062 "bibtex main"
+  "main.out" 1797281564.48342 3316 49a56c7a25f222b40ae530d8ca4a8ba4 "pdflatex"
+  "main.run.xml" 1797281564.48501 2516 536d7343c39e11e05cdd0f2fd3f4c396 "pdflatex"
+  "main.tex" 1797281545.32041 91391 6fad6234653e7e10f3233c1570428e8d ""
+  "main.toc" 1797281564.48507 2000 7c7021f60c16a2e3926948d659363709 "pdflatex"
   "multivariate_analysis/cluster_w_exam.png" 1797204371.12664 635593 7c2009c9a49cfbb8b61197a4164eb954 ""
   "multivariate_analysis/mi_ranking.png" 1797200680.23122 84911 b808e8438db908bfd7a0d9ca447f41a6 ""
   "multivariate_analysis/mrmr_scores.png" 1797201334.37824 119354 fce9d3f41330f2d22d3a9e7a15a6dd5c ""
