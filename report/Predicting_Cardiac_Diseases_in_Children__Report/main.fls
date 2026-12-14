@@ -396,6 +396,11 @@ INPUT ./predictive_models/bayesian_dag.png
 INPUT ./predictive_models/bayesian_dag.png
 INPUT ./predictive_models/bayesian_dag.png
 INPUT ./predictive_models/bayesian_dag.png
+INPUT ./predictive_models/all_models_roc_pr_curves.png
+INPUT ./predictive_models/all_models_roc_pr_curves.png
+INPUT ./predictive_models/all_models_roc_pr_curves.png
+INPUT ./predictive_models/all_models_roc_pr_curves.png
+INPUT ./predictive_models/all_models_roc_pr_curves.png
 INPUT main.aux
 INPUT ./main.out
 INPUT ./main.out

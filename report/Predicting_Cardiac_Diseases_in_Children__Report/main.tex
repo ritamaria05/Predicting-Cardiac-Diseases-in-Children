@@ -776,9 +776,24 @@ in the domain-constrained Bayesian network.}
 
 Bayesian Networks are graphical models that represent cause-and-effect relationships between variables using probabilities. The Bayesian network represented in Figure X was built on a discrete version of the data: twelve variables plus the target, with heart rate grouped into tertiles relative to the median of children of the same age and missing values kept as an explicit category. We learned its structure by hill climbing with the BIC score (at most four parents per node), forbidding clinically impossible directions: no variable can influence sex, age, or insurer, and neither the diagnosis nor the exam findings can influence the reason for referral or the symptoms. We reversed edges learned in a forbidden direction. We then estimated the conditional probabilities with a Bayesian estimator and obtained predictions by exact inference. The arrows describe conditional dependencies, not causes. The Markov blanket of the diagnosis (the set of variables that makes it independent of all the others) includes the murmur, the reason for referral, the second heart sound, the pulse, the age-adjusted heart rate, and the age group. Sex, insurer, blood pressure, BMI category, and symptoms lie outside it, consistent with the previous analyses. The network reached a test ROC-AUC of 0.946, the same as the other models, and treating missing values as a separate category or marginalizing them gave identical results. Its main advantage is that it can be queried directly. The probability of an abnormal diagnosis rises from about 40\% with no information to 96\% when a systolic murmur is heard, and falls to 9\% when there is no murmur and the second heart sound is normal. Without a murmur but with a hyperphonetic second heart sound, it rises again to 84\%, confirming the importance of thisr are finding. Among children without a murmur, the risk stays low for those referred before surgery or for sports clearance and is higher for those referred for symptoms with a high heart rate for their age.
 
-
+To understand where the models fail, we examined the random forest errors on the test set. All 163 false negatives (ANORMAL children classified as NORMAL) are children without a murmur: of the 191 ANORMAL children without a murmur in the test set, the model identified only 28 (15\%). These are the same children observed in the cluster analysis: abnormal but similar to normal children on every recorded variable, so the available data contain no signal to detect them. Their reasons for referral are mostly pre-surgical assessment, symptoms, or none, rather than a known heart condition. Conversely, 41 of the 57 false positives have a systolic murmur, and many were referred precisely because of it; these are most likely children with an innocent murmur, a common and benign finding in childhood, which the models cannot distinguish from a pathological one. Performance also depends on age: sensitivity is 93\% in children under one year, the group with the most ANORMAL cases, and falls to 78\% in adolescents, while specificity stays between 96\% and 98\% in every age group.
 
 \subsection{Comparison}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{predictive_models/all_models_roc_pr_curves.png}
+    \caption{ROC (left) and precision--recall (right) curves of the decision tree, random forest and
+domain-constrained Bayesian network on the test set. The dashed lines show a random classifier
+(ROC) and the prevalence of ANORMAL children (precision--recall).}
+    \label{fig:roc}
+\end{figure}
+
+
+Figure X compares the models on the test set. The ROC curves show, for every possible decision threshold, the proportion of ANOMRLA children correctly identified (sensitivity) against the proportion of NORMAL children wrongly flagged (1 - specificity). Its area (ROC-AUC) is the probability that a randomly chosen ANORMAL child receives a higher score than a randomly chosen NORMAL one. The precision-recall curve shows, for each level of sensitivity, the proportion of children classified as ANORMAL who really are. It is more informative when the classes are imbalanced, and its baseline is the prevalence of ANORMAL children (40\%), not 0.5. The three models' curves are nearly superimposed: ROC-AUCs of 0.944 for the decision tree, 0.946 for the Bayesian network, and 0.952 for the random forest, with PR-AUCs between 0.937 and 0.949. All curves rise steeply at first because children with a murmur are identified with almost no false positives, then flatten: beyond about 87\% sensitivity, each additional ANORMAL child detected costs many false positives, since the remaining ones have no murmur and look like normal children. This shape reflects the same limitation seen in the error analysis, and it affects every model.
+
+
 
 \section{Discussion and Main Conclusions}
 \nocite{guinness_teen_height,auc_google}

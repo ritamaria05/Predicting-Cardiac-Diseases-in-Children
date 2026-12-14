@@ -192,8 +192,8 @@ DEFAULT_RF_PARAMS = {
 
 def load_or_refit_tree_rf():
     """Load saved DT/RF pipelines if present, otherwise refit using the tuned hyperparameters."""
-    dt_path = os.path.join(ROOT, "results", "models", "decision_tree.joblib")
-    rf_path = os.path.join(ROOT, "results", "models", "random_forest.joblib")
+    dt_path = os.path.join(ROOT, "results", "modeling", "models", "decision_tree.joblib")
+    rf_path = os.path.join(ROOT, "results", "modeling", "models", "random_forest.joblib")
     if os.path.exists(dt_path) and os.path.exists(rf_path):
         return joblib.load(dt_path), joblib.load(rf_path)
 
