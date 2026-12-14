@@ -72,34 +72,46 @@ def evaluate_classifier(name, search, X_test, y_test):
     return metrics, y_prob, y_pred
 
 
-def plot_tree_rules(dt_pipe, out_path):
-    """Plot top 3 levels of the pruned Decision Tree for clinical rule inspection."""
+def plot_tree_rules(dt_pipe, out_path, cat_cols=MODEL_CATEGORICAL):
+    """Top 3 levels of the Decision Tree, with readable conditions and the report's colours."""
+    import re
+    import matplotlib.colors as mcolors
+
     prep = dt_pipe.named_steps["prep"]
     clf = dt_pipe.named_steps["clf"]
     clean_names = [
         n.replace("num__missingindicator_", "miss_").replace("num__", "").replace("cat__", "")
         for n in prep.get_feature_names_out()
     ]
+    fig, ax = plt.subplots(figsize=(22, 10))
+    nodes = plot_tree(clf, max_depth=3, feature_names=clean_names,
+                      class_names=[NEGATIVE, POSITIVE], filled=True, rounded=True,
+                      proportion=True, impurity=False, fontsize=11, ax=ax)
 
-    fig, ax = plt.subplots(figsize=(20, 9))
-    plot_tree(
-        clf,
-        max_depth=3,
-        feature_names=clean_names,
-        class_names=[NEGATIVE, POSITIVE],
-        filled=True,
-        rounded=True,
-        proportion=True,
-        impurity=False,
-        fontsize=8,
-        ax=ax,
-    )
-    ax.set_title(
-        f"Decision Tree: Top 3 Split Levels (Full tree depth={clf.get_depth()}, leaves={clf.get_n_leaves()})",
-        fontsize=13,
-        fontweight="bold",
-        loc="left",
-    )
+    # categorical splits: "sopro_AUSENTE <= 0.5"  ->  "sopro ≠ AUSENTE"
+    cat_pattern = re.compile(rf"^({'|'.join(sorted(cat_cols, key=len, reverse=True))})_(.+) <= 0\.5")
+
+    for t in nodes:
+        txt = t.get_text()
+        box = t.get_bbox_patch()
+        if box is None:
+            continue
+        if txt.strip() == "(...)":                      # truncated branches: light grey
+            box.set_facecolor("#f0f0f0")
+            box.set_edgecolor("#c8c8c8")
+            t.set_color("#909090")
+            continue
+        lines = txt.split("\n")
+        lines[0] = cat_pattern.sub(r"\1 ≠ \2", lines[0])
+        t.set_text("\n".join(lines))
+        # recolour: blue = NORMAL, orange = ANORMAL, stronger = purer node
+        m = re.search(r"value = \[([\d.]+), ([\d.]+)\]", txt)
+        if m:
+            p_norm, p_abn = float(m.group(1)), float(m.group(2))
+            base = np.array(mcolors.to_rgb(BLUE if p_norm >= p_abn else ORANGE))
+            strength = (max(p_norm, p_abn) - 0.5) * 2          # 0 = mixed, 1 = pure
+            box.set_facecolor(1 - (1 - base) * (0.15 + 0.6 * strength))
+
     fig.tight_layout()
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     fig.savefig(out_path, dpi=200, bbox_inches="tight")

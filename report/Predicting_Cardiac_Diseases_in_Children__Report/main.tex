@@ -697,6 +697,85 @@ To find groups of similar patients, we clustered the children without using the 
 
 Without the physical exam findings, the clustering (eight clusters) mainly reproduces the reason for referral and whether the symptoms were recorded, which together account for 66\% of the distance between children. The ANORMAL rate of these clusters (26-79\%) mirrors that of the corresponding reasons for referral (Figure X), so they reveal no structure beyond what this variable already shows.
 \subsection{Predictive Models}
+All models were trained on the same eleven variables, chosen from the previous analysis so each source of information appears only once: age, heart rate, BMI and height z-scores, sex, murmur, second heart sound, pulses, symptoms, grouped reason for referral, and grouped insurer. We excluded blood pressure because it showed no association with the target and was missing in 39\% of records. We trained each model in two versions, with and without physical exam findings (murmur, second heart sound, and pulses), to assess how much could be predicted before the child was examined. We split the data into a training set (80\%) and a test set (20\%), stratified by the target so both retained 40.2\% ANORMAL records. We tuned each model's hyperparameters, including class weighting, using five-fold stratified cross-validation on the training set to maximize ROC-AUC. We used the test set only once to evaluate the final models. Imputation, encoding, and standardization were fitted inside each model’s pipeline on the training data only. Because the classes are imbalanced, we compared models mainly by ROC-AUC and PR-AUC, along with sensitivity and specificity, rather than accuracy alone, since a model that always predicts NORMAL would reach 59.8\%.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{predictive_models/decision_tree_top_rules.png}
+    \caption{First three levels of the decision tree trained with the physical exam findings (full tree:
+depth 12, 76 leaves). Each node shows the percentage of training records that reach it and the proportion
+of NORMAL and ANORMAL records, weighted so that both classes count equally (the tuned tree uses balanced
+class weights); blue nodes are mostly NORMAL and orange nodes mostly ANORMAL. Branches below the third
+level are omitted. In each split, the left branch is the one where the condition is true.}
+    \label{fig:decision_tree}
+\end{figure}
+A decision tree is a non-parametric supervised learning algorithm used for both classification and regression tasks. It has a hierarchical tree structure consisting of a root node, branches, internal nodes, and leaf nodes. It differs from other models by showing the rules it learned. Figure X shows a tuned decision tree with a maximum depth of 12 levels that achieved a test ROC-AUC of 0.944, close to its cross-validation value, indicating it does not overfit despite the depth. The first split is the murmur: children with a murmur (36\% of the training records) are almost all classified as ANORMAL, and subsequent splits in this branch only refine that probability. Among children without a murmur, the second heart sound comes next: an abnormal B2 leads to ANORMAL even though it concerns only 1\% of children, illustrating how a rare category can be so decisive. Children without a murmur and with a normal B2 are mostly NORMAL, but the proportion of ANORMAL rises from about 1 in 10 to 1 in 4 when the heart rate exceeds 113 bpm. The tree therefore reproduces the ranking obtained in the previous analyses: murmur, second heart sound, and heart rate. Without physical exam findings, its ROC-AUC drops to 0.746.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{predictive_models/feature_importance.png}
+    \caption{Variable importance in the tree-based models. (A) Impurity-based (Gini) importance in the decision
+tree and the random forest, computed on the training data, with the importance of all categories of a
+variable summed. (B) Permutation importance of the random forest: mean drop in test ROC-AUC when each
+variable is randomly shuffled (15 repetitions; bars show one standard deviation). (C) Permutation importance
+of the random forest trained without the physical exam findings (test ROC-AUC = 0.768).}
+    \label{fig:feature_importance}
+\end{figure}
+
+Random forest is a commonly used machine learning algorithm that combines the output of multiple decision trees to reach a single result. Feature importance in random forests measures how much each feature contributes to the model’s prediction accuracy. The random forest (300 trees, max depth 12) achieved a test ROC-AUC of 0.952, only slightly above the single decision tree, suggesting that a more complex model adds little when one variable dominates. Figure X compares two measures of variable importance. The impurity-based importance (A), computed on the training data, attributes 84\% of the forest’s decisions and 94\% of the tree’s decisions to the murmur. The permutation importance (B), measured on the test set as the drop in ROC-AUC when a variable is randomly shuffled, confirms this ranking without the bias of impurity measures towards variables with many values: shuffling the murmur lowers the AUC by 0.37, while heart rate and the second heart sound lower it by about 0.01, and the remaining variables by less. When the forest is trained without the exam findings ©, reason for referral replaces the murmur, since children are often referred precisely because a murmur was heard, followed by heart rate, symptoms, and age. The insurer group also carries information in this model that most likely reflects differences between the populations covered by each insurer rather than a clinical effect.
+
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Predictive Model & Test ROC-AUC & Sensitivity (\%) & Specificity (\%) & Without exam (AUC) \\
+\midrule
+SVM & 0.937 & 85.6 & 96.9 & 0.750 \\
+Logistic Regression & 0.945 & 87.2 & 97.0 & 0.748 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Results of classifiers SVM and Logistic Regression.}
+\label{tab:classifiers}
+\end{table}
+
+The SVM and logistic regression were trained on the same variables and split as the tree-based models, with the numerical variables standardized in the pipeline, since both methods depend on variable scale. For the SVM, cross-validation chose an RBF kernel with strong regularization (C=0.1, gamma=0.1) over a linear kernel. For logistic regression, we used an L2-regularised model with C=0.1. Both use balanced class weights. The logistic regression achieved a test ROC-AUC of 0.945, matching the decision tree and close to the random forest (0.952), while the SVM reached 0.937. That a linear model performs as well as the tree-based models, and that the non-linear kernel brings no improvement, suggests the relationship between the variables and the diagnosis is essentially simple: one dominant variable, the murmur, plus small additive effects. Without the exam findings, both models drop to a ROC-AUC of about 0.75. At the default decision threshold, the logistic regression detects more ANORMAL children (sensitivity 58\% vs. 53\%), while the SVM produces fewer false alarms (specificity 85\% vs. 80\%).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{predictive_models/bayesian_dag.png}
+    \caption{Structure of the domain-constrained Bayesian network. The target is shown in orange and the
+variables of its Markov blanket in dark blue; the remaining variables are conditionally independent of
+the diagnosis given the Markov blanket.}
+    \label{fig:bayesian}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Evidence} & \textbf{P(ANORMAL)} \\
+\midrule
+None (prior)                                                      & 40.6\% \\
+Systolic murmur                                                   & 96.1\% \\
+Continuous murmur                                                 & 64.4\% \\
+No murmur, normal second heart sound                              & 9.0\%  \\
+No murmur, hyperphonetic second heart sound                       & 83.6\% \\
+No murmur, under 1 year, referred for symptoms                    & 12.6\% \\
+No murmur, under 1 year, referred before surgery                  & 7.4\%  \\
+No murmur, 6--12 years, referred for sports clearance             & 5.9\%  \\
+No murmur, 6--12 years, referred for symptoms, high heart rate    & 18.3\% \\
+\bottomrule
+\end{tabular}
+\caption{Probability of an abnormal diagnosis given different evidence, obtained by exact inference
+in the domain-constrained Bayesian network.}
+\label{tab:bn_queries}
+\end{table}
+
+Bayesian Networks are graphical models that represent cause-and-effect relationships between variables using probabilities. The Bayesian network represented in Figure X was built on a discrete version of the data: twelve variables plus the target, with heart rate grouped into tertiles relative to the median of children of the same age and missing values kept as an explicit category. We learned its structure by hill climbing with the BIC score (at most four parents per node), forbidding clinically impossible directions: no variable can influence sex, age, or insurer, and neither the diagnosis nor the exam findings can influence the reason for referral or the symptoms. We reversed edges learned in a forbidden direction. We then estimated the conditional probabilities with a Bayesian estimator and obtained predictions by exact inference. The arrows describe conditional dependencies, not causes. The Markov blanket of the diagnosis (the set of variables that makes it independent of all the others) includes the murmur, the reason for referral, the second heart sound, the pulse, the age-adjusted heart rate, and the age group. Sex, insurer, blood pressure, BMI category, and symptoms lie outside it, consistent with the previous analyses. The network reached a test ROC-AUC of 0.946, the same as the other models, and treating missing values as a separate category or marginalizing them gave identical results. Its main advantage is that it can be queried directly. The probability of an abnormal diagnosis rises from about 40\% with no information to 96\% when a systolic murmur is heard, and falls to 9\% when there is no murmur and the second heart sound is normal. Without a murmur but with a hyperphonetic second heart sound, it rises again to 84\%, confirming the importance of thisr are finding. Among children without a murmur, the risk stays low for those referred before surgery or for sports clearance and is higher for those referred for symptoms with a high heart rate for their age.
+
 
 
 \subsection{Comparison}

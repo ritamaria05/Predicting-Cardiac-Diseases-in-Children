@@ -1,9 +1,9 @@
 scenario,P(ANORMAL)_%
-1. Prior (no evidence observed),40.2
-2. Systolic murmur present (sopro=SISTOLICO),96.0
-3. Continuous murmur present (sopro=CONTINUO),75.8
-"4. Murmur absent + normal B2 (sopro=AUSENTE, b2=NORMAL)",8.4
-"5. Murmur absent + abnormal B2 (sopro=AUSENTE, b2=HIPERFONETICA)",82.5
+1. Prior (no evidence observed),40.6
+2. Systolic murmur present (sopro=SISTOLICO),96.1
+3. Continuous murmur present (sopro=CONTINUO),64.4
+"4. Murmur absent + normal B2 (sopro=AUSENTE, b2=NORMAL)",9.0
+"5. Murmur absent + abnormal B2 (sopro=AUSENTE, b2=HIPERFONETICA)",83.6
 6. Silent infant <1 referred for symptoms,12.6
 7. Silent infant <1 pre-surgical screening,7.4
 8. Silent child 6-<12 sports clearance,5.9

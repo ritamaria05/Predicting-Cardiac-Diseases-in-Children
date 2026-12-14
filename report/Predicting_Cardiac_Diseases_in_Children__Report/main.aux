@@ -130,18 +130,28 @@
 \newlabel{tab:logit_importance}{{9}{27}{Importance of each variable in the multiple logistic regression, measured by the likelihood-ratio test: the increase in deviance when the variable is removed from the model with all the others ($\chi ^2$, with df equal to the number of parameters removed). The models use the 10,969 children with all numerical variables recorded; missing values of categorical variables are a separate category}{table.9}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Children projected onto the first two principal components of the standardised numerical variables (7,014 children with all six variables recorded). Points are coloured by diagnosis and the crosses mark the mean of each group; arrows show the loading of each variable on the two components.}}{28}{figure.17}\protected@file@percent }
 \newlabel{fig:pca}{{17}{28}{Children projected onto the first two principal components of the standardised numerical variables (7,014 children with all six variables recorded). Points are coloured by diagnosis and the crosses mark the mean of each group; arrows show the loading of each variable on the two components}{figure.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Map of a random sample of 4,000 children by Gower distance, projected onto two dimensions with principal coordinates analysis (PCoA). Left: the two clusters found by k-medoids (crosses mark the medoids, the most typical child of each cluster). Right: the same map coloured by diagnosis, which was not used to build the clusters.}}{29}{figure.18}\protected@file@percent }
+\newlabel{fig:cluster_map}{{18}{29}{Map of a random sample of 4,000 children by Gower distance, projected onto two dimensions with principal coordinates analysis (PCoA). Left: the two clusters found by k-medoids (crosses mark the medoids, the most typical child of each cluster). Right: the same map coloured by diagnosis, which was not used to build the clusters}{figure.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Predictive Models}{30}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces First three levels of the decision tree trained with the physical exam findings (full tree: depth 12, 76 leaves). Each node shows the percentage of training records that reach it and the proportion of NORMAL and ANORMAL records, weighted so that both classes count equally (the tuned tree uses balanced class weights); blue nodes are mostly NORMAL and orange nodes mostly ANORMAL. Branches below the third level are omitted. In each split, the left branch is the one where the condition is true.}}{30}{figure.19}\protected@file@percent }
+\newlabel{fig:decision_tree}{{19}{30}{First three levels of the decision tree trained with the physical exam findings (full tree: depth 12, 76 leaves). Each node shows the percentage of training records that reach it and the proportion of NORMAL and ANORMAL records, weighted so that both classes count equally (the tuned tree uses balanced class weights); blue nodes are mostly NORMAL and orange nodes mostly ANORMAL. Branches below the third level are omitted. In each split, the left branch is the one where the condition is true}{figure.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces Variable importance in the tree-based models. (A) Impurity-based (Gini) importance in the decision tree and the random forest, computed on the training data, with the importance of all categories of a variable summed. (B) Permutation importance of the random forest: mean drop in test ROC-AUC when each variable is randomly shuffled (15 repetitions; bars show one standard deviation). (C) Permutation importance of the random forest trained without the physical exam findings (test ROC-AUC = 0.768).}}{31}{figure.20}\protected@file@percent }
+\newlabel{fig:feature_importance}{{20}{31}{Variable importance in the tree-based models. (A) Impurity-based (Gini) importance in the decision tree and the random forest, computed on the training data, with the importance of all categories of a variable summed. (B) Permutation importance of the random forest: mean drop in test ROC-AUC when each variable is randomly shuffled (15 repetitions; bars show one standard deviation). (C) Permutation importance of the random forest trained without the physical exam findings (test ROC-AUC = 0.768)}{figure.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Results of classifiers SVM and Logistic Regression.}}{31}{table.10}\protected@file@percent }
+\newlabel{tab:classifiers}{{10}{31}{Results of classifiers SVM and Logistic Regression}{table.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces Structure of the domain-constrained Bayesian network. The target is shown in orange and the variables of its Markov blanket in dark blue; the remaining variables are conditionally independent of the diagnosis given the Markov blanket.}}{32}{figure.21}\protected@file@percent }
+\newlabel{fig:bayesian}{{21}{32}{Structure of the domain-constrained Bayesian network. The target is shown in orange and the variables of its Markov blanket in dark blue; the remaining variables are conditionally independent of the diagnosis given the Markov blanket}{figure.21}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Probability of an abnormal diagnosis given different evidence, obtained by exact inference in the domain-constrained Bayesian network.}}{32}{table.11}\protected@file@percent }
+\newlabel{tab:bn_queries}{{11}{32}{Probability of an abnormal diagnosis given different evidence, obtained by exact inference in the domain-constrained Bayesian network}{table.11}{}}
 \citation{guinness_teen_height}
 \abx@aux@cite{0}{guinness_teen_height}
 \abx@aux@segm{0}{0}{guinness_teen_height}
 \citation{auc_google}
 \abx@aux@cite{0}{auc_google}
 \abx@aux@segm{0}{0}{auc_google}
-\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Map of a random sample of 4,000 children by Gower distance, projected onto two dimensions with principal coordinates analysis (PCoA). Left: the two clusters found by k-medoids (crosses mark the medoids, the most typical child of each cluster). Right: the same map coloured by diagnosis, which was not used to build the clusters.}}{29}{figure.18}\protected@file@percent }
-\newlabel{fig:cluster_map}{{18}{29}{Map of a random sample of 4,000 children by Gower distance, projected onto two dimensions with principal coordinates analysis (PCoA). Left: the two clusters found by k-medoids (crosses mark the medoids, the most typical child of each cluster). Right: the same map coloured by diagnosis, which was not used to build the clusters}{figure.18}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Predictive Models}{30}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Comparison}{30}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Main Conclusions}{30}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Bibliography}{30}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Comparison}{33}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Main Conclusions}{33}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Bibliography}{33}{section.7}\protected@file@percent }
 \abx@aux@number{16}{blood_pressure_percentiles}{0}{nty/global//global/global/global}{1}
 \abx@aux@number{17}{chhabra2012}{0}{nty/global//global/global/global}{2}
 \abx@aux@number{18}{cdc}{0}{nty/global//global/global/global}{3}
@@ -191,4 +201,4 @@
 \abx@aux@defaultlabelprefix{0}{who_sas}{}
 \abx@aux@defaultlabelprefix{0}{auc_google}{}
 \abx@aux@defaultlabelprefix{0}{guinness_teen_height}{}
-\gdef \@abspage@last{31}
+\gdef \@abspage@last{35}

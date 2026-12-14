@@ -110,7 +110,17 @@ def learn_dag(train_df, black_list=None, max_indegree=4):
     for u, v in dag.edges():
         if not model.has_edge(v, u) and not nx.has_path(model, v, u):
             model.add_edge(u, v)
-
+    # enforce the blacklist: the search (or the PDAG -> DAG conversion) may orient
+    # an edge in a forbidden direction; reverse it if allowed, otherwise drop it
+    if black_list:
+        forbidden = set(black_list)
+        for u, v in list(model.edges()):
+            if (u, v) in forbidden:
+                model.remove_edge(u, v)
+                if (v, u) not in forbidden and not nx.has_path(model, u, v):
+                    model.add_edge(v, u)
+        bad = [e for e in model.edges() if e in forbidden]
+        assert not bad, f"forbidden edges remain: {bad}"
     bic_val = bic.score(model)
     bdeu_val = BDeu(train_df, equivalent_sample_size=10).score(model)
     return model, round(bic_val, 2), round(bdeu_val, 2)
