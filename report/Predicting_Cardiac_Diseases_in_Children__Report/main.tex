@@ -112,23 +112,27 @@ Predicting Cardiac Diseases in Children}
 \tableofcontents
 \newpage
 \section{Introduction}
-A stethoscope, a blood pressure cuff, and a scale: the routine measurements from a first cardiology visit may already 
-contain the signals that separate a healthy heart from a sick one. This work asks which of those signals matter most.
+A stethoscope and a blood pressure cuff: the routine measurements from a first cardiology visit may already 
+contain the signals that separate a healthy heart from a sick one. This work identifies which of those 
+signals are most predictive of cardiac pathology in children, thereby informing early diagnostic strategies 
+and guiding clinical decision-making in pediatric cardiology.
 
 Using data from children aged 0 to 19 referred to the cardiology clinic of the Real Hospital Português (Brazil), 
 we applied feature importance methods to rank variables that best predict cardiac pathologies in children. 
 Our dataset includes descriptions of each child's body measurements, blood pressure, heart examination findings, 
 medical history, and referral\footnote{Specialist consultation request/Doctor's note} reasons, 
 along with dates of birth and visit. We aimed to predict whether a child 
-has a normal or abnormal cardiac condition based on their data. 
+has a heart condition (abnormal) or not (normal) based on their data. 
 
 To accomplish this, we first described, reviewed, and cleaned the original dataset (17873 rows), 
 transformed it, and normalized it. 
-Finally, we analyzed the processed data using statistical methods and supervised machine learning models.
+Finally, we approached the processed data statistically: first, we applied statistical methods to explore and 
+describe key relationships within the dataset; subsequently, we implemented supervised machine learning models 
+to evaluate the predictive capacity of the identified variables.
 
 \section{Raw data}
 \subsection{Data Description}
-Attributes can be broadly classified into two main types: \textbf{qualitative and quantitative}.
+Attributes fall into two main types: \textbf{qualitative and quantitative}.
  Each type has different measurement scales, defined below:
 
 \textbf{Qualitative (categorical)}:
@@ -147,7 +151,7 @@ Attributes can be broadly classified into two main types: \textbf{qualitative an
 \begin{itemize}
     \item \textbf{Interval-scaled}: values are measured on a scale of equal units, so differences are meaningful, 
     but there is no true zero point\footnote{Complete absense of the trait}, so ratios (multiplication, division) 
-    are not important (e.g., dates); 
+    are not meaningful (e.g., dates); 
     \item \textbf{Ratio-scaled}: values have a true zero point, so both differences and ratios are meaningful 
     (e.g., weight, height, or age).
 \end{itemize}
@@ -157,8 +161,8 @@ A \textbf{discrete} attribute has a finite or countably infinite set of values, 
 (e.g., any categorical attribute). 
 \textbf{Continuous} attributes can take any value within a given range, including decimals and fractions. 
 They can be measured very precisely and are infinitely divisible (e.g., weight or height). 
-Dates can be a separate classification or a special case of discrete attributes.
-The description of the given features are presented in Table~\ref{tab:attribute_description}.
+Dates, in general, can be a separate classification or a special case of discrete attributes.
+The description of the given features is presented in Table~\ref{tab:attribute_description}.
 
 \begin{table}[h]
     \centering
@@ -188,12 +192,12 @@ The description of the given features are presented in Table~\ref{tab:attribute_
     MOTIVO1 / MOTIVO2 &  Reasons for referral & Nominal & Discrete \\
     \hline
     \end{tabularx}
-    \caption{Attributes of the dataset and their description.}
+    \caption{Dataset attributes and their descriptions.}
     \label{tab:attribute_description}
 \end{table}
 
 \subsection{Preliminary Analysis}
-Initially, we analyzed the raw data visually and statistically to identify the problems that needed addressing more easily. 
+Initially, we analyzed the raw data visually and statistically to identify problems. 
 For each numerical attribute, we computed a statistical summary in Python: 
 missing values, mean, median, mode, standard deviation, minimum and maximum values, quartiles, 
 interquartile range (IQR)\footnote{The interquartile range is the difference between the third and first quartiles ( 
@@ -205,7 +209,7 @@ For the categorical attributes,
 we examined the frequency of each category, the number of distinct values, and the percentage of missing values 
 (Figure~\ref{fig:raw_categorical}). 
 
-This analysis provided insight into how the values were recorded and revealed inconsistencies, noise, and outliers in the data.
+This analysis provided insight into how the values were recorded and revealed inconsistencies and outliers in the data.
 
 \begin{table}[h]
 \centering
@@ -242,7 +246,7 @@ The logarithmic scale keeps these rare values visible, which is precisely what t
 % description of the plots %
 The plots in Figure~\ref{fig:raw_numerical} and the statistics in Table~\ref{tab:raw_summary} reveal several values 
 that are physically impossible for children aged 0 to 19. 
-IDADE contains 122 negative values, as well as ages equal or above 20 ($\geq 20$), 
+IDADE contains 122 negative values, as well as ages equal to or above 20 ($\geq 20$), 
 while Peso has a minimum of -40 kg. Extremely high values also appear in IMC (up to 848 kg/m$^2$), 
 PA SISTOLICA (700 and 990 mmHg), and FC (up to 9288 bpm), which are probably typing errors. 
 
@@ -251,7 +255,7 @@ Altura contains 4460 zeros, and Peso contains 2609, so zero is the most frequent
 That said, the real proportion of missing data is higher than the number of recorded empty cells. 
 
 Because of this noise, IQR proved inconsistent for detecting errors. 
-In Altura, the large number of zeros spreaded the IQR so much that it does not flag any value as an outlier. 
+In Altura, the large number of zeros spread the IQR so much that it does not flag any value as an outlier. 
 In PA DIASTOLICA and FC, the narrow IQR flags clinically credible values, such as 90 mmHg or a heart rate of 140 bpm in infants. 
 Therefore, outlier detection should rely on age-appropriate clinical ranges rather than on the IQR alone.
 
@@ -337,7 +341,7 @@ These variants inflate the number of distinct values and must be unified before 
 \subsection{Main Changes Needed}
 
 These findings showed that several changes were needed before the data could be analysed. 
-Data cleaning consists of correcting errors, typos, duplicates and missing entries in the raw data. 
+Data cleaning consists of correcting errors, typos, duplicates, and missing entries in the raw data. 
 All changes were applied to a copy of the dataset, so the original file was never modified. 
 
 Before deciding how to handle missing data, we examined how it was distributed, guided by the following questions:
@@ -350,14 +354,14 @@ Before deciding how to handle missing data, we examined how it was distributed, 
 Based on this analysis and on the preliminary analysis, the following changes were needed:
 \begin{itemize}
     \item \textbf{Variable names}: Rename variables into snake case (snake\_case, lowercase + underscore)
-    \item \textbf{Categorical variables}: unify inconsistent spellings and capitalisation (e.g., M, Masculino and masculino is SEXO) 
+    \item \textbf{Categorical variables}: unify inconsistent spellings and capitalisation (e.g., M, Masculino and masculino are SEXO) 
     and remove trailing spaces; 
     group the many Convenio categories; 
     distinguish, in HDA and MOTIVO, between no second symptom/reason and not recorded. 
     \item \textbf{Hidden missing values}: Treat placeholders as missing, namely zeros in Altura and Peso, 
     indeterminado in SEXO; 
     Não Calculado and \#VALUE! in PPA and IDADE. 
-    \item \textbf{Dates and formats}: convert all dates, including Excel serial numbers to a single format; 
+    \item \textbf{Dates and formats}: convert all dates, including Excel serial numbers, to a single format; 
     recover dates entered in Convenio by mistake and ages written in DN; 
     correct or remove inconsistent dates; 
     convert FC intervals into a single value.
@@ -408,7 +412,7 @@ We then cleared the convenio cell.
 
 Later, we cleaned the age variable. 
 The recorded values were converted into numeric values and were normalized. 
-Entries such as \#VALUE! were treated as missing, and compared with the age calculated from the birth and visit dates:
+Entries such as \#VALUE! were treated as missing and compared with the age calculated from the birth and visit dates:
 
 $$idade_{calc}=\frac{atendimento-data\_nascimento(days)}{365.25}$$
 
@@ -437,7 +441,7 @@ growth references~\cite{who_growth_standards}~\cite{cdc},
 for all ages within the group and for both sexes. 
 At the extremes, the limits also agree with the documented limits of the human body: 
 the maximum height (273 cm) is just above the tallest person ever reliably measured (272 cm)~\cite{guinness_tallest}, 
-the minimum height (54 cm) is just bellow the smallest adult height ever recorded (54.6 cm)~\cite{guinness_shortest}, 
+the minimum height (54 cm) is just below the smallest adult height ever recorded (54.6 cm)~\cite{guinness_shortest}, 
 while the minimum newborn weight and length (0.4 kg and 25 cm) exclude only a handful of record cases of extremely premature babies 
 (0.2 kg and 23 cm), which are very unlikely to be in a cardiology clinic~\cite{tiniest_babies}.
 
@@ -475,7 +479,7 @@ Unknown age   & 0.4  & 250 & 25 & 273 \\
 After cleaning weight and height, the body mass index (BMI/IMC) was recalculated from them:
 $$\text{IMC}\ (\text{kg/m}^2) = \frac{\text{weight (kg)}}{\text{height}^2\ (\text{m}^2)},$$
 replacing the stored value. 
-Since BMI is derived from the other two variables, the recalculated value is by definition the correct one. 
+Since BMI is derived from the other two variables, the recalculated value is, by definition, the correct one. 
 The stored values had been rounded to whole numbers, and 131 of them did not match their own weight and height. 
 BMI was only kept when both measures were available. 
 When weight or height did not fit the recorded age, we also considered that the age, rather than the measurements, could be wrong. 
@@ -582,7 +586,7 @@ which illustrates why variables must also be checked in combination.
 We did not use the age-adjusted shock index thresholds 
 (SIPA\footnote{SIPA (Shock Index, Pediatric Age-Adjusted) is a ratio of heart rate to systolic blood pressure
 tailored to children's normal age-based vital signs. It shares the same shock index formula, but the results
-interpretation vary with age, since it is adjusted for children, which have much higher
+interpretation varies with age, since it is adjusted for children, which have much higher
 baseline heart rates and lower blood pressures.}) for cleaning, 
 since they identify children in shock rather than measurement errors. 
 In our data, 439 of the 9123 children aged 1 to 17 (4.8\%) exceeded the threshold for their age, 
@@ -654,7 +658,7 @@ that calculate percentiles and z-scores for a child's sex and age for BMI, weigh
 as well as other measurements not needed for this project. 
 We translated them into Python to follow the official method. 
 These programs also flag biologically implausible values (BIV): 
-a BIV is an extreme measurement in growth chart data that falls outside realistic biological limits 
+A BIV is an extreme measurement in growth chart data that falls outside realistic biological limits 
 and is likely due to a data-entry or measurement error. 
 The limits, defined by the WHO and applied by the CDC to the modified z-score, are shown in Table~\ref{tab:biv_limits}.
 
@@ -678,7 +682,7 @@ BMI-for-age       & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
 \label{tab:biv_limits}
 \end{table}
 
-We automatically removed some records when the cause was clearly an error, while flagging others for manual review because, 
+We automatically removed some records when the cause was clearly an error, while flagging others for manual review because 
 depending on clinical context, they may be plausible.
 
 Some records couldn't be scored because age or sex was missing, but we checked them with alternative references 
@@ -706,7 +710,7 @@ and the manual BIV decisions would point to the wrong children, but also because
 Data transformation refers to converting and optimizing data for various purposes, such as analytics, reporting, or storage. 
 It involves structuring and enriching data to ensure accuracy and relevance.
 \subsubsection{PPA and FC analysis}
-Because the original blood pressure category (PPA) was missing or was invalid in most records and was computed from uncleaned values, 
+Because the original blood pressure category (PPA) was missing or invalid in most records and was computed from uncleaned values, 
 we created a new blood pressure category (bp\_cat) using the pediatric reference tables~\cite{blood_pressure_percentiles}. 
 For each child, we looked up the 90th, 95th, and 99th percentiles of blood pressure for their sex, age, and height percentile. 
 We then classified each child, as shown in Table~\ref{tab:bp_categories}. 
@@ -732,7 +736,7 @@ Stage 1 hypertension & 95th to below the 99th percentile \\
 Stage 2 hypertension & 99th percentile or above \\
 \bottomrule
 \end{tabular}
-\caption{Blood pressure categories, based on the percentiles for the child's sex, age and height~\cite{blood_pressure_percentiles}.}
+\caption{Blood pressure categories, based on the percentiles for the child's sex, age, and height~\cite{blood_pressure_percentiles}.}
 \label{tab:bp_categories}
 \end{table}
 
@@ -792,7 +796,7 @@ We also combined motivo2 into 8 groups (motivo2\_grupo), because many have a sim
 cirurgia, atividade física, sopro, sintomas (chest pain, palpitations, dyspnoea, cyanosis, tiredness, pulse changes), 
 fatores de risco (hypertension, dyslipidemia, obesity, family history), outro, nenhum. 
 Lastly, convenio was also combined (convenio\_grupo) to decrease the number of values (62). 
-We kept only those with at least 400 records; the rest was coded as OUTRO. 
+We kept only those with at least 400 records; the rest were coded as OUTRO. 
 DESCONHECIDO becomes missing here. 
 We did this because many rare categories are hard for models and statistical tests to use.
 
@@ -919,11 +923,10 @@ The largest reduction is in the health insurer (convenio),
 whose 439 different spellings correspond to 61 insurer companies. 
 The percentage of missing values decreases in most variables, mainly because nearly empty records were removed. 
 Two exceptions need attention: 
-in hda\_2 and motivo\_2, a blank field was recoded as NENHUM when the main field was filled in, 
+In hda\_2 and motivo\_2, a blank field was recoded as NENHUM when the main field was filled in, 
 so the lower missing rate reflects this interpretation and not recovered information. 
 In sexo, the missing rate increases because 1417 records labeled “Indeterminado” were set to missing. 
-We removed the 1168 records without a target value, and the class proportions remain unchanged 
-(Figure~\ref{fig:target_distribution}). 
+We removed the 1168 records without a target value, and the class proportions remain unchanged (Figure~\ref{fig:target_distribution}). 
 
 \begin{table}[H]
 \centering
@@ -967,8 +970,7 @@ The medians and quartiles, in contrast, are practically unchanged: the errors we
 
 \subsection{Bivariate Analysis}
 
-Bivariate analysis is a statistical method used to examine the relationship between two variables
- (often labeled X and Y) to see how they connect, correlate, or influence one another. 
+Bivariate analysis is a statistical method used to examine the relationship between two variables (often labeled X and Y) to see how they connect, correlate, or influence one another. 
  It helps you spot patterns, associations, or trends. 
  Examples are scatter plots, correlation coefficients, linear regression, and box-plots.
 
@@ -1199,7 +1201,7 @@ with nearly identical means, confirming that the numerical variables alone do no
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
         multivariate_analysis/cluster_w_exam.png}
-    \caption{Map of a random sample of 4000 children by Gower distance (metric that measures how different 
+    \caption{Map of a random sample of 4000 children by Gower distance (a metric that measures how different 
     two records are when your dataset mixes numerical and categorical variables), 
     projected onto two dimensions with
 principal coordinates analysis (PCoA). 
@@ -1239,7 +1241,7 @@ so they reveal no structure beyond what this variable already shows.
 All models were trained on the same 11 variables, chosen from the previous analysis so each source of information appears only once: 
 age, heart rate, BMI and height z-scores, sex, murmur, second heart sound, pulses, symptoms, grouped reason for referral, 
 and grouped insurer. 
-We excluded blood pressure because it showed no affiliation with the target and was missing in 39\% of records. 
+We excluded blood pressure because it showed no association with the target and was missing in 39\% of records. 
 We trained each model in two versions, with and without physical exam findings 
 (murmur, second heart sound, and pulses), to assess how much could be predicted before the child was examined. 
 We split the data into a training set (80\%) and a test set (20\%), stratified by the target so both retained 40.2\% ANORMAL records. 
@@ -1323,7 +1325,7 @@ For the SVM, cross-validation chose an RBF kernel with strong regularization (C=
 For logistic regression, we used an L2-regularised model with C=0.1. Both use balanced class weights. 
 The logistic regression achieved a test ROC-AUC of 0.945, matching the decision tree and close to the random forest (0.952), 
 while the SVM reached 0.937. 
-The linear model performs as well as the tree-based models, and that the non-linear kernel brings no improvement. 
+The linear model performs as well as the tree-based models, and the non-linear kernel brings no improvement. 
 This suggests the relationship between the variables and the diagnosis is essentially simple: one dominant variable, the murmur, 
 plus small additional effects. 
 Without the exam findings, both models drop to a ROC-AUC of about 0.75. At the default decision threshold, 
@@ -1403,7 +1405,7 @@ and falls to 78\% in adolescents, while specificity stays between 96\% and 98\% 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{predictive_models/all_models_roc_pr_curves.png}
-    \caption{ROC (left) and precision-recall (right) curves of the decision tree, random forest and
+    \caption{ROC (left) and precision-recall (right) curves of the decision tree, random forest, and
 domain-constrained Bayesian network on the test set. The dashed lines show a random classifier
 (ROC) and the prevalence of ANORMAL children (precision-recall).}
     \label{fig:roc}
@@ -1445,7 +1447,7 @@ For practical use, the interpretable models, namely the decision tree, the logis
 since they lose almost nothing in performance and make their decisions explicit. 
 The Bayesian network, in particular, can be queried directly and provides probabilities based on a combination of findings.
 
-The model was also trained without physical exam findings, because most diagnosis is directly associated with the clinic's examinations. 
+The model was also trained without physical exam findings, because most diagnoses are directly associated with the clinic's examinations. 
 Without them, the ROC-AUC drops to about 0.75: the reason for referral becomes the main predictor, followed by heart rate, symptoms, and age. 
 Information available before examination allows a moderate, but not sufficient, discrimination.
 
@@ -1460,7 +1462,7 @@ The work has further limitations.
 Blood pressure was missing in 39\% of records, mostly in infants, and gestational age was unavailable, limiting assessment of very small infants. 
 The diagnosis is binary, with no information on the type of heart disease, and the data come from a single hospital, 
 recorded mostly between 2003 and 2010, which limits how far the results generalize. 
-Part of the manual review of implausible growth values was assisted by AI, due to the amount of rows to be assessed. 
+Part of the manual review of implausible growth values was assisted by AI, due to the number of rows to be assessed. 
 Finally, we did not train any Bayesian network without the exam findings.
 
 Future work could use the best model to predict the 395 unlabelled records, 
@@ -1479,7 +1481,6 @@ remain the main challenge.
 
 \begin{table}[h]
 \centering
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{lr}
 \toprule
 Original column name & Standardized column name \\
@@ -1507,7 +1508,6 @@ MOTIVO1 & motivo\_1 \\
 MOTIVO2 & motivo\_2 \\
 \bottomrule
 \end{tabular}
-}
 \caption{Standardization of the variable names into snake case.}
 \label{tab:snake_case}
 \end{table}
