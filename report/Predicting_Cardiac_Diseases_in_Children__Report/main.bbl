@@ -71,6 +71,64 @@
     \field{year}{2012}
   \endentry
 
+  \entry{cdc_bmi_for_age}{online}{}{}
+    \name{author}{2}{}{%
+      {{hash=fDCC}{%
+         prefix={for},
+         prefixi={f\bibinitperiod},
+         family={Disease\bibnamedelima Control},
+         familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+         given={Centers},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={(CDC)},
+         familyi={C\bibinitperiod},
+         given={Prevention},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DCCfCP1}
+    \strng{fullhash}{DCCfCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{CDC Extended BMI-for-age Growth Charts}
+    \verb{url}
+    \verb https://www.cdc.gov/growthcharts/Extended-BMI-Charts.html
+    \endverb
+  \endentry
+
+  \entry{cdc_growth_charts}{online}{}{}
+    \name{author}{2}{}{%
+      {{hash=fDCC}{%
+         prefix={for},
+         prefixi={f\bibinitperiod},
+         family={Disease\bibnamedelima Control},
+         familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+         given={Centers},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={(CDC)},
+         familyi={C\bibinitperiod},
+         given={Prevention},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DCCfCP1}
+    \strng{fullhash}{DCCfCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{CDC Growth Charts}
+    \verb{url}
+    \verb https://www.cdc.gov/growthcharts/cdc-growth-charts.htm
+    \endverb
+  \endentry
+
   \entry{cdc}{online}{}{}
     \name{author}{2}{}{%
       {{hash=fDCC}{%
@@ -98,6 +156,35 @@
     \verb{url}
     \verb https://www.cdc.gov/growth-chart-training/hcp/overview/features-and-d
     \verb ata.html
+    \endverb
+  \endentry
+
+  \entry{cdc_bmi_cat}{online}{}{}
+    \name{author}{2}{}{%
+      {{hash=fDCC}{%
+         prefix={for},
+         prefixi={f\bibinitperiod},
+         family={Disease\bibnamedelima Control},
+         familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+         given={Centers},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={(CDC)},
+         familyi={C\bibinitperiod},
+         given={Prevention},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DCCfCP1}
+    \strng{fullhash}{DCCfCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{Child and Teen BMI categories}
+    \verb{url}
+    \verb https://www.cdc.gov/bmi/child-teen-calculator/bmi-categories.html
     \endverb
   \endentry
 
@@ -320,6 +407,26 @@
     \endverb
     \field{journaltitle}{Journal of Applied Physiology}
     \field{year}{1985}
+  \endentry
+
+  \entry{dgs_growth_curves}{manual}{}{}
+    \name{author}{1}{}{%
+      {{hash=dSDDG}{%
+         prefix={de},
+         prefixi={d\bibinitperiod},
+         family={Saúde\bibnamedelima (DGS)},
+         familyi={S\bibinitperiod\bibinitdelim D\bibinitperiod},
+         given={Direção\bibnamedelima Geral},
+         giveni={D\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SDDGd1}
+    \strng{fullhash}{SDDGd1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{title}{Consultas de Vigilância de Saúde Infantil e Juvenil - ACTUALIZAÇÃO DAS CURVAS DE CRESCIMENTO}
   \endentry
 
   \entry{rch_svt}{online}{}{}

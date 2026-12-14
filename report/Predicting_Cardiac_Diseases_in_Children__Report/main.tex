@@ -631,11 +631,32 @@ suggesting the visit was not completed or not recorded.
 Nevertheless, we kept them in a separate file for reference.
 
 \subsubsection{BIV analysis}
-Using only the labeled records, we analyzed reference growth curves for children by calculating percentiles and z-scores to identify biologically implausible values for each child’s weight, height, BMI, etc. For children aged 2 to 20 years, we used the CDC 2000 growth charts, developed by the US National Center for Health Statistics and also the basis of the growth curves adopted by the Portuguese Directorate-General of Health (DGS). For children under 2 years, we used the WHO Child Growth Standards, as recommended by the CDC for this age group. 
+Using only the labeled records, we analyzed reference growth curves for children by calculating percentiles 
+and z-scores to identify biologically implausible values for each child's weight, height, BMI, etc. 
+For children aged 2 to 20 years, we used the CDC 2000 growth charts~\cite{cdc_growth_charts}, developed by the US National Center for Health Statistics 
+and also the basis of the growth curves adopted by the Portuguese Directorate-General of Health (DGS)~\cite{dgs_growth_curves}. 
+For children under 2 years, we used the WHO Child Growth Standards~\cite{who_growth_standards}, as recommended by the CDC for this age group. 
 
-Percentiles are the most commonly used clinical indicator to assess child and adolescent growth patterns. Percentiles show a person's position by indicating what percentage of the reference population the person equals or exceeds. Percentile curves indicate how a child compares to other children of the same sex and age from the growth chart reference population. A z-score is a statistical measure indicating how far a given measure is from the mean (or average). Z-scores have direct relationships with percentiles - every z-score has a corresponding percentile. Since weight and BMI are skewed, the growth charts compute z-scores with the LMS method, which corrects for this skewness. At the extremes, however, this method compresses the scale, so very high values receive z-scores that do not look extreme. For this reason, the CDC flags outliers with a modified z-score, which measures the distance from the median in units of half the distance between the median and the value at z = 2.
+Percentiles are the most commonly used clinical indicator to assess child and adolescent growth patterns. 
+Percentiles show a person's position by indicating what percentage of the reference population the person equals or exceeds. 
+Percentile curves indicate how a child compares to other children of the same sex and age from the growth chart reference population. 
+A z-score (standard deviation score) is a statistical measure indicating how far a given measure is from the mean (or average). 
+Z-scores have direct relationships with percentiles: every z-score has a corresponding percentile. 
+Since weight and BMI are skewed, the growth charts compute z-scores with the LMS\footnote{The LMS method (Lambda-Mu-Sigma) converts a measurement
+into a z-score by adjusting for skewness across age or another covariate.} method, 
+which corrects for this skewness. 
+At the extremes, however, this method compresses the scale, so very high values receive z-scores that do not look extreme. 
+For this reason, the CDC flags outliers with a modified z-score, 
+which measures the distance from the median in units of half the distance between the median and the value at $z = 2$.
 
-The CDC provides SAS programs and reference files for both its charts (2 to 20 years) and WHO charts (0 to 2 years) that calculate percentiles and z-scores for a child's sex and age for BMI, weight, height, and head circumference, as well as other measurements not needed for this project. We translated them into Python to follow the official method. These programs also flag biologically implausible values (BIV): a BIV is an extreme measurement in growth chart data that falls outside realistic biological limits and is likely due to a data-entry or measurement error. The limits, defined by the WHO and applied by the CDC to the modified z-score, are shown in Table X.
+The CDC provides SAS programs~\cite{cdc_sas}~\cite{who_sas} and reference files for both its charts (2 to 20 years) and WHO charts (0 to 2 years) 
+that calculate percentiles and z-scores for a child's sex and age for BMI, weight, height, and head circumference, 
+as well as other measurements not needed for this project. 
+We translated them into Python to follow the official method. 
+These programs also flag biologically implausible values (BIV): 
+a BIV is an extreme measurement in growth chart data that falls outside realistic biological limits 
+and is likely due to a data-entry or measurement error. 
+The limits, defined by the WHO and applied by the CDC to the modified z-score, are shown in Table~\ref{tab:biv_limits}.
 
 \begin{table}[H]
 \centering
@@ -657,23 +678,47 @@ BMI-for-age       & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
 \label{tab:biv_limits}
 \end{table}
 
-We automatically removed some records when the cause was clearly an error, while flagging others for manual review because, depending on clinical context, they may be plausible.
+We automatically removed some records when the cause was clearly an error, while flagging others for manual review because, 
+depending on clinical context, they may be plausible.
 
-Some records couldn't be scored because age or sex was missing, but we checked them with alternative references (weight-for-length, which does not require age, or both genders) and removed them only if they were implausible in every case. 
+Some records couldn't be scored because age or sex was missing, but we checked them with alternative references 
+(weight-for-length, which does not require age, or both genders) and removed them only if they were implausible. 
 
-With this cleanup, we removed 274 records, leaving a final count of 16288 rows. In addition, 318 records were flagged: 123 were removed automatically, and 186 were reviewed manually (142 removed, 44 kept); 9 of the unscored records were removed. AI aided the manual reviews by summarising the evidence for each case.
+With this cleanup, we removed 274 records, leaving a final count of 16288 rows. 
+In addition, 318 records were flagged: 123 were removed automatically, and 186 were reviewed manually (142 removed, 44 kept); 
+9 of the unscored records were removed. 
+AI aided the manual reviews by summarising the evidence for each case.
 
-The dataset given has a limitation: no gestational age. Because WHO standards assume full-term babies, we carefully analyzed z-scores for very small infants and kept many, assuming this possibility.
+The dataset given has a limitation: no gestational age. 
+Because WHO standards assume full-term babies, we carefully analyzed z-scores for very small infants and kept some, 
+assuming the possibility of premature babies.
 
 \subsubsection{Row cleaning}
-We then applied a row-level cleanup again to remove rows without information (none of age, sex, weight, height, BMI, systolic and diastolic pressure were filled in), with a contradictory target (same child, same visit date, with a different label), and duplicates that weren’t as complete, by keeping the more complete row in that case. This removed 200 records, so the dataset now has 16088 lines. This was done after the BIV analysis because removing rows earlier would shift row positions, and the manual BIV decisions would point to the wrong children.
+We then applied a row-level cleanup again to remove rows without information 
+(none of age, sex, weight, height, BMI, systolic and diastolic pressure were filled in), 
+with a contradictory target (same child, same visit date, with a different label), 
+and duplicates that weren't as complete, by keeping the more complete row in that case. 
+This removed 200 records, so the dataset now has 16088 lines. 
+This was done after the BIV analysis because removing rows earlier would shift row positions, 
+and the manual BIV decisions would point to the wrong children, but also because we cleaned more values due to BIV, leaving some rows emptier.
 
 \subsection{Data Transformation}
-Data transformation refers to converting and optimizing data for various purposes, such as analytics, reporting, or storage. It involves cleaning, structuring, and enriching data to ensure accuracy and relevance.
+Data transformation refers to converting and optimizing data for various purposes, such as analytics, reporting, or storage. 
+It involves structuring and enriching data to ensure accuracy and relevance.
 \subsubsection{PPA and FC analysis}
-Because the original blood pressure category (PPA) was missing or invalid in most records and was computed from uncleaned values, we created a new blood pressure category (bp\_cat) using the pediatric reference tables. For each child, we looked up the 90th, 95th, and 99th percentiles of blood pressure for their sex, age, and height percentile. We then classified each child, as shown in Table~\ref{tab:bp_categories}. We did this separately for systolic and diastolic pressure, and chose the higher of the two as the category. Since the tables sed only cover 1 to 17 years, we rounded each age to the nearest year, and children outside this range could not be classified. 
+Because the original blood pressure category (PPA) was missing or was invalid in most records and was computed from uncleaned values, 
+we created a new blood pressure category (bp\_cat) using the pediatric reference tables~\cite{blood_pressure_percentiles}. 
+For each child, we looked up the 90th, 95th, and 99th percentiles of blood pressure for their sex, age, and height percentile. 
+We then classified each child, as shown in Table~\ref{tab:bp_categories}. 
+We did this separately for systolic and diastolic pressure, and chose the higher of the two as the category. 
+Since the tables only cover 1 to 17 years, the children outside this range could not be classified. 
 
-The new category could be computed for 7476 records. Most others had no blood pressure recorded (6226), and the rest lacked height, sex, or an age within the table range. Where both the original PPA and the new category exist (6933 records), they agree in 94.8\% of the cases. When they differ, they differ by only one level. Also, 543 records had no usable original PPA (Não Calculado or \#VALUE!) and now have a category.
+The new category could be computed for 7476 records. 
+Most others had no blood pressure recorded (6226), and the rest lacked height, sex, or an age within the table range. 
+Where both the original PPA and the new category exist (6933 records), they agree in 94.8\% of the cases. 
+When they differ, they differ by only one level. 
+Also, 543 records had no usable original PPA (Não Calculado or \#VALUE!) and now have a category.
+
 \begin{table}[H]
 \centering
 \small
@@ -690,53 +735,157 @@ Stage 2 hypertension & 99th percentile or above \\
 \caption{Blood pressure categories, based on the percentiles for the child's sex, age and height~\cite{blood_pressure_percentiles}.}
 \label{tab:bp_categories}
 \end{table}
+
 \subsubsection{New features}
-We also simplified many features into categories. We grouped age into bins: [0,1[ (2591), [1,2[ (961), [2,6[ (4655), [6,12[ (5431), [12,20[ (1802), because these cuts follow the actual growth of a child (infancy, early childhood, school age and adolescence), and coincide with the points where the references change.
+We also simplified many features into categories. 
+We grouped age into bins: [0,1[ (2591), [1,2[ (961), [2,6[ (4655), [6,12[ (5431), [12,20[ (1802), 
+because these cuts follow the actual growth of a child (infancy, early childhood, school age and adolescence), 
+and coincide with the points where the references change.
 
-The body mass index was also grouped into categories, using the CDC BMI-for-age percentile, the DGS definitions, and the CDC definition for low weight: low weight (<P5, 581), normal ([P5, P85[, 5455), overweight ([P85, P95[, 1373), and obesity (>=P95, 1715). Since these curves start at 2 years, younger children were classified using the WHO weight-for-length z-score and their cut-offs: severe low weight (< -3), low weight ([-3, -2[), normal ([-2, 1]), possible overweight (]1, 2]), overweight (]2,3]), and obesity (> 3). Once again, WHO assumes the babies are full-term, so we couldn’t identify premature babies here. The two categories complement each other by age: 11450 records have one of them, and the rest lack the measurements needed.
+The body mass index was also grouped into categories, using the CDC BMI-for-age percentile~\cite{cdc_bmi_for_age}, 
+the DGS definitions~\cite{dgs_growth_curves}, and the CDC definition for low weight~\cite{cdc_bmi_cat}, 
+and it is shown in Table~\ref{tab:bmi_cat}.
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Category} & \textbf{Percentile interval} & Number of records \\
+\midrule
+Low weight & below 5th percentile & 581 \\
+Normal & [P5, P85[ & 5455 \\
+Overweight & [P85, P95[ & 1373 \\
+Obesity & 95th percentile or above & 1715 \\
+\bottomrule
+\end{tabular}
+\caption{BMI categories (bmi\_cat).}
+\label{tab:bmi_cat}
+\end{table}
 
-To make it easier to compare symptoms with the target, we combined all symptoms in the HDA into a single category (sintomas), turning 8 symptom categories into a binary yes (symptoms)/no (no symptoms) answer. When HDA1 is NÃO REGISTADO, we set it to missing. We also combined motivo2 into 8 groups (motivo2\_grupo), because many have a similar meaning: cardiopatia (congenital or acquired), cirurgia, atividade física, sopro, sintomas (chest pain, palpitations, dyspnoea, cyanosis, tiredness, pulse changes), fatores de risco (hypertension, dyslipidemia, obesity, family history), outro, nenhum. Lastly, convenio was also combined (convenio\_grupo) to decrease the number of values (62). We kept only those with at least 400 records; the rest were coded as OUTRO. DESCONHECIDO becomes missing here. We did this because many rare categories are hard for models and statistical tests to use.
+Since these curves start at 2 years old, younger children were classified using the WHO weight-for-length 
+z-score and their cut-offs (Table~\ref{tab:whz_cat}).
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Category} & \textbf{Weight-for-length z-score cutoffs} \\
+\midrule
+Severe low weight & < -3 \\
+Low weight & [-3, -2[ \\
+Normal & [-2, 1] \\
+Possibly overweight & ]1,2] \\
+Overweight & ]2,3] \\
+Obesity & > 3 \\
+\bottomrule
+\end{tabular}
+\caption{Weight-for-length categories (whz\_cat).}
+\label{tab:whz_cat}
+\end{table}
+ 
+Once again, WHO assumes the babies are full-term, so we couldn't identify premature babies here. 
+The two categories complement each other by age: 11450 records have one of them, and the rest lack the measurements needed.
 
-The last stage of data transformation was adding (normal) z-scores as variables, not just auxiliary values. This was helpful because height and weight depend strongly on age, and the z-score removes that dependency, so the models can compare children of different ages and sexes directly.
+To make it easier to compare symptoms with the target, we combined all symptoms in the HDA into a single category (sintomas), 
+turning 8 symptom categories into a binary yes (symptoms)/no (no symptoms) answer. When HDA1 is NÃO REGISTADO, we set it to missing. 
+We also combined motivo2 into 8 groups (motivo2\_grupo), because many have a similar meaning: cardiopatia (congenital or acquired), 
+cirurgia, atividade física, sopro, sintomas (chest pain, palpitations, dyspnoea, cyanosis, tiredness, pulse changes), 
+fatores de risco (hypertension, dyslipidemia, obesity, family history), outro, nenhum. 
+Lastly, convenio was also combined (convenio\_grupo) to decrease the number of values (62). 
+We kept only those with at least 400 records; the rest was coded as OUTRO. 
+DESCONHECIDO becomes missing here. 
+We did this because many rare categories are hard for models and statistical tests to use.
 
-The final dataset, used for analyses and models that follow, keeps 16088 records and 30 columns: the cleaned originals, the target, PPA, the reference used, the four z-scores, the blood pressure category, and the six new variables. It also dropped the percentiles, BP thresholds, and dates, and treated placeholders like NÃO CALCULADO, NÃO REGISTADO, and DESCONHECIDO as missing values. We also kept a full CSV file that doesn’t drop any columns, just for comparison. 
+The last stage of data transformation was adding (normal) z-scores as variables, not just auxiliary values. 
+This was helpful because height and weight depend strongly on age, and the z-score removes that dependency, 
+so the models can compare children of different ages and sexes directly.
+
+The final dataset, used for analyses and models that follow, keeps 16088 records and 30 columns: 
+the cleaned originals, the target, PPA, the reference used, the four z-scores, the blood pressure category, 
+and the six new variables.
+ It also dropped the percentiles, BP thresholds, and dates, and treated placeholders like NÃO CALCULADO, 
+ NÃO REGISTADO, and DESCONHECIDO as missing values. 
+ We also kept a full CSV file that doesn't drop any columns, just for comparison. 
 
 \subsubsection{Normalization and Standardization}
-Normalization, missing-value imputation, and encoding were applied not to the dataset itself, but within each model’s pipeline. Missing numerical values were replaced with the training-set median, with an additional missingness indicator, and missing categorical values were assigned their own category; categorical variables were then one-hot encoded\footnote{One-hot encoding turns a categorical variable into several binary columns, one per category, so that models that only work with numbers can use it.}. Numerical variables were standardized (equation), only for the methods that depend on distances or coefficients. Standardization was preferred to min-max normalization because, even after cleaning, some variables keep extreme but plausible values, which would compress the remaining values into a narrow interval. In addition, z-scores are already standardized.
-\newpage
+Normalization, missing-value imputation, and encoding were applied not to the dataset itself, but within each model's pipeline. 
+Missing numerical values were replaced with the training-set median, with an additional missingness indicator, 
+and missing categorical values were assigned their own category. 
+Categorical variables were then one-hot encoded\footnote{One-hot encoding turns a categorical 
+variable into several binary columns, one per category, so that models that only work with numbers can use it.}. 
+Numerical variables were standardized ($z = \frac{x - \mu}{\sigma}$), 
+only for the methods that depend on distances or coefficients. 
+Standardization was preferred to min-max normalization ($x' = \frac{x - min(x)}{max(x)-min(x)}$) because, 
+even after cleaning, some variables keep extreme but plausible values, 
+which would compress the remaining values into a narrow interval. 
+In addition, z-scores are already standardized.
+
 \section{Basic Description}
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/numerical_preliminary_analysis_UCMF_analysis.png}
-    \caption{Numerical analysis on the final dataset.\label{fig:final_numerical_analysis}}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        basic_description_final/numerical_preliminary_analysis_UCMF_analysis.png}
+    \caption{Numerical analysis of the cleaned, original variables on the final dataset.}
+    \label{fig:final_numerical_cleaned_analysis}
 \end{figure}
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/categorical_cleaned_UCMF_analysis.png}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        basic_description_final/categorical_cleaned_UCMF_analysis.png}
     \caption{Categorical analysis of the cleaned, original variables on the final dataset.}
     \label{fig:final_cat_cleaned_analysis}
 \end{figure}
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/categorical_new_variables_UCMF_analysis.png}
-    \caption{Categorical analysis of the new features created on the final dataset.}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        basic_description_final/categorical_new_variables_UCMF_analysis.png}
+    \caption{Categorical analysis of the new features created for the final dataset.}
     \label{fig:final_cat_new_features_analysis}
 \end{figure}
-Figure~\ref{fig:final_numerical_analysis} shows the distribution of each main numerical variable (the ones kept from the original columns) after cleaning. Age (idade) and height (altura) no longer have any outliers. The remaining outliers in the other variables are explained by the population rather than by errors. Most BMI (IMC) values above the IQR upper fence belong to children classified as obese by the CDC percentiles, and those below the lower fence were assumed to be newborns. The weight outliers are mostly adolescents aged 12 or older; their normal weight is above the fence because a single IQR is computed for ages 0 to 19, and about half are obese. For heart rate (FC), 80\% of the values above 130 bpm belong to infants under one year, whose normal heart rate is higher. In blood pressure, rounding measurements to multiples of 5 and 10 mmHg makes the interquartile range very narrow, so common values already fall outside the fence. Because these values are physiologically plausible, we kept them.
 
-Figure~\ref{fig:final_cat_cleaned_analysis} shows that male patients slightly exceed the records, with 58\%. Pulse (pulsos) and B2 are almost constant, so they carry little information overall. However, this also suggests that the rare categories (amplos, femorais diminuídos; diminuídos, …) may indicate specific heart conditions, so they still matter for the target. Murmur (sopro) is the most common reason for referral, with 35\% of children having one, so it is a strong predictor. Most children are asymptomatic, and many have no history at all, so the new feature sintomas is useful for summarizing this. 
+Figure~\ref{fig:final_numerical_cleaned_analysis} shows the distribution of each main numerical variable after cleaning. 
+Age (idade) and height (altura) no longer have any outliers. 
+The remaining outliers in the other variables are explained by the population rather than by errors. 
+Most BMI (imc) values above the IQR upper fence belong to children classified as obese by the CDC percentiles, 
+and those below the lower fence were assumed to be newborns. 
+The weight outliers are mostly adolescents aged 12 or older: their normal weight is above the fence 
+because a single IQR is computed for ages 0 to 19, and about half are obese. 
+For heart rate (fc), 80\% of the values above 130 bpm belong to infants under one year, whose normal heart rate is higher. 
+In blood pressure, rounding measurements to multiples of 5 and 10 mmHg makes the IQR very narrow, 
+so common values already fall outside the fence. 
+Because these values are physiologically plausible, we kept them.
 
-Figure~\ref{fig:final_cat_new_features_analysis} shows that blood pressure could be classified for only 46.5\% of records because the rest lack BP, height, or sex, or fall outside the required age range. Of those, 15\% are pre-hypertensive or hypertensive. BMI and weight-for-height categories together cover 11450 children, split by age. Among them, 1715 children above 2 and 97 below 2 are obese. Also, 1373 children aged 2 and older and 252 children aged under 2 are overweight. These categories can’t be compared because they use different references. Additionally, most patients are aged 2 to 12 years old, and most patients don’t have or didn’t record their insurance group. In convenio, OUTRO is the second largest group because it merged many small insurers.
+Figure~\ref{fig:final_cat_cleaned_analysis} shows that male patients slightly exceed the records (58\%). 
+Pulse (pulsos) and B2 are almost constant, so they carry little information overall. 
+However, this also suggests that the rare categories (amplos, femorais diminuídos; diminuídos, etc.) 
+may indicate specific heart conditions, so they still matter for the target. 
+Murmur (sopro) is the most common reason for referral, with 35\% of children having one, so it is a strong predictor. 
+Most children are asymptomatic, and many have no history at all, so the new feature \texttt{sintomas} is useful for summarizing this. 
+
+Figure~\ref{fig:final_cat_new_features_analysis} shows that blood pressure could be classified for only 46.5\% of records 
+because the rest lack BP, height, or sex, or fall outside the required age range. 
+Of those, 15\% are pre-hypertensive or hypertensive. 
+BMI and weight-for-height categories together cover 11450 children, split by age. 
+Among them, 1715 children above 2 and 97 below 2 are obese. 
+Also, 1373 children aged 2 and older and 252 children aged under 2 are overweight. 
+These categories can't be compared because they use different references. 
+Additionally, most patients are aged 2 to 12 years old, and most don't have or didn't record their insurance group. 
+In convenio, OUTRO is the second largest group because it merged many small insurers.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/target_distribution.png}
-    \caption{Target distribution (Normal, Anormal) through the entire pipeline:Initial -> After initial cleaning -> Final.}
+    \caption{Target distribution (Normal, Anormal) through the entire pipeline: 
+    Initial $\rightarrow$ After initial cleaning $\rightarrow$ Final.}
     \label{fig:target_distribution}
 \end{figure}
-As shown in Figure~\ref{fig:target_distribution}, the final dataset has 9622 normal (59.8\%) and 6466 anormal (40.2\%) records. This proportion is practically unchanged at every cleaning stage, so the removed records did not favour either class.
 
-Dates were used only to derive age and were not themselves corrected. A small number of inconsistent dates remain (64 records where the visit precedes birth or the implied age exceeds 20 years); for these, age was set to missing rather than guessed, and the dates were excluded from the analysis dataset.
+As shown in Figure~\ref{fig:target_distribution}, the final dataset has 9622 normal (59.8\%) and 6466 anormal (40.2\%) records. 
+This proportion is practically unchanged at every cleaning stage, so the removed records did not favour either class.
+
+Dates were used only to derive age and were not corrected. 
+A small number of inconsistent dates remain (64 records where the visit precedes birth or the implied age exceeds 20 years). 
+For these, age was set to missing rather than guessed, and the dates were excluded from the analysis dataset.
 
 \begin{table}[H]
 \centering
@@ -760,11 +909,21 @@ hda\_1   & 30.3 & 25.0 & 8   & 8  \\
 hda\_2   & 96.4 & 25.0 & 8   & 8  \\
 \bottomrule
 \end{tabular}
-\caption{Categorical variables before and after cleaning (raw: 17,873 records; final: 16,088).}
+\caption{Categorical variables before and after cleaning (raw: 17873 records; final: 16088).}
 \label{tab:cat_summary}
 \end{table}
 
-Table X summarises the categorical variables. After cleaning, every value belongs to a fixed set of labels. The largest reduction is in the health insurer (convenio), whose 439 different spellings correspond to 61 insurer companies. The percentage of missing values decreases in most variables, mainly because nearly empty records were removed. Two exceptions need attention: In hda\_2 and motivo\_2, a blank field was recoded as NENHUM when the main field was filled in, so the lower missing rate reflects this interpretation and not recovered information. In sexo, the missing rate increases because 1417 records labeled “Indeterminado” were set to missing. We removed the 1168 records without a target value, and the class proportions remain unchanged (Figure X). 
+Table~\ref{tab:cat_summary} summarises the categorical variables. 
+After cleaning, every value belongs to a fixed set of labels. 
+The largest reduction is in the health insurer (convenio), 
+whose 439 different spellings correspond to 61 insurer companies. 
+The percentage of missing values decreases in most variables, mainly because nearly empty records were removed. 
+Two exceptions need attention: 
+in hda\_2 and motivo\_2, a blank field was recoded as NENHUM when the main field was filled in, 
+so the lower missing rate reflects this interpretation and not recovered information. 
+In sexo, the missing rate increases because 1417 records labeled “Indeterminado” were set to missing. 
+We removed the 1168 records without a target value, and the class proportions remain unchanged 
+(Figure~\ref{fig:target_distribution}). 
 
 \begin{table}[H]
 \centering
@@ -788,69 +947,135 @@ fc (bpm)             & 11.5 & 5.3  & 8        & 43   & 9,288  & 300   & 93.8  & 
 \bottomrule
 \end{tabular}
 }
-\caption{Numerical variables before (raw, 17,873 records) and after cleaning (16,088 records).}
+\caption{Numerical variables before and after cleaning (raw: 17873 records; final: 16088 records).}
 \label{tab:num_summary}
 \end{table}
 
-Table X compares the numerical variables before and after cleaning. The cleaning removed the impossible values that distorted the raw statistics: negative ages and weights, a maximum BMI of $848 kg/m^2$, a systolic pressure of 990 mmHg, and a heart rate of 9288 bpm. As a result, the standard deviation of heart rate fell from 100.4 to 16.9 bpm, and that of BMI from 12.1 to 3.6 $kg/m^2$. The medians and quartiles, in contrast, are practically unchanged: the errors were few but extreme, so they affected the mean, spread, and skewness rather than the center of the distributions. The percentage of missing weights and heights increases after cleaning because 2609 weights and 4460 heights recorded as 0 in the raw data were in fact missing values and are now treated as such. The 159 ages defined as zero that remain correspond to visits on the day of birth. The remaining IQR outliers are plausible values, as explained in the discussion of Figure Y.
+Table~\ref{tab:num_summary} compares the numerical variables before and after cleaning. 
+The cleaning process removed the impossible values that distorted the raw statistics: negative ages and weights, 
+a maximum BMI of 848 kg/m$^2$, a systolic pressure of 990 mmHg, and a heart rate of 9288 bpm. 
+As a result, the standard deviation of heart rate fell from 100.4 to 16.9 bpm, and that of BMI from 12.1 to 3.6 kg/m$^2$. 
+The medians and quartiles, in contrast, are practically unchanged: the errors were few but extreme,
+ so they affected the mean, spread, and skewness rather than the center of the distributions. 
+ The percentage of missing weights and heights increases after cleaning because 2609 weights and 4460 heights recorded as 0 
+ in the raw data were in fact missing values and are now treated as such. 
+ The 159 ages defined as zero that remain correspond to visits on the day of birth. 
+ The remaining IQR outliers are plausible values, as explained in the discussion of Figure~\ref{fig:final_numerical_cleaned_analysis}.
 
-
+\newpage
 \section{Analysis}
 
 \subsection{Bivariate Analysis}
 
-Bivariate analysis is a statistical method used to examine the relationship between two variables (often labeled X and Y) to see how they connect, correlate, or influence one another. It helps you spot patterns, associations, or trends. Examples are scatter plots, correlation coefficients, linear regression or box-plots.
+Bivariate analysis is a statistical method used to examine the relationship between two variables
+ (often labeled X and Y) to see how they connect, correlate, or influence one another. 
+ It helps you spot patterns, associations, or trends. 
+ Examples are scatter plots, correlation coefficients, linear regression, and box-plots.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/numerical_vs_target.png}
-    \caption[Distribution of numerical variables by target class.]{Distribution of the numerical variables in NORMAL (blue) and ANORMAL (orange) children. Each panel shows the AUC\protect\footnotemark. The value in parentheses is the AUC after adjusting for age (each value compared with the median of children of the same age).}
-    \footnotetext{AUC (Area Under the Curve) is the probability that a randomly chosen ANORMAL child has a higher value than a randomly chosen NORMAL child: 0.5 means no difference, values below 0.5 mean lower values in ANORMAL children, and values above 0.5 mean higher values.}
+    \caption{Distribution of the numerical variables in NORMAL (blue) and ANORMAL (orange) children. 
+    Each panel shows the AUC\protect\footnotemark. 
+    The value in parentheses is the AUC after adjusting for age (each value compared with the median of children of the same age).}
+    \footnotetext{AUC (Area Under the Curve) is the probability that a randomly chosen ANORMAL 
+    child has a higher value than a randomly chosen NORMAL child: 
+    0.5 means no difference, values below 0.5 mean lower values in ANORMAL children, and values above 0.5 mean higher values.}
     \label{fig:numerical_vs_target}
 \end{figure}
 
-Figure X compares the distribution of each numerical variable between NORMAL and ANORMAL children. We tested the differences using the Mann-Whitney U test and measured their size using AUC. ANORMAL children are younger (AUC = 0.38), which explains their lower weight, height, and BMI: once each value is compared with children of the same age, these differences become negligible (AUC = 0.46/0.47), as they already were for the z-scores. Heart rate is the only variable with an effect beyond age (AUC = 0.64, 0.56 after age adjustment), and blood pressure shows no difference between classes. The numerical variables are, therefore, weak predictors of the target on their own.
+Figure~\ref{fig:numerical_vs_target} compares the distribution of each numerical variable between NORMAL 
+and ANORMAL children. 
+We tested the differences using the Mann-Whitney U test\footnote{The Mann-Whitney U test examines whether values 
+tend to be larger in one of two independent groups. 
+It uses the ranks of the observations rather than comparing means.} 
+and measured their size using AUC. 
+ANORMAL children are younger (AUC = 0.38), which explains their lower weight, height, and BMI. 
+Once each value is compared with children of the same age, 
+these differences become negligible (AUC = 0.46/0.47), 
+as they already were for the z-scores. 
+Heart rate is the only variable with an effect beyond age (AUC = 0.64, 0.56 after age adjustment), 
+and blood pressure shows no difference between classes. 
+The numerical variables are, therefore, weak predictors of the target on their own.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/categorical_vs_target.png}
-    \caption{Proportion of ANORMAL children (orange) in each category of the categorical variables most
+    \caption{Proportion of ANORMAL children (orange) in each category most
 associated with the target. The dashed line marks the overall ANORMAL rate among records with that
-variable recorded. Panel titles give the bias-corrected Cramér's V and its strength; categories with
+variable recorded. Panel titles give the bias-corrected Cramér's V and its strength. Categories with
 fewer than 30 records are not shown.}
     \label{fig:categorical_vs_target}
 \end{figure}
 
-The relationship between categorical variables and the target was measured with the chi-square test and the bias-corrected Cramer's V. Where rare categories violated the test's assumptions (more than 20\% of expected counts below 5), the grouped version of the variable was used. The presence of a murmur is by far the strongest association (V=0.85): 96\% of children with a systolic murmur are ANORMAL, compared with 9\% of those without one. The reasons for referral follow (V=0.34-0.42), with higher abnormal rates for children referred for a murmur or a known heart condition. The second heart sound and the pulses have low V values (0.23 and 0.09), because almost all children are normal for them, yet their rare abnormal categories are highly informative (83-98\% ANORMAL). A low V therefore does not mean an irrelevant variable. Infants under one year are more often ANORMAL (61\%) than adolescents (28\%), consistent with the age effect observed for the numerical variables. Symptoms, sex, blood pressure, and BMI categories show negligible associations. 
+The relationship between categorical variables and the target was measured with the chi-square test\footnote{
+    The Chi-squared ($\chi^2$) test is a statistical method used to determine whether there is a significant 
+    association between two categorical variables or whether observed data fits an expected distribution. 
+    In categorical data analysis, the chi-square test compares observed frequencies with expected frequencies 
+    under a given hypothesis.} 
+and the bias-corrected Cramér's V\footnote{Cramér's V is an effect size measurement for the chi-square test 
+of independence. 
+It measures how strongly two categorical fields are associated.}. 
+Where rare categories violated the test's assumptions (more than 20\% of expected counts below 5), 
+the grouped version of the variable was used. 
+The presence of a murmur is by far the strongest association (V=0.85): 96\% of children with a systolic murmur are ANORMAL, 
+compared with 9\% of those without one. 
+The reasons for referral follow (V=0.34-0.42), 
+with higher abnormal rates for children referred for a murmur or a known heart condition. 
+The second heart sound and the pulses have low V values (0.23 and 0.09), because almost all children are normal for them, 
+yet their rare abnormal categories are highly informative (83-98\% ANORMAL). 
+A low V therefore does not mean an irrelevant variable. 
+Infants under one year are more often ANORMAL (61\%) than adolescents (28\%), 
+consistent with the age effect observed for the numerical variables. 
+Symptoms, sex, blood pressure, and BMI categories show negligible associations. 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/categorical_heatmap.png}
-    \caption{Association between pairs of categorical variables (bias-corrected Cramér's V; 0 = no association,
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        bivariate_analysis/categorical_heatmap.png}
+    \caption{Association between pairs of categorical variables (bias-corrected Cramér's V, 0 = no association,
 1 = perfect association). Values marked with * correspond to variables derived from one another and are
 not interpreted. Empty cells are pairs that cannot be computed because the two variables apply to
 different age groups (e.g.\ \texttt{bmi\_cat} and \texttt{whz\_cat}).}
     \label{fig:categorical_heatmap}
 \end{figure}
 
-Figure X shows the relation between pairs of categorical variables, used to identify redundant predictors. The strongest relationships are structural: growth reference is determined by age; sintomas is a binary summary of hda\_1; ppa and bp\_cat are two classifications of the same blood pressure; and the second reason for referral is a subcategory of the first (V=0.74). Only one variable of each pair should therefore be kept for modeling. Apart from these, the relations are weak: the three physical exam findings (pulses, second heart sound, and murmur) are nearly independent of each other (V<=0.13), so each one contributes distinct information despite the low association of the pulses and the second heart sound with the target.
+Figure~\ref{fig:categorical_heatmap} shows the relation between pairs of categorical variables, used to identify redundant predictors. 
+The strongest relationships are structural: growth reference is determined by age, 
+sintomas is a binary summary of hda\_1, 
+ppa and bp\_cat are two classifications of the same blood pressure, 
+and the second reason for referral is a subcategory of the first (V=0.74). 
+Only one variable of each pair should therefore be kept for modeling. 
+Apart from these, the relations are weak: the three physical exam findings (pulses, second heart sound, and murmur) 
+are nearly independent of each other (V<=0.13), 
+so each one gives distinct information despite the low relation of the pulses and the second heart sound with the target.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/categorical_heatmap.png}
-    \caption{Spearman correlation between the numerical variables. Each coefficient is computed on the
+    \caption{Spearman's correlation between the numerical variables. Each coefficient is computed on the
 records where both variables are present, so the number of records varies between pairs
 (e.g.\ fewer for blood pressure and for \texttt{whz}, which exists only for young children).}
     \label{fig:spearman_heatmap}
 \end{figure}
 
-Spearman's correlation was used because the numerical features are skewed and their relationships are monotonic but not always linear. Age, weight, and height are almost perfectly correlated, since all three increase together during childhood and carry nearly the same information. The growth z-scores remove this dependence: their correlation with age is close to zero, confirming that they describe body size relative to children of the same age and sex. Heart rate decreases with age, as expected physiologically, while blood pressure increases with body size, so it is classified by age, sex, and height percentile. BMI-related measures are strongly correlated, so they are redundant. 
+Spearman's correlation (Fig~\ref{fig:spearman_heatmap}) was used because the numerical features are skewed and 
+their relationships are monotonic but not always linear. 
+Age, weight, and height are almost perfectly correlated, since all three increase together during childhood and 
+carry nearly the same information.
+ The growth z-scores remove this dependence: their correlation with age is close to zero, 
+ confirming that they describe body size relative to children of the same age and sex. 
+ Heart rate decreases with age, as expected physiologically, 
+ while blood pressure increases with body size, 
+ so it is classified by age, sex, and height percentile. 
+ BMI-related measures are strongly correlated, so they are redundant. 
 
 \subsection{Multivariate Analysis}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{multivariate_analysis/mi_ranking.png}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        multivariate_analysis/mi_ranking.png}
     \caption{Mutual information between each variable and the target, as a percentage of the target's
 entropy (the maximum information any variable could provide). The black marks show the chance level
 (95th percentile of the mutual information obtained after randomly permuting the target 100 times);
@@ -860,21 +1085,41 @@ Missing values of categorical variables are treated as a separate category. The 
     \label{fig:mi_ranking}
 \end{figure}
 
-Mutual information measures how much knowing a variable reduces uncertainty about the target and, unlike correlation, captures non-linear relationships and applies to both numerical and categorical variables. To decide whether a value was meaningful, we compared each MI with the values obtained after randomly permuting the target (Figure X). The murmur alone accounts for 62\% of the target’s uncertainty, far above every other variable. It is followed by the reasons for referral (13\% and 9\%), heart rate (5\%), the second heart sound (4\%), and age (4\%). Blood pressure and the height and BMI z-scores are not distinguishable from chance. Sex is above chance only because of its missing values.
+Mutual information (MI) measures how much knowing a variable reduces uncertainty about the target and, 
+unlike correlation, captures non-linear relationships and applies to both numerical and categorical variables. 
+To decide whether a value was meaningful, 
+we compared each MI with the values obtained after randomly permuting the target (Figure~\ref{fig:mi_ranking}). 
+The murmur alone accounts for 62\% of the target's uncertainty, far above every other variable. 
+It is followed by the reasons for referral (13\% and 9\%), heart rate (5\%), the second heart sound (4\%), 
+and age (4\%). 
+Blood pressure and the height and BMI z-scores are not distinguishable from chance. 
+Sex is above chance only because of its missing values.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{multivariate_analysis/mrmr_scores.png}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        multivariate_analysis/mrmr_scores.png}
     \caption{Variables selected by mRMR (minimum redundancy, maximum relevance), with and without the physical
-exam findings. Variables are chosen one at a time; each score is the relevance of the variable to the
+exam findings. Variables are chosen one at a time. Each score is the relevance of the variable to the
 target minus its average redundancy with the variables already selected, both measured by symmetric
 uncertainty. The candidates are the variables whose mutual information with the target was above chance
-(Figure~\ref{fig:mi_ranking}); numerical variables were discretised into quantile bins. The bar for
+(Figure~\ref{fig:mi_ranking}). Numerical variables were discretised into quantile bins. The bar for
 \texttt{sopro} (0.62) is cut.}
     \label{fig:mrmr}
 \end{figure}
 
-Because several variables carry overlapping information, we refined the ranking with mRMR, which selects variables relevant to the target but not redundant with those already chosen (Figure X). With the physical exam findings, only four variables add new information: the murmur, the second heart sound, the main reason for referral, and heart rate. The detailed reason for referral, second in the MI ranking, is selected last because its information is already contained in the main reason and in the murmur. Without exam findings, the detailed reason for referral is the only variable that clearly adds information, and the main reason becomes redundant. A low or negative score does not mean that a variable is useless: the pulses add almost nothing on average, but their rare abnormal values are highly informative.
+Because several variables carry overlapping information, 
+we refined the ranking with mRMR, which selects variables relevant to the target 
+but not redundant with those already chosen (Figure~\ref{fig:mrmr}). 
+With the physical exam findings, only four variables add new information: 
+the murmur, the second heart sound, the main reason for referral, and heart rate. 
+The detailed reason for referral, second in the MI ranking, 
+is selected last because its information is already contained in the main reason and in the murmur. 
+Without exam findings, the detailed reason for referral is the only variable that clearly adds information, 
+and the main reason becomes redundant. 
+A low or negative score does not mean that a variable is useless: 
+the pulses add almost nothing on average, 
+but their rare abnormal values are highly informative.
 
 \begin{table}[H]
 \centering
@@ -899,43 +1144,115 @@ Because several variables carry overlapping information, we refined the ranking 
 11 & bmiz            & 0.4    & 1 & 0.525    &                 &        &   &          \\
 \bottomrule
 \end{tabular}
-\caption{Importance of each variable in the multiple logistic regression, measured by the likelihood-ratio
+\caption{Importance of each variable in the multiple logistic regression, measured by the likelihood-ratio (LR)
 test: the increase in deviance when the variable is removed from the model with all the others
-($\chi^2$, with df equal to the number of parameters removed). The models use the 10,969 children with all
-numerical variables recorded; missing values of categorical variables are a separate category.}
+($\chi^2$). The models use the 10,969 children with all
+numerical variables recorded. Missing values of categorical variables are a separate category.}
 \label{tab:logit_importance}
 \end{table}
-To assess the effect of each variable while accounting for the others, we fitted two multiple logistic regression models, with and without exam findings (Table X). This is an explanatory analysis, rather than predictive performance (evaluated in Section X). We measured the importance of each variable using the likelihood-ratio test, which compares the model with and without that variable. With the exam findings, the murmur is by far the most important variable: a systolic murmur multiplies the odds of an abnormal diagnosis by 359 compared with no murmur. The second heart sound, the reason for referral, and heart rate follow the same selection criteria as mRMR. Heart rate remains significant in both models, confirming that its effect is independent of age and of the other variables. Age, on the other hand, is only significant without the exam findings: once the murmur and the other findings are in the model, age adds no information, so its effect in the reason for referral becomes the dominant variable: children referred for a murmur or a known heart condition have about 10 and 7 times higher odds of an abnormal diagnosis than those referred before surgery. The importance of the symptoms comes mainly from their missing values: children without a recorded history have about half the odds of an abnormal diagnosis.
+
+To assess the effect of each variable while accounting for the others, 
+we fitted two multiple logistic regression models, with and without exam findings 
+(Table~\ref{tab:logit_importance}). 
+This is an explanatory analysis, rather than predictive performance (evaluated in the next section). 
+We measured the importance of each variable using the likelihood-ratio test, 
+which compares the model with and without that variable. 
+With the exam findings, the murmur is by far the most important variable: 
+a systolic murmur multiplies the odds of an abnormal diagnosis by 359 compared with no murmur. 
+The second heart sound, the reason for referral, and heart rate follow the same selection criteria as mRMR.
+Heart rate remains significant in both models, confirming that its effect is independent of age 
+and of the other variables. 
+Age, on the other hand, is only significant without the exam findings: 
+once the murmur and the other findings are in the model, 
+age adds no information, so its effect in the reason for referral becomes the dominant variable:
+ children referred for a murmur or a known heart condition have about 10 and 7 times higher odds 
+ of an abnormal diagnosis than those referred before surgery. 
+ The importance of the symptoms comes mainly from their missing values: 
+ children without a recorded history have about half the odds of an abnormal diagnosis.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{multivariate_analysis/scores_pca.png}
-    \caption{Children projected onto the first two principal components of the standardised numerical
-variables (7,014 children with all six variables recorded). Points are coloured by diagnosis and the
-crosses mark the mean of each group; arrows show the loading of each variable on the two components.}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        multivariate_analysis/scores_pca.png}
+    \caption{Children projected onto the first two principal components of the standardized numerical
+variables (7014 children with all 6 variables recorded). Points are coloured by diagnosis and the
+crosses mark the mean of each group. Arrows show the loading of each variable on the two components.}
     \label{fig:pca}
 \end{figure}
-
-Principal component analysis (PCA) was applied to the six standardized numerical variables, using the 7014 children with all of them recorded (Figure X). No single component dominates: the first three explain 36\%, 24\% and 16\% of the variance (76\% together). The first component combines blood pressure and age, since older children have higher blood pressure. The second describes body size relative to age (BMI and height z-scores), and the third mainly heart rate. Because the growth z-scores already remove the effect of age, the variables carry fairly independent information and cannot be reduced to a single dimension. The NORMAL and ANORMAL groups overlap almost completely in the space of the first two components, with nearly identical means, confirming that the numerical variables alone do not separate the classes.
+\newpage
+Principal Component Analysis (PCA) reduces the number of dimensions in large datasets 
+to principal components that retain most of the original information. 
+It does this by transforming potentially correlated variables into a smaller set of variables, 
+called principal components.
+It was applied to the six standardized numerical variables in the dataset, 
+using the 7014 children with all of them recorded (Figure~\ref{fig:pca}). 
+No single component dominates: the first three explain 36\%, 24\% and 16\% of the variance (76\% together). 
+The first component combines blood pressure and age, since older children have higher blood pressure. 
+The second describes body size relative to age (BMI and height z-scores), 
+and the third mainly heart rate. 
+Because the growth z-scores already remove the effect of age, 
+the variables carry fairly independent information and cannot be reduced to a single dimension. 
+The NORMAL and ANORMAL groups overlap almost completely in the space of the first two components, 
+with nearly identical means, confirming that the numerical variables alone do not separate the classes.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{multivariate_analysis/cluster_w_exam.png}
-    \caption{Map of a random sample of 4,000 children by Gower distance, projected onto two dimensions with
-principal coordinates analysis (PCoA). Left: the two clusters found by k-medoids (crosses mark the medoids,
-the most typical child of each cluster). Right: the same map coloured by diagnosis, which was not used to
-build the clusters.}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        multivariate_analysis/cluster_w_exam.png}
+    \caption{Map of a random sample of 4000 children by Gower distance (metric that measures how different 
+    two records are when your dataset mixes numerical and categorical variables), 
+    projected onto two dimensions with
+principal coordinates analysis (PCoA). 
+Left: the two clusters found by k-medoids (crosses mark the medoids,
+the most typical child of each cluster). 
+Right: the same map coloured by diagnosis, which was not used to build the clusters.}
     \label{fig:cluster_map}
 \end{figure}
 
-To find groups of similar patients, we clustered the children without using the target. Because the data mix numerical and categorical variables, we measured dissimilarity with the Gower distance, which compares each variable by type. We built the groups with k-medoids, which represents each cluster by a real child (the medoid). We computed the clusters on a random sample of 4000 children, chose the number of clusters using the silhouette coefficient, and assigned each remaining child to its nearest medoid. Based on the physical exam findings, the best solution has two clusters. Figure Y shows the sample projected onto two dimensions with principal coordinates analysis (PCoA), the equivalent of PCA for a distance matrix. The two clusters coincide almost exactly with the diagnosis: the first contains 66\% of the children, almost all without a murmur (97\%), of whom only 12\% are ANORMAL; the second contains the remaining 34\%, almost all with a systolic murmur (94\%), of whom 92\% are ANORMAL. The natural structure of the data, found without the target, therefore matches the clinical diagnosis, mainly through the murmur. The ANORMAL children in the first cluster are the hardest cases: abnormal, but similar to normal children on every recorded variable.
+To find groups of similar patients, we clustered the children without using the target. 
+Because the data mixes numerical and categorical variables, 
+we measured dissimilarity with the Gower distance, which compares each variable by type. 
+We built the groups with k-medoids, 
+which represents each cluster by a real child (the medoid). 
+We computed the clusters on a random sample of 4000 children, 
+chose the number of clusters using the silhouette coefficient, 
+and assigned each remaining child to its nearest medoid. 
+Based on the physical exam findings, the best solution has two clusters. 
+Figure~\ref{fig:cluster_map} shows the sample projected onto two dimensions with principal 
+coordinates analysis (PCoA), the equivalent of PCA for a distance matrix. 
+The two clusters coincide almost exactly with the diagnosis: the first contains 66\% of the children, 
+almost all without a murmur (97\%), of whom only 12\% are ANORMAL; 
+the second contains the remaining 34\%, almost all with a systolic murmur (94\%), 
+of whom 92\% are ANORMAL. 
+The natural structure of the data, found without the target, 
+matches the clinical diagnosis, mainly through the murmur. 
+The ANORMAL children in the first cluster are the hardest cases: abnormal, 
+but similar to normal children on every recorded variable.
 
-Without the physical exam findings, the clustering (eight clusters) mainly reproduces the reason for referral and whether the symptoms were recorded, which together account for 66\% of the distance between children. The ANORMAL rate of these clusters (26-79\%) mirrors that of the corresponding reasons for referral (Figure X), so they reveal no structure beyond what this variable already shows.
+Without the physical exam findings, the clustering (eight clusters) mainly reproduces 
+the reason for referral and whether the symptoms were recorded, which together account 
+for 66\% of the distance between children. 
+The ANORMAL rate of these clusters (26-79\%) mirrors the corresponding reasons for referral, 
+so they reveal no structure beyond what this variable already shows.
+
 \subsection{Predictive Models}
-All models were trained on the same eleven variables, chosen from the previous analysis so each source of information appears only once: age, heart rate, BMI and height z-scores, sex, murmur, second heart sound, pulses, symptoms, grouped reason for referral, and grouped insurer. We excluded blood pressure because it showed no association with the target and was missing in 39\% of records. We trained each model in two versions, with and without physical exam findings (murmur, second heart sound, and pulses), to assess how much could be predicted before the child was examined. We split the data into a training set (80\%) and a test set (20\%), stratified by the target so both retained 40.2\% ANORMAL records. We tuned each model's hyperparameters, including class weighting, using five-fold stratified cross-validation on the training set to maximize ROC-AUC. We used the test set only once to evaluate the final models. Imputation, encoding, and standardization were fitted inside each model’s pipeline on the training data only. Because the classes are imbalanced, we compared models mainly by ROC-AUC and PR-AUC, along with sensitivity and specificity, rather than accuracy alone, since a model that always predicts NORMAL would reach 59.8\%.
+All models were trained on the same 11 variables, chosen from the previous analysis so each source of information appears only once: 
+age, heart rate, BMI and height z-scores, sex, murmur, second heart sound, pulses, symptoms, grouped reason for referral, 
+and grouped insurer. 
+We excluded blood pressure because it showed no affiliation with the target and was missing in 39\% of records. 
+We trained each model in two versions, with and without physical exam findings 
+(murmur, second heart sound, and pulses), to assess how much could be predicted before the child was examined. 
+We split the data into a training set (80\%) and a test set (20\%), stratified by the target so both retained 40.2\% ANORMAL records. 
+We tuned each model's hyperparameters, including class weighting, using five-fold stratified cross-validation on the training set 
+to maximize ROC-AUC. We used the test set only once to evaluate the final models. 
+Imputation, encoding, and standardization were fitted inside each model's pipeline on the training data only. 
+Because the classes are imbalanced, we compared models mainly by ROC-AUC and PR-AUC, along with sensitivity and specificity, 
+rather than accuracy alone, since a model that always predicts NORMAL would reach 59.8\%.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{predictive_models/decision_tree_top_rules.png}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
+        predictive_models/decision_tree_top_rules.png}
     \caption{First three levels of the decision tree trained with the physical exam findings (full tree:
 depth 12, 76 leaves). Each node shows the percentage of training records that reach it and the proportion
 of NORMAL and ANORMAL records, weighted so that both classes count equally (the tuned tree uses balanced
@@ -943,7 +1260,19 @@ class weights); blue nodes are mostly NORMAL and orange nodes mostly ANORMAL. Br
 level are omitted. In each split, the left branch is the one where the condition is true.}
     \label{fig:decision_tree}
 \end{figure}
-A decision tree is a non-parametric supervised learning algorithm used for both classification and regression tasks. It has a hierarchical tree structure consisting of a root node, branches, internal nodes, and leaf nodes. It differs from other models by showing the rules it learned. Figure X shows a tuned decision tree with a maximum depth of 12 levels that achieved a test ROC-AUC of 0.944, close to its cross-validation value, indicating it does not overfit despite the depth. The first split is the murmur: children with a murmur (36\% of the training records) are almost all classified as ANORMAL, and subsequent splits in this branch only refine that probability. Among children without a murmur, the second heart sound comes next: an abnormal B2 leads to ANORMAL even though it concerns only 1\% of children, illustrating how a rare category can be so decisive. Children without a murmur and with a normal B2 are mostly NORMAL, but the proportion of ANORMAL rises from about 1 in 10 to 1 in 4 when the heart rate exceeds 113 bpm. The tree therefore reproduces the ranking obtained in the previous analyses: murmur, second heart sound, and heart rate. Without physical exam findings, its ROC-AUC drops to 0.746.
+A decision tree is a non-parametric supervised learning algorithm used for both classification and regression tasks. 
+It has a hierarchical tree structure consisting of a root node, branches, internal nodes, and leaf nodes. 
+It differs from other models by showing the rules it learned. 
+Figure~\ref{fig:decision_tree} shows a tuned decision tree with a maximum depth of 12 levels that achieved a test ROC-AUC of 0.944, 
+close to its cross-validation value, indicating that it does not overfit despite the depth. 
+The first split is the murmur: children with a murmur (36\% of the training records) are almost all classified as ANORMAL, 
+and subsequent splits in this branch only refine that probability. Among children without a murmur, 
+the second heart sound comes next: an abnormal B2 leads to ANORMAL even though it concerns only 1\% of children, 
+illustrating how a rare category can be so decisive. 
+Children without a murmur and with a normal B2 are mostly NORMAL, but the proportion of ANORMAL rises from about 1 in 10 to 1 in 4 
+when the heart rate exceeds 113 bpm. 
+The tree therefore reproduces the ranking obtained in the previous analyses: murmur, second heart sound, and heart rate. 
+Without physical exam findings, its ROC-AUC drops to 0.746.
 
 \begin{figure}[H]
     \centering
@@ -956,8 +1285,21 @@ of the random forest trained without the physical exam findings (test ROC-AUC = 
     \label{fig:feature_importance}
 \end{figure}
 
-Random forest is a commonly used machine learning algorithm that combines the output of multiple decision trees to reach a single result. Feature importance in random forests measures how much each feature contributes to the model’s prediction accuracy. The random forest (300 trees, max depth 12) achieved a test ROC-AUC of 0.952, only slightly above the single decision tree, suggesting that a more complex model adds little when one variable dominates. Figure X compares two measures of variable importance. The impurity-based importance (A), computed on the training data, attributes 84\% of the forest’s decisions and 94\% of the tree’s decisions to the murmur. The permutation importance (B), measured on the test set as the drop in ROC-AUC when a variable is randomly shuffled, confirms this ranking without the bias of impurity measures towards variables with many values: shuffling the murmur lowers the AUC by 0.37, while heart rate and the second heart sound lower it by about 0.01, and the remaining variables by less. When the forest is trained without the exam findings ©, reason for referral replaces the murmur, since children are often referred precisely because a murmur was heard, followed by heart rate, symptoms, and age. The insurer group also carries information in this model that most likely reflects differences between the populations covered by each insurer rather than a clinical effect.
-
+Random forest is a commonly used machine learning algorithm that combines the output of multiple decision trees to reach a single result. 
+Feature importance in random forests measures how much each feature contributes to the model's prediction accuracy. 
+The random forest (300 trees, max depth 12) achieved a test ROC-AUC of 0.952, only slightly above the single decision tree, 
+suggesting that a more complex model adds little when one variable dominates. 
+Figure~\ref{fig:feature_importance} compares two measures of variable importance. 
+The impurity-based importance (A), computed on the training data, attributes 84\% of the forest's decisions 
+and 94\% of the tree's decisions to the murmur. 
+The permutation importance (B), measured on the test set as the drop in ROC-AUC when a variable is randomly shuffled, 
+confirms this ranking without the bias of impurity measures towards variables with many values: 
+shuffling the murmur lowers the AUC by 0.37, while heart rate and the second heart sound lower it by about 0.01, 
+and the remaining variables by less. 
+When the forest is trained without the exam findings, reason for referral replaces the murmur, 
+since children are often referred precisely because a murmur was heard, followed by heart rate, symptoms, and age. 
+The insurer group also carries information in this model that most likely reflects differences between the populations 
+covered by each insurer rather than a clinical effect.
 
 \begin{table}[h]
 \centering
@@ -975,7 +1317,18 @@ Logistic Regression & 0.945 & 87.2 & 97.0 & 0.748 \\
 \label{tab:classifiers}
 \end{table}
 
-The SVM and logistic regression were trained on the same variables and split as the tree-based models, with the numerical variables standardized in the pipeline, since both methods depend on variable scale. For the SVM, cross-validation chose an RBF kernel with strong regularization (C=0.1, gamma=0.1) over a linear kernel. For logistic regression, we used an L2-regularised model with C=0.1. Both use balanced class weights. The logistic regression achieved a test ROC-AUC of 0.945, matching the decision tree and close to the random forest (0.952), while the SVM reached 0.937. That a linear model performs as well as the tree-based models, and that the non-linear kernel brings no improvement, suggests the relationship between the variables and the diagnosis is essentially simple: one dominant variable, the murmur, plus small additive effects. Without the exam findings, both models drop to a ROC-AUC of about 0.75. At the default decision threshold, the logistic regression detects more ANORMAL children (sensitivity 58\% vs. 53\%), while the SVM produces fewer false alarms (specificity 85\% vs. 80\%).
+The SVM and logistic regression were trained on the same variables and split as the tree-based models, 
+with the numerical variables standardized in the pipeline, since both methods depend on variable scale. 
+For the SVM, cross-validation chose an RBF kernel with strong regularization (C=0.1, $\gamma$=0.1) over a linear kernel. 
+For logistic regression, we used an L2-regularised model with C=0.1. Both use balanced class weights. 
+The logistic regression achieved a test ROC-AUC of 0.945, matching the decision tree and close to the random forest (0.952), 
+while the SVM reached 0.937. 
+The linear model performs as well as the tree-based models, and that the non-linear kernel brings no improvement. 
+This suggests the relationship between the variables and the diagnosis is essentially simple: one dominant variable, the murmur, 
+plus small additional effects. 
+Without the exam findings, both models drop to a ROC-AUC of about 0.75. At the default decision threshold, 
+the logistic regression detects more ANORMAL children (sensitivity 58\% vs. 53\%), 
+while the SVM produces fewer false alarms (specificity 85\% vs. 80\%).
 
 \begin{figure}[H]
     \centering
@@ -1009,9 +1362,40 @@ in the domain-constrained Bayesian network.}
 \label{tab:bn_queries}
 \end{table}
 
-Bayesian Networks are graphical models that represent cause-and-effect relationships between variables using probabilities. The Bayesian network represented in Figure X was built on a discrete version of the data: twelve variables plus the target, with heart rate grouped into tertiles relative to the median of children of the same age and missing values kept as an explicit category. We learned its structure by hill climbing with the BIC score (at most four parents per node), forbidding clinically impossible directions: no variable can influence sex, age, or insurer, and neither the diagnosis nor the exam findings can influence the reason for referral or the symptoms. We reversed edges learned in a forbidden direction. We then estimated the conditional probabilities with a Bayesian estimator and obtained predictions by exact inference. The arrows describe conditional dependencies, not causes. The Markov blanket of the diagnosis (the set of variables that makes it independent of all the others) includes the murmur, the reason for referral, the second heart sound, the pulse, the age-adjusted heart rate, and the age group. Sex, insurer, blood pressure, BMI category, and symptoms lie outside it, consistent with the previous analyses. The network reached a test ROC-AUC of 0.946, the same as the other models, and treating missing values as a separate category or marginalizing them gave identical results. Its main advantage is that it can be queried directly. The probability of an abnormal diagnosis rises from about 40\% with no information to 96\% when a systolic murmur is heard, and falls to 9\% when there is no murmur and the second heart sound is normal. Without a murmur but with a hyperphonetic second heart sound, it rises again to 84\%, confirming the importance of thisr are finding. Among children without a murmur, the risk stays low for those referred before surgery or for sports clearance and is higher for those referred for symptoms with a high heart rate for their age.
+Bayesian Networks are graphical models that represent cause-and-effect relationships between variables using probabilities. 
+The Bayesian network represented in Figure~\ref{tab:bn_queries} was built on a discrete version of the data: twelve variables plus the target, 
+with heart rate grouped into tertiles relative to the median of children of the same age and missing values kept as an explicit category. 
+We learned its structure by hill climbing with the BIC score\footnote{Bayesian Information Criterion (BIC) 
+is a statistical metric used to evaluate the goodness of fit of a model while penalizing for model complexity to avoid overfitting.} 
+(at most four parents per node), forbidding clinically impossible directions: no variable can influence sex, age, or insurer, 
+and neither the diagnosis nor the exam findings can influence the reason for referral or the symptoms. 
+We reversed edges learned in a forbidden direction. We then estimated the conditional probabilities 
+with a Bayesian estimator and obtained predictions by exact inference. 
+The arrows describe conditional dependencies, not causes. 
+The Markov blanket of the diagnosis (the set of variables that makes it independent of all the others) 
+includes the murmur, the reason for referral, the second heart sound, the pulse, the age-adjusted heart rate, 
+and the age group. 
+Sex, insurer, blood pressure, BMI category, and symptoms lie outside it, consistent with the previous analyses. 
+The network reached a test ROC-AUC of 0.946, the same as the other models, and treating missing values as a separate category 
+or marginalizing them gave identical results. 
+Its main advantage is that it can be queried directly. 
+The probability of an abnormal diagnosis rises from about 40\% with no information to 96\% when a systolic murmur is heard, 
+and falls to 9\% when there is no murmur and the second heart sound is normal. 
+Without a murmur but with a hyperphonetic second heart sound, it rises again to 84\%. 
+Among children without a murmur, the risk stays low for those referred before surgery or for sports clearance and is higher for those referred 
+for symptoms with a high heart rate for their age.
 
-To understand where the models fail, we examined the random forest errors on the test set. All 163 false negatives (ANORMAL children classified as NORMAL) are children without a murmur: of the 191 ANORMAL children without a murmur in the test set, the model identified only 28 (15\%). These are the same children observed in the cluster analysis: abnormal but similar to normal children on every recorded variable, so the available data contain no signal to detect them. Their reasons for referral are mostly pre-surgical assessment, symptoms, or none, rather than a known heart condition. Conversely, 41 of the 57 false positives have a systolic murmur, and many were referred precisely because of it; these are most likely children with an innocent murmur, a common and benign finding in childhood, which the models cannot distinguish from a pathological one. Performance also depends on age: sensitivity is 93\% in children under one year, the group with the most ANORMAL cases, and falls to 78\% in adolescents, while specificity stays between 96\% and 98\% in every age group.
+To understand where the models fail, we examined the random forest errors on the test set. 
+All 163 false negatives (ANORMAL children classified as NORMAL) are children without a murmur: 
+of the 191 ANORMAL children without a murmur in the test set, the model identified only 28 (15\%). 
+These are the same children observed in the cluster analysis: abnormal but similar to normal children on every recorded variable, 
+so the available data contain no signal to detect them. 
+Their reasons for referral are mostly pre-surgical assessment, symptoms, or none, rather than a known heart condition. 
+On the other hand, 41 of the 57 false positives have a systolic murmur, and many were referred precisely because of it. 
+These are most likely children with an innocent murmur, a common and benign finding in childhood, 
+which the models cannot distinguish from a pathological one. 
+Performance also depends on age: sensitivity is 93\% in children under one year, the group with the most ANORMAL cases, 
+and falls to 78\% in adolescents, while specificity stays between 96\% and 98\% in every age group.
 
 \subsection{Comparison}
 
@@ -1019,43 +1403,73 @@ To understand where the models fail, we examined the random forest errors on the
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{predictive_models/all_models_roc_pr_curves.png}
-    \caption{ROC (left) and precision--recall (right) curves of the decision tree, random forest and
+    \caption{ROC (left) and precision-recall (right) curves of the decision tree, random forest and
 domain-constrained Bayesian network on the test set. The dashed lines show a random classifier
-(ROC) and the prevalence of ANORMAL children (precision--recall).}
+(ROC) and the prevalence of ANORMAL children (precision-recall).}
     \label{fig:roc}
 \end{figure}
 
 
-Figure X compares the models on the test set. The ROC curves show, for every possible decision threshold, the proportion of ANOMRLA children correctly identified (sensitivity) against the proportion of NORMAL children wrongly flagged (1 - specificity). Its area (ROC-AUC) is the probability that a randomly chosen ANORMAL child receives a higher score than a randomly chosen NORMAL one. The precision-recall curve shows, for each level of sensitivity, the proportion of children classified as ANORMAL who really are. It is more informative when the classes are imbalanced, and its baseline is the prevalence of ANORMAL children (40\%), not 0.5. The three models' curves are nearly superimposed: ROC-AUCs of 0.944 for the decision tree, 0.946 for the Bayesian network, and 0.952 for the random forest, with PR-AUCs between 0.937 and 0.949. All curves rise steeply at first because children with a murmur are identified with almost no false positives, then flatten: beyond about 87\% sensitivity, each additional ANORMAL child detected costs many false positives, since the remaining ones have no murmur and look like normal children. This shape reflects the same limitation seen in the error analysis, and it affects every model.
-
+Figure~\ref{fig:roc} compares the models on the test set. 
+The ROC curves show, for every possible decision threshold, the proportion of ANORMAL children correctly identified (sensitivity) against the 
+proportion of NORMAL children wrongly flagged (1 - specificity). 
+Its area (ROC-AUC) is the probability that a randomly chosen ANORMAL child receives a higher score than a randomly chosen NORMAL one. 
+The precision-recall curve shows, for each level of sensitivity, the proportion of children classified as ANORMAL who really are. 
+It is more informative when the classes are imbalanced, and its baseline is the prevalence of ANORMAL children (40\%), not 0.5. 
+The three models' curves are nearly overlapping: ROC-AUCs of 0.944 for the decision tree, 0.946 for the Bayesian network, and 0.952 for the random forest, 
+with PR-AUCs between 0.937 and 0.949. 
+All curves rise steeply at first because children with a murmur are identified with almost no false positives, 
+then flatten: beyond about 87\% sensitivity, each additional ANORMAL child detected costs many false positives, 
+since the remaining ones have no murmur and look like normal children.
+ This shape reflects the same limitation seen in the error analysis, and it affects every model.
 
 
 \section{Discussion and Main Conclusions}
-The main goal of this work was to rank the variables that best predict cardiac pathologies in children referred to a cardiology clinic. Several methods with different assumptions agree on the same ranking: the chi-square test and Cramér’s V, mutual information, mRMR, multiple logistic regression, permutation importance for the random forest, and the Markov blanket of the Bayesian network. The murmur is by far the most informative variable: on its own, it accounts for 62\% of the uncertainty of the diagnosis, and 96\% of the children with a systolic murmur are ANORMAL. It is followed by the second heart sound, the reason for referral, and heart rate. Heart rate is the only numerical feature whose effect remains after accounting for age. The pulses and second heart sound show that a variable can be weakly associated with the target overall and still be decisive when abnormal values occur. Sex, blood pressure, BMI, and the insurer carry little to no information. Age looks important in the bivariate analysis, but most of its effect disappears once the exam findings are considered, because younger children are most often referred with a murmur.
+The main goal of this work was to rank the variables that best predict cardiac pathologies in children referred to a cardiology clinic. 
+Several methods with different assumptions agree on the same ranking: the chi-square test and Cramér's V, mutual information, mRMR, 
+multiple logistic regression, permutation importance for the random forest, and the Markov blanket of the Bayesian network. 
+The murmur is by far the most informative variable, since, on its own, it accounts for 62\% of the uncertainty of the diagnosis, 
+and 96\% of the children with a systolic murmur are ANORMAL. 
+It is followed by the second heart sound, the reason for referral, and heart rate. Heart rate is the only numerical feature whose effect remains 
+after accounting for age. 
+The pulses and second heart sound show that a variable can be weakly associated with the target overall and still be decisive when abnormal values occur. 
+Sex, blood pressure, BMI, and the insurer carry little to no information.
+ Age looks important in the bivariate analysis, but most of its effect disappears once the exam findings are considered,
+ because younger children are most often referred with a murmur.
 
+All predictive models performed similarly, with test ROC-AUC between 0.937 (SVM) and 0.952 (random forest). 
+A linear logistic regression (0.945) and a single decision tree (0.944) perform as well as the more complex models, 
+and the non-linear SVM brings no improvement. 
+The problem is therefore very simple: one dominant variable, plus small additive effects. 
+For practical use, the interpretable models, namely the decision tree, the logistic regression, and the Bayesian network, are preferable, 
+since they lose almost nothing in performance and make their decisions explicit. 
+The Bayesian network, in particular, can be queried directly and provides probabilities based on a combination of findings.
 
+The model was also trained without physical exam findings, because most diagnosis is directly associated with the clinic's examinations. 
+Without them, the ROC-AUC drops to about 0.75: the reason for referral becomes the main predictor, followed by heart rate, symptoms, and age. 
+Information available before examination allows a moderate, but not sufficient, discrimination.
 
-All predictive models performed similarly, with test ROC-AUC between 0.937 (SVM) and 0.952 (random forest). A linear logistic regression (0.945) and a single decision tree (0.944) perform as well as the more complex models, and the non-linear SVM brings no improvement. The problem is therefore very simple: one dominant variable, plus small additive effects. For practical use, the interpretable models, namely the decision tree, the logistic regression, and the Bayesian network, are preferable, since they lose almost nothing in performance and make their decisions explicit. The Bayesian network, in particular, can be queried directly and provides probabilities based on a combination of findings.
+The error analysis shows the main limitation shared by all models. 
+Every false negative is a child without a murmur, and only 15\% of the ANORMAL children without a murmur were detected. 
+These children are indistinguishable from normal children in every recorded variable, as the cluster analysis suggested, 
+so the absence of a murmur cannot be used to rule out disease. 
+Most false positives, on the other hand, are children with a systolic murmur and a normal diagnosis. 
+Sensitivity also decreases with age, from 93\% in infants to 78\% in adolescents.
 
+The work has further limitations. 
+Blood pressure was missing in 39\% of records, mostly in infants, and gestational age was unavailable, limiting assessment of very small infants. 
+The diagnosis is binary, with no information on the type of heart disease, and the data come from a single hospital, 
+recorded mostly between 2003 and 2010, which limits how far the results generalize. 
+Part of the manual review of implausible growth values was assisted by AI, due to the amount of rows to be assessed. 
+Finally, we did not train any Bayesian network without the exam findings.
 
+Future work could use the best model to predict the 395 unlabelled records, 
+adjust the decision threshold to favor sensitivity, and calibrate the predicted probabilities. 
 
-Interpret these results with caution. The cardiologist probably assigned the diagnosis partly based on the auscultation itself, so the dominance of the murmur reflects how the label was produced. For this reason, the model was also trained without physical exam findings. Without them, the ROC-AUC drops to about 0.75: the reason for referral becomes the main predictor, followed by heart rate, symptoms, and age. Information available before examination allows a moderate, but not sufficient, discrimination.
-
-
-
-The error analysis shows the main limitation shared by all models. Every false negative is a child without a murmur, and only 15\% of the ANORMAL children without a murmur were detected. These children are indistinguishable from normal children in every recorded variable, as the cluster analysis suggested, so the absence of a murmur cannot be used to rule out disease. Most false positives , on the other hand, are children with a systolic murmur and a normal diagnosis. Sensitivity also decreases with age, from 93\% in infants to 78\% in adolescents.
-
-
-
-The work has further limitations. The patient identifier was removed during cleaning, so the training and test sets were split by record, and the same child may appear in both, which could overestimate performance. Blood pressure was missing in 39\% of records, mostly in infants, and gestational age was unavailable, limiting assessment of very small infants. The diagnosis is binary, with no information on the type of heart disease, and the data come from a single hospital, recorded mostly between 2003 and 2010, which limits how far the results generalize. Part of the manual review of implausible growth values was assisted by AI. Finally, we corrected the Bayesian network structure after learning to respect the clinical constraints, and we did not train any Bayesian network without the exam findings.
-
-
-
-Future work could use the best model to predict the 395 unlabelled records, adjust the decision threshold to favor sensitivity (more appropriate for a screening setting), and calibrate the predicted probabilities. A patient-level split, if identifiers become additional clinical data, such as the electrocardiogram or the echocardiogram, would be needed to detect children with heart disease but no murmur.
-
-
-
-In conclusion, after extensive cleaning of a noisy clinical dataset, all analyses point to one answer: the physical examination, and above all the murmur, is what separates healthy from sick hearts in this population. Routine first-visit measurements add little beyond that, and the children whose disease leaves no trace on examination remain the main challenge. 
+In conclusion, after extensive cleaning of a noisy clinical dataset, all analyses point to one answer: the physical examination 
+is what separates healthy from sick hearts in this population, especially the murmur. 
+Routine first-visit measurements add little beyond that, and the children whose disease leaves no trace on examination 
+remain the main challenge. 
 \nocite{guinness_teen_height,auc_google}
 \section{Bibliography}
 \printbibliography[notcategory=Other References, heading=subbibliography, title={References}]
