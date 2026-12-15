@@ -1,9 +1,9 @@
-"""
+'''
 Modeling - Error & Age-Subgroup Stability Analysis:
-1. Profile False Negatives (n=164) and False Positives (n=58) on UCMF_test.csv.
+1. Profile False Negatives and False Positives on UCMF_test.csv.
 2. Evaluate held-out ROC-AUC, sensitivity, specificity, and accuracy across age_group
    strata (<1, 1-<2, 2-<6, 6-<12, 12-<20).
-"""
+'''
 import os
 import joblib
 import numpy as np
@@ -41,7 +41,7 @@ def main():
     )
 
     print("=" * 80)
-    print("1. ERROR PROFILE ON HELD-OUT TEST SET (Random Forest)")
+    print("1. error profile on held-out test set (Random Forest)")
     print("=" * 80)
     print("\nCounts by outcome:")
     print(df_eval["outcome"].value_counts().to_string())
@@ -57,9 +57,8 @@ def main():
     fp_df = df_eval[df_eval["outcome"] == "FP"]
     print(fp_df["motivo2_grupo"].fillna("MISSING").value_counts().head(6).to_string())
 
-    print("\n" + "=" * 80)
-    print("2. HELD-OUT PERFORMANCE BY AGE GROUP")
-    print("=" * 80)
+    print("\n")
+    print("2. held-out performance metrics by age_group (Random Forest)")
     rows = []
     for ag in AGE_ORDER:
         sub = df_eval[df_eval["age_group"] == ag]

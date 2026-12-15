@@ -1,5 +1,5 @@
-"""
-Robustness checks of the predictive models (run after train_test_rf.py and svm_logistic.py):
+'''
+Robustness checks of the predictive models:
 
 1. Uncertainty: bootstrap 95% confidence intervals of the test ROC-AUC of each model,
    and of the difference between each model and the random forest (paired bootstrap).
@@ -12,7 +12,7 @@ Robustness checks of the predictive models (run after train_test_rf.py and svm_l
 Run from the project root:
     python src/modeling/robustness_checks.py
 Output: printed tables + results/modeling/robustness_checks.txt
-"""
+'''
 import ast
 import os
 import sys
@@ -65,7 +65,7 @@ def main():
     X_train, y_train, X_test, y_test = load_splits()
     y = y_test.to_numpy()
 
-    # ---------------------------------------------------------------- models
+    # models
     dt = joblib.load(os.path.join(MODELS_DIR, "decision_tree.joblib"))
     rf = joblib.load(os.path.join(MODELS_DIR, "random_forest.joblib"))
     svm, cols = fitted_linear(SVC(), "svm_metrics.csv", "SVM", X_train, y_train)
@@ -78,7 +78,7 @@ def main():
         "Logistic regression": scores(lr, X_test[cols]),
     }
 
-    # ------------------------------------------------- 1. bootstrap intervals
+    # 1. bootstrap intervals
     say("1. TEST ROC-AUC WITH 95% BOOTSTRAP CONFIDENCE INTERVALS "
         f"({N_BOOT} resamples of the test set)")
     rng = np.random.default_rng(RANDOM_STATE)
@@ -105,7 +105,7 @@ def main():
             say(f"{m:22s} {auc:6.3f}   [{lo:.3f}, {hi:.3f}]   {auc - roc_auc_score(y, test_scores[ref]):+.3f}"
                 f"       [{dlo:+.3f}, {dhi:+.3f}]  {note}")
 
-    # ----------------------------------------------- 2. decision threshold
+    # 2. decision threshold
     say("\n2. DECISION THRESHOLD FOR A TARGET SENSITIVITY "
         "(chosen on out-of-fold training predictions, evaluated once on the test set)")
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
@@ -120,13 +120,13 @@ def main():
         say(f"{name}: default threshold 0.5 -> sensitivity {tp/(tp+fn):.1%}, specificity {tn/(tn+fp):.1%}")
         pos = np.sort(oof[y_train.to_numpy() == 1])
         for target in (0.90, 0.95):
-            thr = pos[int(np.floor((1 - target) * len(pos)))]     # keeps >= target of positives above it
+            thr = pos[int(np.floor((1 - target) * len(pos)))] # keeps >= target of positives above it
             pred = (te >= thr).astype(int)
             tn, fp, fn, tp = confusion_matrix(y, pred).ravel()
             say(f"   target {target:.0%}: threshold {thr:.3f} -> test sensitivity {tp/(tp+fn):.1%}, "
                 f"specificity {tn/(tn+fp):.1%} ({fp} false positives, {fn} false negatives)")
 
-    # --------------------------------------------- 3. repeated patients
+    # 3. repeated patients
     say("\n3. REPEATED PATIENTS (proxy: birth date + sex)")
     analysis = pd.read_csv(DATA_PATH)
     final = pd.read_csv(os.path.join(ROOT, "data", "UCMF_final.csv"),

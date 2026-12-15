@@ -1,7 +1,7 @@
-"""
+'''
 Bivariate analysis: association of each categorical variable with the target
 (normal_x_anormal), using the chi-square test and Cramér's V.
-"""
+'''
 import os
 import numpy as np
 import pandas as pd
@@ -28,9 +28,9 @@ NOTES = {
 
 
 def load_data():
-    """Load the analysis file and add the grouped version of sopro (in memory only,
+    '''Load the analysis file and add the grouped version of sopro (in memory only,
     the CSV in data/ is not changed). DIASTOLICO (12 rows) and SISTOLICO E DIASTOLICO (3 rows)
-    are too rare for the chi-square test, so they are merged: any murmur with a diastolic component."""
+    are too rare for the chi-square test, so they are merged: any murmur with a diastolic component.'''
     df = pd.read_csv(DATA)
     if "sopro" in df.columns:
         df["sopro_grouped"] = df["sopro"].replace({
@@ -41,7 +41,7 @@ def load_data():
 
 
 def cramers_v(chi2, n, table):
-    """Cramér's V and its bias-corrected version (Bergsma 2013)."""
+    '''Cramér's V and its bias-corrected version (Bergsma 2013).'''
     r, k = table.shape
     phi2 = chi2 / n
     v = np.sqrt(phi2 / min(r - 1, k - 1))
@@ -53,7 +53,7 @@ def cramers_v(chi2, n, table):
 
 
 def holm(p_values):
-    """Holm correction for multiple tests (adjusted p-values)."""
+    '''Holm correction for multiple tests (adjusted p-values).'''
     p = np.asarray(p_values, dtype=float)
     order = np.argsort(p)
     adjusted = np.empty(len(p))

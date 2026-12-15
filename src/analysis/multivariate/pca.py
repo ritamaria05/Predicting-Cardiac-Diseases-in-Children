@@ -12,8 +12,8 @@ RES_DIR = Path("results/multivariate")
 
 
 def run_pca(df, features, label):
-    """Standardize, run PCA with all components, print and return the results."""
-    print(f"\n=== {label} ===")
+    '''Standardize, run PCA with all components, print and return the results.'''
+    print(f"\n {label} ")
     d = df[features + [TARGET]].dropna()      # X and Y lose the same rows
     X = d[features]
     Y = d[TARGET]
@@ -42,9 +42,9 @@ def run_pca(df, features, label):
             "scores": pd.DataFrame(scores, index=d.index, columns=pcs), "y": Y}
 
 
-# ------------------------------------------------------------------ plots
+# plots
 def plot_scree(res, fname):
-    """Variance explained per component + cumulative, with the Kaiser line."""
+    '''Variance explained per component + cumulative, with the Kaiser line.'''
     exp = res["explained"]
     x = np.arange(1, len(exp) + 1)
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -64,7 +64,7 @@ def plot_scree(res, fname):
 
 
 def plot_loadings(res, fname, n_show=3):
-    """Heatmap of the loadings: which variables make up each component."""
+    '''Heatmap of the loadings: which variables make up each component.'''
     L = res["loadings"].iloc[:, :n_show]
     explained = res["explained"].iloc[:n_show]
     fig, ax = plt.subplots(figsize=(1.1 * L.shape[1] + 3, 0.6 * L.shape[0] + 2))
@@ -83,7 +83,7 @@ def plot_loadings(res, fname, n_show=3):
 
 
 def plot_scores(res, fname, pcs=("PC1", "PC2")):
-    """PC1 vs PC2 for every child, colored by diagnosis, with the variable arrows."""
+    '''PC1 vs PC2 for every child, colored by diagnosis, with the variable arrows.'''
     s, y, L = res["scores"], res["y"], res["loadings"]
     a, b = pcs
     colors = {"NORMAL": "#2c7fb8", "ANORMAL": "#e6550d"}
@@ -140,7 +140,7 @@ def save(fig, name):
     print(f"saved {FIG_DIR / name}")
 
 
-# ------------------------------------------------------------------- main
+# main
 def main():
     df = pd.read_csv("data/UCMF_analysis.csv")
 

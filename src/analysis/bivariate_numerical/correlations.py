@@ -26,7 +26,7 @@ def plot_correlation(df, x, y, xlabel=None, ylabel=None,
     ax.plot(lw[:, 0], lw[:, 1], color="blue", lw=2, label="LOWESS")
 
     ax.text(0.98, 0.97,
-            f"Pearson r = {r:.2f}\nSpearman p = {rho:.2f}\nn = {n}",
+            f"Pearson r = {r:.2f}\nSpearman rho = {rho:.2f}\nn = {n}",
             transform=ax.transAxes, ha="right", va="top",
             bbox=dict(boxstyle="round", facecolor="white", alpha=0.8))
 

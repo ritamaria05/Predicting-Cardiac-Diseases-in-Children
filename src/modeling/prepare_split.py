@@ -1,4 +1,4 @@
-"""
+'''
 Modeling setup:
 1. Load data/UCMF_analysis.csv and verify target completeness.
 2. Drop redundant high-cardinality columns (motivo_2, convenio) in favor of their
@@ -8,7 +8,7 @@ Modeling setup:
    - data/UCMF_test.csv
 4. Expose reusable feature lists and a leak-free scikit-learn ColumnTransformer
    for Decision Tree, Random Forest, and downstream models.
-"""
+'''
 import os
 import numpy as np
 import pandas as pd
@@ -53,7 +53,7 @@ MODEL_CATEGORICAL = ["sexo", "sopro", "b2", "pulsos", "sintomas", "motivo2_grupo
 EXAM_FEATURES = ["pulsos", "b2", "sopro"]
 
 def add_in_memory_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Optional grouped murmur column matching bivariate analysis."""
+    '''Optional grouped murmur column matching bivariate analysis.'''
     out = df.copy()
     if "sopro" in out.columns:
         out["sopro_grouped"] = out["sopro"].replace({
@@ -64,10 +64,10 @@ def add_in_memory_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_preprocessor(num_cols=None, cat_cols=None) -> ColumnTransformer:
-    """Leak-free preprocessor:
+    '''Leak-free preprocessor:
     - Numerical: training-median imputation + binary missingness indicators.
     - Categorical: explicit 'MISSING' level + OneHotEncoder.
-    """
+    '''
     num_cols = NUMERICAL_FEATURES if num_cols is None else num_cols
     cat_cols = CATEGORICAL_FEATURES if cat_cols is None else cat_cols
 
@@ -90,8 +90,8 @@ def build_preprocessor(num_cols=None, cat_cols=None) -> ColumnTransformer:
 
 
 def map_transformed_to_parent(feature_names, num_cols=None, cat_cols=None):
-    """Map every transformed column name (OHE dummies or missingness indicators)
-    back to its original parent feature name for aggregated feature importance."""
+    '''Map every transformed column name (OHE dummies or missingness indicators)
+    back to its original parent feature name for aggregated feature importance.'''
     num_cols = NUMERICAL_FEATURES if num_cols is None else num_cols
     cat_cols = sorted(CATEGORICAL_FEATURES if cat_cols is None else cat_cols, key=len, reverse=True)
 
@@ -112,7 +112,7 @@ def map_transformed_to_parent(feature_names, num_cols=None, cat_cols=None):
 
 
 def load_splits():
-    """Convenience loader for downstream modeling scripts."""
+    '''Convenience loader for downstream modeling scripts.'''
     train_df = pd.read_csv(TRAIN_PATH)
     test_df = pd.read_csv(TEST_PATH)
     X_train = train_df.drop(columns=[TARGET])

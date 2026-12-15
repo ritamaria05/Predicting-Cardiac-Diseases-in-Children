@@ -1,6 +1,4 @@
-"""
-growth_scores.py
-================
+'''
 Python port of the two SAS programs used to compute growth z-scores, percentiles and
 "biologically implausible value" (BIV) flags:
 
@@ -12,8 +10,7 @@ Python port of the two SAS programs used to compute growth z-scores, percentiles
 right calculation and returns the original table plus new columns.  Original columns are never
 modified.
 
-Which reference is used
------------------------
+Which reference is used:
     age_days (rounded) <  731                      -> WHO   (same rule as who-source-code.sas)
     age_days >= 731 and age < 240 months           -> CDC   (CDC code only scores >= 24 months)
     anything else (no dates, negative age, >=20 y, sex missing/indeterminate) -> not scored,
@@ -21,8 +18,7 @@ Which reference is used
 
     731 days = 24.02 months, so there is no gap and no overlap between the two references.
 
-Typical use
------------
+Typical use:
     import pandas as pd
     from growth_scores import load_refs, add_growth_scores, growth_report
 
@@ -31,8 +27,7 @@ Typical use
     out  = add_growth_scores(df, refs)          # column names follow the data dictionary
     growth_report(out)
 
-New columns
------------
+New columns:
     age_days, age_months, age_years        age from DN and Atendimento
     growth_ref                             'WHO' or 'CDC' (NaN if not scored)
     growth_status                          'scored' or the reason the row was not scored
@@ -49,7 +44,7 @@ New columns
 BIV cutoffs (applied by each reference to its own scale; do NOT mix them)
     WHO (adjusted z):  height <-6 / >=+6 ; weight <-6 / >=+5 ; BMI and weight-for-length  <-5 / >+5
     CDC (modified z):  height <-5 / >+4  ; weight <-5 / >+8  ; BMI and weight-for-height  <-4 / >+8
-"""
+'''
 
 from __future__ import annotations
 
@@ -67,9 +62,9 @@ CDC_OUT = WHO_OUT + ["mod_haz", "mod_waz", "mod_bmiz", "mod_whz",
                      "bmi50", "bmi95", "bmip95", "bmi120", "original_bmiz", "original_bmipct"]
 
 
-# --------------------------------------------------------------------------- reference data
+# reference data
 def load_refs(who_path: str, cdc_path: str) -> dict:
-    """Read the two SAS reference files (pandas can read .sas7bdat directly)."""
+    '''Read the two SAS reference files (pandas can read .sas7bdat directly).'''
     who = pd.read_sas(who_path, encoding="latin1")
     cdc = pd.read_sas(cdc_path, encoding="latin1")
     who.columns = [c.lower() for c in who.columns]
@@ -77,26 +72,26 @@ def load_refs(who_path: str, cdc_path: str) -> dict:
     return {"who": who, "cdc": cdc}
 
 
-# --------------------------------------------------------------------------- small helpers
+# small helpers
 def _arr(x):
     return np.asarray(x, dtype=float)
 
 
 def _pct(z):
-    """percentile = 100 * Phi(z)   (SAS: 100*probnorm(z))"""
+    '''percentile = 100 * Phi(z)   (SAS: 100*probnorm(z))'''
     return 100.0 * norm.cdf(_arr(z))
 
 
 def _sd_value(M, L, S, k):
-    """Measurement value at z = k for LMS parameters (inverse of the LMS formula)."""
+    '''Measurement value at z = k for LMS parameters (inverse of the LMS formula).'''
     M, L, S = _arr(M), _arr(L), _arr(S)
     with np.errstate(all="ignore"):
         return np.where(np.abs(L) < 1e-12, M * np.exp(S * k), M * (1 + L * S * k) ** (1.0 / L))
 
 
 def _lms_z(x, L, M, S, small):
-    """z = ((x/M)^L - 1) / (L*S); log form when |L| < 'small'.
-    WHO program uses the power form always (small ~ 0), CDC program switches below 0.01."""
+    '''z = ((x/M)^L - 1) / (L*S); log form when |L| < 'small'.
+    WHO program uses the power form always (small ~ 0), CDC program switches below 0.01.'''
     x, L, M, S = _arr(x), _arr(L), _arr(M), _arr(S)
     with np.errstate(all="ignore"):
         z = np.where(np.abs(L) >= small, ((x / M) ** L - 1) / (L * S), np.log(x / M) / S)
@@ -104,7 +99,7 @@ def _lms_z(x, L, M, S, small):
 
 
 def _cuts(v, lo, hi):
-    """-1 if v < lo, +1 if v > hi, 0 otherwise, NaN stays NaN   (SAS macro _cuts)."""
+    '''-1 if v < lo, +1 if v > hi, 0 otherwise, NaN stays NaN   (SAS macro _cuts).'''
     v = _arr(v)
     out = np.where(v > hi, 1.0, np.where(v < lo, -1.0, 0.0))
     return np.where(np.isnan(v), np.nan, out)
@@ -120,9 +115,9 @@ def _any_biv(df, cols):
     return low, high
 
 
-# --------------------------------------------------------------------------- WHO (0 to <2 y)
+# WHO (0 to <2 y)
 def _who_tail(z, x, L, M, S):
-    """WHO adjustment for |z| >= 3: beyond +-3 SD, z grows linearly using the SD2-SD3 distance."""
+    '''WHO adjustment for |z| >= 3: beyond +-3 SD, z grows linearly using the SD2-SD3 distance.'''
     z, x = _arr(z), _arr(x)
     sd2p, sd3p = _sd_value(M, L, S, 2), _sd_value(M, L, S, 3)
     sd2n, sd3n = _sd_value(M, L, S, -2), _sd_value(M, L, S, -3)
@@ -133,7 +128,7 @@ def _who_tail(z, x, L, M, S):
 
 
 def score_who(d: pd.DataFrame, who: pd.DataFrame) -> pd.DataFrame:
-    """d needs columns: sex (1/2), age_days, height (cm), weight (kg), bmi."""
+    '''d needs columns: sex (1/2), age_days, height (cm), weight (kg), bmi.'''
     d = d.copy()
     d["_ad"] = d["age_days"].round().astype(int)
 
@@ -178,9 +173,9 @@ def score_who(d: pd.DataFrame, who: pd.DataFrame) -> pd.DataFrame:
     return m[CDC_OUT]
 
 
-# --------------------------------------------------------------------------- CDC (2 to <20 y)
+# CDC (2 to <20 y)
 def _cdc_z(x, L, M, S):
-    """CDC %_zscore macro: z, percentile and 'modified z' (half the 0-to-+-2 SD distance)."""
+    '''CDC %_zscore macro: z, percentile and 'modified z' (half the 0-to-+-2 SD distance).'''
     x, L, M, S = _arr(x), _arr(L), _arr(M), _arr(S)
     z = _lms_z(x, L, M, S, small=0.01)
     pct = _pct(z)
@@ -193,7 +188,7 @@ def _cdc_z(x, L, M, S):
 
 
 def _interp(m, base, tags):
-    """linear interpolation of L, M, S between the two bracketing reference ages (or heights)."""
+    '''linear interpolation of L, M, S between the two bracketing reference ages (or heights).'''
     ageint = m["_x2"] - m["_x1"]
     dx = m["_x"] - m["_x1"]
     for t in tags:
@@ -203,7 +198,7 @@ def _interp(m, base, tags):
 
 
 def score_cdc(d: pd.DataFrame, cdc: pd.DataFrame) -> pd.DataFrame:
-    """d needs columns: sex (1/2), age_months (24 <= x < 240), height (cm), weight (kg), bmi."""
+    '''d needs columns: sex (1/2), age_months (24 <= x < 240), height (cm), weight (kg), bmi.'''
     d = d.copy()
     d["_agecat"] = np.floor(d["age_months"] + 0.5) - 0.5
 
@@ -273,13 +268,13 @@ def score_cdc(d: pd.DataFrame, cdc: pd.DataFrame) -> pd.DataFrame:
     return out[CDC_OUT]
 
 
-# --------------------------------------------------------------------------- dispatcher
+# dispatcher
 def _to_date(s: pd.Series, fmt: str) -> pd.Series:
-    """Parse a messy date column.
+    '''Parse a messy date column.
     * real datetimes are kept;
     * numbers are treated as Excel serial dates (what Excel stores when a cell is date-formatted);
     * text must match 'fmt' exactly - anything else (typos such as '25/06/996') becomes NaT
-      instead of being guessed, and is reported as growth_status = 'no_age'."""
+      instead of being guessed, and is reported as growth_status = 'no_age'.'''
     if pd.api.types.is_datetime64_any_dtype(s):
         return s
     num = pd.to_numeric(s, errors="coerce")
@@ -296,7 +291,7 @@ def _to_date(s: pd.Series, fmt: str) -> pd.Series:
 
 
 def _sex_code(s: pd.Series) -> pd.Series:
-    """M/Masculino -> 1, F/Feminino -> 2, anything else (Indeterminado, blank) -> NaN."""
+    '''M/Masculino -> 1, F/Feminino -> 2, anything else (Indeterminado, blank) -> NaN.'''
     k = s.astype("string").str.strip().str.lower()
     return k.map({"m": 1, "masculino": 1, "f": 2, "feminino": 2}).astype(float)
 
@@ -304,7 +299,7 @@ def _sex_code(s: pd.Series) -> pd.Series:
 def add_growth_scores(df: pd.DataFrame, refs: dict, *, sex_col="SEXO", birth_col="DN",
                       visit_col="Atendimento", height_col="Altura", weight_col="Peso",
                       date_format="%d/%m/%y") -> pd.DataFrame:
-    """Return a copy of df with age and WHO/CDC growth columns added (see module docstring)."""
+    '''Return a copy of df with age and WHO/CDC growth columns added (see module docstring).'''
     out = df.copy()
 
     # 1. age
@@ -353,8 +348,7 @@ def add_growth_scores(df: pd.DataFrame, refs: dict, *, sex_col="SEXO", birth_col
 
 
 def growth_report(df: pd.DataFrame) -> None:
-    """Print the counts you need for the report: who was scored, with which reference, and
-    how many rows each BIV rule flags (nothing is removed here)."""
+    '''print counts of rows, growth_status, growth_ref and BIV flags.'''
     print("Rows:", len(df))
     print("\nStatus:\n", df["growth_status"].value_counts(dropna=False).to_string())
     print("\nReference used:\n", df["growth_ref"].value_counts(dropna=False).to_string())

@@ -160,7 +160,7 @@ def normalize_numbers(series: pd.Series, allow_ranges: bool = False) -> pd.Serie
     return pd.to_numeric(s, errors="coerce")
 
 def clean_peso_altura(df: pd.DataFrame) -> pd.DataFrame:
-    """Clean weight, height, and BMI columns, converting to numeric and handling invalid values."""
+    '''Clean weight, height, and BMI columns, converting to numeric and handling invalid values.'''
     df = df.copy()
 
     peso = normalize_numbers(df["peso"])
@@ -270,7 +270,7 @@ def remove_duplicates(df):
 
 # text normalization for categorical variables
 def normalize_text_key(series: pd.Series) -> pd.Series:
-    """Standardize string casing, accents, punctuation, and whitespace."""
+    '''Standardize string casing, accents, punctuation, and whitespace.'''
     def _clean(val):
         if pd.isna(val):
             return np.nan

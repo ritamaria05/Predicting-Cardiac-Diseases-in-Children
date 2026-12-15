@@ -1,13 +1,13 @@
-"""
+'''
 Growth z-scores + BIV cleaning, end to end.
 
     python src/preprocessing/biv_analysis/run_biv_pipeline.py            (from the project root, any folder works)
 
-Reads    data/UCMF_labelled.csv  and  data/biv_decisions.csv (your manual review)
+Reads    data/UCMF_labelled.csv  and  data/biv_decisions.csv (the manual review)
 Writes   data/UCMF_annotated.csv  every row, with z-scores, BIV flags and the removal decision
          data/UCMF_clean.csv      only the rows that are kept, without the bookkeeping columns
          data/biv_to_review.csv   only if data/biv_decisions.csv does not exist yet
-"""
+'''
 import argparse
 import sys
 from pathlib import Path
@@ -44,7 +44,7 @@ out = flag_unscored(out, refs, sex_col="sexo", birth_col="data_nascimento", visi
                     height_col="altura", weight_col="peso", date_format="%Y-%m-%d")  # 2b. rows without sex/age
 
 if decisions.exists():
-    out = apply_manual_decisions(out, str(decisions)) # 3. your manual removals
+    out = apply_manual_decisions(out, str(decisions)) # 3. the manual removals
 else:
     export_review(out, str(OUT / "biv_to_review.csv"))
     print("No biv_decisions.csv yet: review biv_to_review.csv first. UCMF_clean.csv not written.")

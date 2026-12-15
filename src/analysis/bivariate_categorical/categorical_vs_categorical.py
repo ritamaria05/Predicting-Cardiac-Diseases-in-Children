@@ -1,7 +1,7 @@
-"""
+'''
 Bivariate analysis: association between pairs of categorical variables
 (chi-square test and bias-corrected Cramér's V), with a heatmap.
-"""
+'''
 import os
 from itertools import combinations
 import numpy as np
@@ -72,7 +72,7 @@ def main():
     out_csv = os.path.join(ROOT, "results", "bivariate_categorical", "categorical_vs_categorical.csv")
     res.to_csv(out_csv, index=False)
 
-    # ---- heatmap (lower triangle) ----
+    # heatmap (lower triangle)
     mat = pd.DataFrame(np.nan, index=cols, columns=cols)
     labels = pd.DataFrame("", index=cols, columns=cols)
     for _, r in res.iterrows():

@@ -1,12 +1,11 @@
-"""
-Modeling - Feature Importance:
-1. Aggregated impurity (Gini / MDI) importance for Decision Tree and Random Forest
-   (summing one-hot dummy levels back to their original parent variable).
-2. Out-of-sample Permutation Importance (ROC-AUC drop on UCMF_test.csv, 15 repeats)
-   evaluated on raw input columns so multi-category variables are not diluted.
-3. No-exam ablation (Random Forest trained without the exam findings sopro, b2, pulsos) to uncover
-   secondary clinical predictors masked by murmur dominance.
-"""
+'''
+Feature importance of the decision tree and random forest.
+1. Impurity importance (Gini), adding up the one-hot columns of each variable.
+2. Permutation importance on the test set (drop in ROC-AUC, 15 repeats), on the original
+   columns so that variables with many categories are not split up.
+3. Random forest without the exam findings (sopro, b2, pulsos), to see which other
+   variables matter once the murmur is taken out.
+'''
 import os
 import joblib
 import numpy as np
@@ -35,7 +34,7 @@ BLUE, ORANGE = "#2b5c8f", "#d95f02"
 
 
 def aggregated_mdi(pipe):
-    """Sum Gini/MDI importances of one-hot dummies back to original input columns."""
+    '''Sum Gini/MDI importances of one-hot dummies back to original input columns.'''
     prep = pipe.named_steps["prep"]
     clf = pipe.named_steps["clf"]
     feat_names = prep.get_feature_names_out()
@@ -48,7 +47,7 @@ def aggregated_mdi(pipe):
 
 
 def raw_permutation_importance(pipe, X_test, y_test, n_repeats=15):
-    """Permutation importance on raw input columns (whole-feature shuffling)."""
+    '''Permutation importance on raw input columns (whole-feature shuffling).'''
     perm = permutation_importance(
         pipe,
         X_test,
@@ -65,8 +64,8 @@ def raw_permutation_importance(pipe, X_test, y_test, n_repeats=15):
     })
 
 def evaluate_no_exam_forest(X_test, y_test):
-    """Load the Random Forest tuned without the exam findings (sopro, b2, pulsos)
-    in train_test_rf.py and measure its performance and permutation importance."""
+    '''Load the Random Forest tuned without the exam findings (sopro, b2, pulsos)
+    in train_test_rf.py and measure its performance and permutation importance.'''
     cat_sub = [c for c in MODEL_CATEGORICAL if c not in EXAM_FEATURES]
     cols = list(MODEL_NUMERICAL) + cat_sub
     rf_no_exam = joblib.load(os.path.join(ROOT, "results", "modeling", "models",
@@ -81,11 +80,11 @@ def evaluate_no_exam_forest(X_test, y_test):
     return auc, pr_auc, perm
 
 def plot_importances(imp_df, abl_perm, abl_auc, out_path):
-    """3-panel summary figure:
+    '''3-panel summary figure:
     (A) Aggregated Gini (MDI) importance: DT vs RF
     (B) Test-set Permutation Importance (ROC-AUC drop): RF
     (C) No-exam RF Permutation Importance (without exam findings: sopro, b2, pulsos)
-    """
+    '''
     sns.set_theme(style="whitegrid", context="notebook")
     fig, axes = plt.subplots(1, 3, figsize=(17.5, 6.2))
 

@@ -1,11 +1,11 @@
-"""
+'''
 Modeling:
 - Tune and evaluate a Decision Tree baseline and a Random Forest classifier
   on the stratified split (UCMF_train.csv / UCMF_test.csv).
 - Save metrics (results/modeling/tree_rf_metrics.csv), fitted pipelines (results/modeling/models/),
   top decision-tree rules plot (figures/modeling/decision_tree_top_rules.png),
   and ROC / Precision-Recall comparison plot (figures/modeling/tree_rf_roc_pr_curves.png).
-"""
+'''
 import os
 import joblib
 import numpy as np
@@ -44,7 +44,7 @@ BLUE, ORANGE = "#2b5c8f", "#d95f02"
 
 
 def evaluate_classifier(name, search, X_test, y_test):
-    """Compute CV + held-out test metrics and confusion matrix."""
+    '''Compute CV + held-out test metrics and confusion matrix.'''
     best_pipe = search.best_estimator_
     y_prob = best_pipe.predict_proba(X_test)[:, 1]
     y_pred = best_pipe.predict(X_test)
@@ -73,7 +73,7 @@ def evaluate_classifier(name, search, X_test, y_test):
 
 
 def plot_tree_rules(dt_pipe, out_path, cat_cols=MODEL_CATEGORICAL):
-    """Top 3 levels of the Decision Tree, with readable conditions and the report's colours."""
+    '''Top 3 levels of the Decision Tree, with readable conditions and the report's colours.'''
     import re
     import matplotlib.colors as mcolors
 
@@ -96,7 +96,7 @@ def plot_tree_rules(dt_pipe, out_path, cat_cols=MODEL_CATEGORICAL):
         box = t.get_bbox_patch()
         if box is None:
             continue
-        if txt.strip() == "(...)":                      # truncated branches: light grey
+        if txt.strip() == "(...)":
             box.set_facecolor("#f0f0f0")
             box.set_edgecolor("#c8c8c8")
             t.set_color("#909090")
@@ -119,7 +119,7 @@ def plot_tree_rules(dt_pipe, out_path, cat_cols=MODEL_CATEGORICAL):
 
 
 def plot_roc_pr(y_test, probs_dict, out_path):
-    """Side-by-side ROC and Precision-Recall curves on the held-out test set."""
+    '''Side-by-side ROC and Precision-Recall curves on the held-out test set.'''
     sns.set_theme(style="whitegrid", context="notebook")
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.2))
     colors = {"Decision Tree": BLUE, "Random Forest": ORANGE}
@@ -155,9 +155,9 @@ def plot_roc_pr(y_test, probs_dict, out_path):
     plt.close(fig)
 
 def tune_tree_and_forest(cat_cols, suffix, X_train, y_train, X_test, y_test, cv):
-    """Tune and evaluate the Decision Tree and the Random Forest on one variable set.
-    suffix is added to the model names, e.g. " (no exam findings)"."""
-    # ---- 1. Decision Tree ----
+    '''Tune and evaluate the Decision Tree and the Random Forest on one variable set.
+    suffix is added to the model names, e.g. " (no exam findings)".'''
+    # 1. Decision Tree
     dt_pipe = Pipeline([
         ("prep", build_preprocessor(num_cols=MODEL_NUMERICAL, cat_cols=cat_cols)),
         ("clf", DecisionTreeClassifier(random_state=RANDOM_STATE)),
@@ -174,7 +174,7 @@ def tune_tree_and_forest(cat_cols, suffix, X_train, y_train, X_test, y_test, cv)
     dt_search.fit(X_train, y_train)
     dt_metrics, dt_prob, _ = evaluate_classifier(f"Decision Tree{suffix}", dt_search, X_test, y_test)
 
-    # ---- 2. Random Forest ----
+    # 2. Random Forest
     rf_pipe = Pipeline([
         ("prep", build_preprocessor(num_cols=MODEL_NUMERICAL, cat_cols=cat_cols)),
         ("clf", RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1)),
@@ -233,7 +233,7 @@ def main():
         plot_roc_pr(y_test, probs, curves_png)
         saved += [dt_path, rf_path, tree_png, curves_png]
 
-    # ---- Summary Table ----
+    # Summary table
     res = pd.DataFrame(all_rows)
     pd.set_option("display.width", 260)
     pd.set_option("display.max_columns", 25)

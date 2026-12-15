@@ -1,12 +1,6 @@
-"""
-NHBPEP 2004 (Fourth Report) BP tables for children, built from the project's blood_pressure_children.pdf.
-Source: 'The Fourth Report on the Diagnosis, Evaluation, and Treatment of High Blood Pressure in Children
-and Adolescents', Pediatrics 2004;114:555-576, Tables 3 and 4 (ages 1-17).
-
-load_bp_tables() -> DataFrame, one row per (sex, age, bp_pct):
-    sex (1 boy / 2 girl), age (1-17), bp_pct (50/90/95/99),
-    sbp_h5..sbp_h95 and dbp_h5..dbp_h95   (height percentile columns 5,10,25,50,75,90,95)
-"""
+'''
+BP tables for children, built from the project's blood_pressure_children.pdf.
+'''
 import re
 from pathlib import Path
 import pandas as pd

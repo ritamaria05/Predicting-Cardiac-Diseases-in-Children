@@ -1,4 +1,4 @@
-"""
+'''
 Summary table of the numerical variables, side by side for several files
 (before and after cleaning), with a check against expected intervals.
 
@@ -6,9 +6,9 @@ Usage:
     python3 src/data_description/numerical_summary.py
         -> compares: raw Excel | data/UCMF_cleaned.csv | data/UCMF_final.csv
     python3 src/data_description/numerical_summary.py "data/raw/UCMF(5).xls" data/UCMF_final.csv
-        -> compares the files you choose
+        -> compares files
 Output: printed table + results/numerical_summary.csv
-"""
+'''
 import os
 import sys
 import pandas as pd

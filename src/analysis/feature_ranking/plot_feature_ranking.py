@@ -1,4 +1,4 @@
-"""
+'''
 Figures for the feature ranking (mutual information + mRMR).
 
 Run from the project root:
@@ -7,7 +7,7 @@ Run from the project root:
 Reads the result tables already saved in results/ (it does not recompute
 MI or mRMR) and data/UCMF_analysis.csv for the boxplot and the heatmap.
 Saves everything in figures/feature_ranking/.
-"""
+'''
 
 from pathlib import Path
 
@@ -34,15 +34,15 @@ COLOR_NOISE = "#bdbdbd"    # not above chance / adds nothing new
 COLOR_REDUNDANT = "#e6550d"
 
 
-# ---------------------------------------------------------------- helpers
+# helpers
 def target_entropy(df):
-    """Total uncertainty of the target (nats) = maximum possible MI."""
+    '''Total uncertainty of the target (nats) = maximum possible MI.'''
     p = df[TARGET].value_counts(normalize=True).to_numpy()
     return -np.sum(p * np.log(p))
 
 
 def clipped_barh(ax, labels, values, colors, xmax, fmt, hatches=None):
-    """Horizontal bars; a bar longer than xmax is cut and its value written."""
+    '''Horizontal bars; a bar longer than xmax is cut and its value written.'''
     y = np.arange(len(labels))
     shown = np.clip(values, None, xmax)
     bars = ax.barh(y, shown, color=colors, edgecolor="white")
@@ -65,7 +65,7 @@ def save(fig, name):
     print(f"saved {OUT / name}")
 
 
-# ------------------------------------------- Figure 1: MI ranking vs chance
+# Figure 1: MI ranking vs chance
 def plot_mi_ranking(perm, h_target):
     perm = perm.sort_values("mi", ascending=False).reset_index(drop=True)
     pct = 100 * perm["mi"] / h_target
@@ -93,7 +93,7 @@ def plot_mi_ranking(perm, h_target):
     save(fig, "mi_ranking.png")
 
 
-# ------------------------------------- Figure 2: mRMR with / without exam
+# Figure 2: mRMR with / without exam
 def plot_mrmr(with_exam, without_exam):
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.5))
     panels = [(with_exam, "With physical exam findings"),
@@ -122,14 +122,13 @@ def plot_mrmr(with_exam, without_exam):
 
     fig.legend(handles=[
         Patch(color=COLOR_INFO, label="Adds new information"),
-        Patch(color=COLOR_NOISE, label="Adds nothing (approx 0)"),
+        Patch(color=COLOR_NOISE, label="Adds nothing (approximately 0)"),
         Patch(color=COLOR_REDUNDANT, label="Redundant with variables already chosen"),
     ], loc="lower center", ncol=3, fontsize=9, bbox_to_anchor=(0.5, -0.06))
     fig.tight_layout()
     save(fig, "mrmr_scores.png")
 
-
-# --------------------------------- Figure 3: heart rate vs age (MI + box)
+# Figure 3: heart rate vs age (MI + box)
 def plot_fc_age(fc_check, df, h_target):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8),
                                    gridspec_kw={"width_ratios": [1, 1.1]})
@@ -172,7 +171,7 @@ def plot_fc_age(fc_check, df, h_target):
     save(fig, "fc_beyond_age.png")
 
 
-# ------------------------------- Figure 4: redundancy heatmap (pairwise SU)
+# Figure 4: redundancy heatmap (pairwise SU)
 def entropy(codes):
     p = np.bincount(codes) / len(codes)
     p = p[p > 0]
@@ -219,7 +218,8 @@ def plot_redundancy(df, categorical_vars, numeric_bins):
     m.round(4).to_csv("results/feature_ranking/redundancy_su.csv")
 
 
-# ------------------------------------------------------------------- main
+
+# '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''- main
 def main():
     df = pd.read_csv("data/UCMF_analysis.csv")
     perm = pd.read_csv("results/feature_ranking/mi_ranking_permutation.csv")

@@ -1,5 +1,7 @@
-"""Adds the computed BP category to the cleaned data and compares it with the stored ppa.
-    python src/preprocessing/ppa_bp_analysis/run_bp.py        -> data/UCMF_bp.csv"""
+'''
+Adds the computed BP category to the cleaned data and compares it with the stored ppa.
+    python src/preprocessing/ppa_bp_analysis/run_bp.py        -> data/UCMF_bp.csv
+'''
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # src/, so 'preprocessing' is importable

@@ -26,8 +26,6 @@ for col in cat_cols:
     print("Values and their frequencies:")
     print(s.value_counts().head(s.nunique()).to_string())
 
-# ---------------------------------------------------------
-
 EXCEL_ORIGIN = '1899-12-30'
 TODAY = pd.Timestamp.today()
 
@@ -66,7 +64,7 @@ for col in dt_cols:
 
 
 def normalize_text_key(series: pd.Series) -> pd.Series:
-    """Standardize string casing, accents, punctuation, and whitespace."""
+    '''Standardize string casing, accents, punctuation, and whitespace.'''
     def _clean(val):
         if pd.isna(val):
             return np.nan
@@ -85,7 +83,7 @@ def normalize_text_key(series: pd.Series) -> pd.Series:
 print("\nPOST-NORMALIZATION UNIQUE VALUES (READ-ONLY DIAGNOSTIC)")
 for col in cat_cols:
     norm_series = normalize_text_key(df[col])
-    print(f"\n--- {col} (Unique after normalization: {norm_series.nunique()}) ---")
+    print(f"\n {col} (Unique after normalization: {norm_series.nunique()}) ")
     print(norm_series.value_counts(dropna=False).to_string())
 
 numeric_mask = df["Convenio"].astype(str).str.strip().str.isdigit()
@@ -101,10 +99,11 @@ def inspect_date_patterns(series: pd.Series) -> pd.Series:
     )
     return patterns.value_counts()
 
-print("--- Atendimento ---")
+
+print("\n Atendimento ")
 print(inspect_date_patterns(df["Atendimento"]))
 
-print("\n--- DN ---")
+print("\n DN ")
 print(inspect_date_patterns(df["DN"]))
 
 s_dn = df["DN"].dropna().astype(str).str.strip()

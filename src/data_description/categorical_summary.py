@@ -1,4 +1,4 @@
-"""
+'''
 Summary of the categorical variables, side by side for several files
 (before and after cleaning), plus target distribution and class balance.
 
@@ -6,10 +6,10 @@ Usage:
     python3 src/data_description/categorical_summary.py
         -> compares: raw Excel | data/UCMF_cleaned.csv | data/UCMF_final.csv
     python3 src/data_description/categorical_summary.py "data/raw/UCMF(5).xls" data/UCMF_final.csv
-        -> compares the files you choose
+        -> compares files
 Output: printed tables + results/categorical_summary.csv, results/target_balance.csv
         + figures/target_distribution.png
-"""
+'''
 import os
 import sys
 import unicodedata
@@ -68,7 +68,7 @@ def _strip_accents(text):
 
 
 def norm(series):
-    """Uppercase, no accents, punctuation -> space ('Palpitação/taquicardia' -> 'PALPITACAO TAQUICARDIA')."""
+    '''Uppercase, no accents, punctuation -> space ('Palpitação/taquicardia' -> 'PALPITACAO TAQUICARDIA').'''
     s = series.astype("string").str.strip().str.upper()
     s = s.map(_strip_accents, na_action="ignore")
     s = s.str.replace(r"[^A-Z0-9\-]+", " ", regex=True).str.replace(r"\s+", " ", regex=True).str.strip()
@@ -100,9 +100,8 @@ def summarise(df, col):
 files = [resolve(p) for p in (sys.argv[1:] or DEFAULT_FILES)]
 datasets = {tag_for(p): load_dataset(p) for p in files}
 
-# ---------------------------------------------------------------------
 # 1. Summary per variable and file
-# ---------------------------------------------------------------------
+
 rows = {}
 for col in CAT_COLS:
     for tag, df in datasets.items():
@@ -138,9 +137,8 @@ for tag, df in datasets.items():
 if not found:
     print("  none")
 
-# ---------------------------------------------------------------------
 # 2. Target distribution and class balance
-# ---------------------------------------------------------------------
+
 balance = {}
 for tag, df in datasets.items():
     if TARGET not in df.columns:
@@ -195,9 +193,3 @@ os.makedirs(FIG_DIR, exist_ok=True)
 fig_path = os.path.join(FIG_DIR, "target_distribution.png")
 plt.savefig(fig_path, dpi=200, bbox_inches="tight")
 plt.close()
-
-# ---------------------------------------------------------------------
-os.makedirs(os.path.join(ROOT, "results", "data_description"), exist_ok=True)
-table.to_csv(os.path.join(ROOT, "results", "data_description", "categorical_summary.csv"))
-balance.to_csv(os.path.join(ROOT, "results", "data_description", "target_balance.csv"))
-print(f"\nSaved: results/categorical_summary.csv, results/target_balance.csv, {fig_path}")

@@ -93,7 +93,7 @@ for name, cols in FIGURES.items():
     plot_categorical(cols, name)
     
 
-# --- FIGURE: Date Variables (raw only; the analysis file has no dates) ---
+#  Fig: Date Variables (raw only; the analysis file has no dates) 
 if tag == "raw":
     DATE_COLS = ["Atendimento", "DN"]
     fig, axes = plt.subplots(1, 2, figsize=(8.5, 3.2))

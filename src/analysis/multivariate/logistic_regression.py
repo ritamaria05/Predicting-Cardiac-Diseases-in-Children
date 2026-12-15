@@ -73,7 +73,7 @@ def explanatory_logit(df, numeric_vars, categorical_vars, label):
                   .sort_values("lr_stat", ascending=False)
                   .reset_index(drop=True))
 
-    print(f"\n=== {label} ===")
+    print(f"\n {label} ")
     print(f"children used: {len(d)}, McFadden pseudo R2 = {model.prsquared:.3f}")
     print("reference categories:", ref)
     return model, table, importance

@@ -1,7 +1,7 @@
-"""
+'''
 Bivariate analysis: numerical variables vs the target (NORMAL x ANORMAL).
 Mann-Whitney U test + effect sizes (AUC and rank-biserial), raw and adjusted for age, with boxplots.
-"""
+'''
 import os
 import numpy as np
 import pandas as pd
@@ -25,13 +25,13 @@ VARIABLES = {   # variable: label with unit
 
 
 def effect_strength(delta):
-    """Thresholds of Romano et al. (2006) for the rank-biserial correlation / Cliff's delta."""
+    '''Thresholds of Romano et al. (2006) for the rank-biserial correlation / Cliff's delta.'''
     d = abs(delta)
     return "negligible" if d < 0.147 else "small" if d < 0.33 else "medium" if d < 0.474 else "large"
 
 
 def compare(values, target):
-    """ANORMAL vs NORMAL. AUC = probability that a random ANORMAL child has a higher value than a random NORMAL one."""
+    '''ANORMAL vs NORMAL. AUC = probability that a random ANORMAL child has a higher value than a random NORMAL one.'''
     d = pd.DataFrame({"x": values, "t": target}).dropna()
     a, b = d.loc[d["t"] == POSITIVE, "x"], d.loc[d["t"] == NEGATIVE, "x"]
     u, p = mannwhitneyu(a, b, alternative="two-sided", method="asymptotic")
@@ -40,7 +40,7 @@ def compare(values, target):
 
 
 def age_adjust(df, col):
-    """Value minus the median of children of the same age (age bins), i.e. 'compared with same-age peers'."""
+    '''Value minus the median of children of the same age (age bins), i.e. 'compared with same-age peers'.'''
     d = df[[col, AGE]].dropna()
     bins = pd.qcut(d[AGE], q=AGE_BINS, duplicates="drop")
     resid = d[col] - d.groupby(bins, observed=True)[col].transform("median")

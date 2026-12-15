@@ -1,15 +1,15 @@
-"""
-Bayesian Network - Tasks 3 & 4 (CPT Learning, Exact Inference & Clinical Queries):
-1. Load the learned DAG edges from results/modeling/bn_structure_edges.csv.
-2. Estimate CPTs on UCMF_bn_train.csv using BayesianEstimator (BDeu prior, ESS=10).
-3. Run exact inference (VariableElimination) on UCMF_test.csv comparing:
-   - Domain-Constrained BN (explicit 'MISSING' state)
-   - Domain-Constrained BN (native Bayesian marginalization of NaN values)
-   - Unconstrained BN (explicit 'MISSING' state)
-4. Compare all models side-by-side against Decision Tree and Random Forest
-   (results/modeling/all_models_comparison.csv and figures/modeling/all_models_roc_pr_curves.png).
-5. Print key CPTs and run clinical "what-if" inference queries for murmur-absent patients.
-"""
+'''
+Bayesian network: probability tables, predictions and comparison with the other models.
+1. Reads the network structure from results/modeling/bn_structure_edges.csv.
+2. Learns the probability tables on the training set (BDeu prior, ESS=10).
+3. Predicts the test set with three versions of the network:
+   - constrained network, missing values as their own category ('MISSING')
+   - constrained network, missing values left out of the evidence
+   - unconstrained network, missing values as 'MISSING'
+4. Compares them with the decision tree and random forest
+   (results/modeling/all_models_comparison.csv, figures/modeling/all_models_roc_pr_curves.png).
+5. Prints some probability tables and answers "what-if" questions for children without a murmur.
+'''
 import os
 import joblib
 import numpy as np
@@ -42,7 +42,7 @@ BLUE, ORANGE, GREEN = "#2b5c8f", "#d95f02", "#2e7d32"
 
 
 def build_and_fit_bn(edges_df, dag_type, train_df, ess=10):
-    """Instantiate DAG from saved edges and fit CPTs with BDeu Bayesian smoothing."""
+    '''Instantiate DAG from saved edges and fit CPTs with BDeu Bayesian smoothing.'''
     sub = edges_df[edges_df["dag_type"] == dag_type]
     model = BayesianNetwork(list(zip(sub["source"], sub["target"])))
     model.add_nodes_from(BN_NODES)
@@ -56,8 +56,8 @@ def build_and_fit_bn(edges_df, dag_type, train_df, ess=10):
 
 
 def predict_proba_exact(model, test_df, state_names):
-    """Fast exact posterior inference P(TARGET = POSITIVE | Markov Blanket evidence)
-    by caching unique evidence combinations in test_df."""
+    '''Fast exact posterior inference P(TARGET = POSITIVE | Markov Blanket evidence)
+    by caching unique evidence combinations in test_df.'''
     infer = VariableElimination(model)
     mb_nodes = sorted(model.get_markov_blanket(TARGET))
     target_states = list(model.get_cpds(TARGET).state_names[TARGET])
@@ -102,7 +102,7 @@ def score_predictions(name, y_true, y_prob, threshold=0.5):
 
 
 def plot_all_curves(y_test, probs_dict, out_path):
-    """Combined ROC and Precision-Recall curves comparing DT, RF, and Bayesian Network."""
+    '''Combined ROC and Precision-Recall curves comparing DT, RF, and Bayesian Network.'''
     sns.set_theme(style="whitegrid", context="notebook")
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.4))
     palette = {
@@ -143,7 +143,7 @@ def plot_all_curves(y_test, probs_dict, out_path):
 
 
 def run_clinical_queries(bn_model, state_names):
-    """Print key CPTs and run clinically meaningful posterior queries."""
+    '''Print key CPTs and run clinically meaningful posterior queries.'''
     infer = VariableElimination(bn_model)
     target_states = list(bn_model.get_cpds(TARGET).state_names[TARGET])
     pos_idx = target_states.index(POSITIVE)
@@ -191,7 +191,7 @@ DEFAULT_RF_PARAMS = {
 
 
 def load_or_refit_tree_rf():
-    """Load saved DT/RF pipelines if present, otherwise refit using the tuned hyperparameters."""
+    '''Load saved DT/RF pipelines if present, otherwise refit using the tuned hyperparameters.'''
     dt_path = os.path.join(ROOT, "results", "modeling", "models", "decision_tree.joblib")
     rf_path = os.path.join(ROOT, "results", "modeling", "models", "random_forest.joblib")
     if os.path.exists(dt_path) and os.path.exists(rf_path):
@@ -217,15 +217,15 @@ def main():
     train_nan, test_nan = load_bn_splits(keep_nan=True)
     y_test = (test_exp[TARGET] == POSITIVE).astype(int).values
 
-    # 1. Domain-Constrained BN (explicit 'MISSING' state)
+    # 1. constraint network, missing values as their own category ('MISSING')
     con_bn_exp, con_states_exp = build_and_fit_bn(edges_df, "constrained", train_exp, ess=10)
     prob_con_exp, n_uniq_exp = predict_proba_exact(con_bn_exp, test_exp, con_states_exp)
 
-    # 2. Domain-Constrained BN (native Bayesian marginalization of NaN values)
+    # 2. constraint network, missing values left out of the evidence (Bayesian marginalization)
     con_bn_nan, con_states_nan = build_and_fit_bn(edges_df, "constrained", train_nan, ess=10)
     prob_con_nan, n_uniq_nan = predict_proba_exact(con_bn_nan, test_nan, con_states_nan)
 
-    # 3. Unconstrained BN (explicit 'MISSING' state)
+    # 3. unconstrained network, missing values as 'MISSING'
     unc_bn_exp, unc_states_exp = build_and_fit_bn(edges_df, "unconstrained", train_exp, ess=10)
     prob_unc_exp, _ = predict_proba_exact(unc_bn_exp, test_exp, unc_states_exp)
 
@@ -252,9 +252,8 @@ def main():
     all_df = pd.concat([tree_rf_sub, bn_df], ignore_index=True)
     pd.set_option("display.width", 260)
     pd.set_option("display.max_columns", 20)
-    print("\n" + "=" * 85)
-    print("UNIFIED HELD-OUT TEST COMPARISON (Decision Tree vs. Random Forest vs. Bayesian Network)")
-    print("=" * 85)
+    print("\n")
+    print("Unified Held-Out Test Comparison (Decision Tree vs. Random Forest vs. Bayesian Network)")
     print(all_df.to_string(index=False))
 
     # Clinical "what-if" inference queries

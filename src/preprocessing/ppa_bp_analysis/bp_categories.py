@@ -1,9 +1,9 @@
-"""
+'''
 Blood-pressure category from the project's reference tables (blood_pressure_children.pdf), and a
 comparison with the 'ppa' stored in the file.
 
 Rule (thresholds come straight from the table: P90, P95, P99 for age, sex and height percentile):
-    NORMAL            BP <  P90
+    NORMAL            BP < P90
     PRE-HIPERTENSAO   P90 <= BP < P95
     HAS-1             P95 <= BP < P99
     HAS-2             BP >= P99
@@ -16,7 +16,7 @@ Choices (all tested against the stored ppa, see compare_with_ppa):
             percentile columns (clamped at 5th and 95th); percentile = 'hapct' from growth_scores
     not used: the 120/80 mmHg rule for adolescents and the 'P99 + 5 mmHg' limit for stage 2 are not in
             the table, and using them agrees less with the stored ppa.
-"""
+'''
 from __future__ import annotations
 
 import numpy as np
@@ -28,7 +28,7 @@ LEVELS = ["NORMAL", "PRE-HIPERTENSAO", "HAS-1", "HAS-2"]
 
 
 def _thresholds(T: pd.DataFrame, sex, age, hpct, kind):
-    """Interpolated P90/P95/P99 thresholds for each row (arrays)."""
+    '''Interpolated P90/P95/P99 thresholds for each row (arrays).'''
     out = {p: np.full(len(sex), np.nan) for p in (90, 95, 99)}
     sub = T.set_index(["sex", "age", "bp_pct"])
     cols = [f"{kind}_h{h}" for h in HEIGHT_PCT]
@@ -76,7 +76,7 @@ def add_bp_category(df: pd.DataFrame, *, sex_col="sexo", age_col="age_years", hp
 
 
 def stored_level(ppa: pd.Series) -> pd.Series:
-    """Level (0-3) of the stored ppa text; NaN for 'NAO CALCULADO' / missing."""
+    '''Level (0-3) of the stored ppa text; NaN for 'NAO CALCULADO' / missing.'''
     p = ppa.astype("string").fillna("")
     lv = np.select([p.str.startswith("NORMAL").to_numpy(bool), p.str.startswith("PRE").to_numpy(bool),
                     p.str.startswith("HAS-1").to_numpy(bool), p.str.startswith("HAS-2").to_numpy(bool)],

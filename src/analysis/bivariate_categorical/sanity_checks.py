@@ -1,9 +1,9 @@
-"""
+'''
 Sanity checks, including:
 1. Age-stratified categorical associations with the target (normal_x_anormal).
 2. Age-confounding check for numerical variables across key categorical groups.
 3. Cross-task audit of small-sample / assumption-violating / large-N negligible results.
-"""
+'''
 import os
 import numpy as np
 import pandas as pd
@@ -54,9 +54,8 @@ def kw_eta2(values, groups):
 
 
 def audit_saved_results():
-    print("\n" + "=" * 80)
-    print("CHECK 3: CROSS-TASK ARTIFACT & ASSUMPTION AUDIT")
-    print("=" * 80)
+    print("\n")
+    print("check: cross-task artifact & assumption audit")
 
     cat_t = os.path.join(ROOT, "results", "bivariate_categorical", "categorical_vs_target.csv")
     if os.path.exists(cat_t):
@@ -92,7 +91,7 @@ def main():
     df = load_data()
     cols = [c for c in STRATIFIED_VARS if c in df.columns]
 
-    # ---- CHECK 1: Age-stratified categorical associations with target ----
+    # check: Age-stratified categorical associations with target
     rows = []
     for col in cols:
         overall = stratum_assoc(df, col, "ALL (pooled)")
@@ -117,7 +116,7 @@ def main():
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 20)
     print("=" * 80)
-    print("CHECK 1: AGE-STRATIFIED CRAMER'S V WITH TARGET (normal_x_anormal)")
+    print("check: age-stratified associations with target (normal_x_anormal)")
     print("=" * 80)
     print(piv.to_string())
 
@@ -126,9 +125,9 @@ def main():
         print("\n[NOTE] Strata where chi-square expected-count assumptions were not met:")
         print(bad_strata[["variable", "age_group", "n", "cramers_v_corrected", "p_holm"]].to_string(index=False))
 
-    # ---- CHECK 2: Numerical vs categorical age-confounding check ----
+    # check: Numerical vs categorical age-confounding check
     print("\n" + "=" * 80)
-    print("CHECK 2: AGE CONFOUNDING ON NUMERICAL VITALS/GROWTH ACROSS KEY CATEGORIES")
+    print("check: age-confounding on numerical vitals/growth across key categories")
     print("=" * 80)
     num_check = [c for c in ["fc", "pa_sistolica", "pa_diastolica", "peso", "altura", "imc", "bmiz", "haz", "waz"] if c in df.columns]
     cat_check = [c for c in ["sopro_grouped", "motivo2_grupo"] if c in df.columns]
@@ -147,7 +146,7 @@ def main():
     conf_df = pd.DataFrame(conf_rows).sort_values("eta2_raw", ascending=False)
     print(conf_df.head(12).to_string(index=False))
 
-    # ---- CHECK 3: Cross-task audit ----
+    # check: Cross-task audit
     audit_saved_results()
 
     top_vars = piv.index[:7].tolist()

@@ -1,4 +1,4 @@
-"""Spearman correlation between the numerical variables (pairwise complete cases), lower-triangle heatmap."""
+'''Spearman correlation between the numerical variables (pairwise complete cases), lower-triangle heatmap.'''
 import os
 import numpy as np
 import pandas as pd
@@ -22,7 +22,7 @@ sns.set_theme(style="white", context="notebook")
 fig, ax = plt.subplots(figsize=(10, 8))
 sns.heatmap(mat, mask=mask, cmap="RdBu_r", vmin=-1, vmax=1, center=0, annot=True, fmt=".2f",
             annot_kws={"fontsize": 8}, linewidths=0.5, linecolor="white",
-            cbar_kws={"label": "Spearman p", "shrink": 0.7}, ax=ax)
+            cbar_kws={"label": "Spearman rho", "shrink": 0.7}, ax=ax)
 plt.xticks(rotation=45, ha="right")
 plt.yticks(rotation=0)
 fig.tight_layout()

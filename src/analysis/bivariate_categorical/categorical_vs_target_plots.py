@@ -1,7 +1,7 @@
-"""
+'''
 Figures for the association between categorical variables and the target:
 100% stacked bars (ANORMAL vs NORMAL) per category, with the overall abnormal rate as a reference line.
-"""
+'''
 import os
 import re
 import math

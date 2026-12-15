@@ -34,7 +34,7 @@ def describe_numeric_column(
     non_numeric_values = raw_values[raw_values.notna() & numbers.isna()]
     non_numeric_counts = non_numeric_values.value_counts()
 
-    print(f"\n=== {column} ===")
+    print(f"\n {column} ")
     print(f"Column defined type: {raw_values.dtype}")
     print(f"Total number of lines: {raw_values.size}")
     print(f"Number of non-null values: {raw_values.count()}")

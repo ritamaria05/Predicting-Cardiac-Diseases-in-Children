@@ -1,4 +1,4 @@
-"""
+'''
 Cluster analysis with a mixed-type distance: Gower distance + k-medoids (PAM).
 
 Run from the project root:
@@ -16,7 +16,7 @@ Steps
  5. assign every child to the nearest medoid (whole dataset)
  6. stability: cluster a second sample and compare (adjusted Rand index)
  7. profile each cluster, including the % of abnormal diagnoses
-"""
+'''
 
 import argparse
 from pathlib import Path
@@ -32,7 +32,7 @@ TARGET = "normal_x_anormal"
 NUMERIC = ["idade", "fc", "bmiz", "haz"]
 # sexo is left out: it has no relation with anything else (MI, regression) and,
 # being binary, a mismatch counts a full 1 in Gower, so it splits the clusters
-# into boys and girls. Add it back to check this yourself.
+# into boys and girls.
 CATEGORICAL_EXAM = ["sopro", "b2", "pulsos", "motivo2_grupo", "sintomas"]
 CATEGORICAL_WO_EXAM = ["motivo2_grupo", "sintomas"]
 # same merges of rare categories as in the logistic regression
@@ -52,7 +52,8 @@ FIG_DIR = Path("figures/multivariate/clustering")
 RES_DIR = Path("results/multivariate")
 
 
-# ---------------------------------------------------------------- 1. data
+
+# 1. data
 def prepare_data(df, categorical):
     d = df[NUMERIC + categorical + [TARGET]].copy()
     for c in categorical:
@@ -62,18 +63,20 @@ def prepare_data(df, categorical):
     d = d.dropna(subset=NUMERIC)           # numerical: complete rows only
     return d
 
+# 2. sample + 3. Gower matrix
 def gower_dist(a, categorical, b=None):
-    """Gower distance; a and b are DataFrames with NUMERIC + CATEGORICAL columns."""
+    '''Gower distance; a and b are DataFrames with NUMERIC + CATEGORICAL columns.'''
     columns = NUMERIC + categorical
     cat = np.array([c in categorical for c in columns])
     a = a[columns]
     b = None if b is None else b[columns]
     return gower.gower_matrix(a, b, cat_features=cat).astype(np.float64)
 
+
 def variable_contribution(s, categorical, n=1000):
-    """Share of the average Gower distance that comes from each variable.
+    '''Share of the average Gower distance that comes from each variable.
     With equal weights, a variable can still dominate (e.g. categorical ones,
-    where a mismatch counts a full 1)."""
+    where a mismatch counts a full 1).'''
     sub = s.sample(n=min(n, len(s)), random_state=SEED)
     contrib = {}
     for v in NUMERIC + categorical:
@@ -83,7 +86,7 @@ def variable_contribution(s, categorical, n=1000):
     return (100 * contrib / contrib.sum()).sort_values(ascending=False)
 
 
-# ------------------------------------------------------- 4. choosing k
+# 4. choosing k
 def choose_k(D):
     rows, fits = [], {}
     for k in K_RANGE:
@@ -98,13 +101,13 @@ def choose_k(D):
     return k, fits[k], sil_table
 
 
-# ------------------------------------------------ 5. assign every child
+# 5. assign every child
 def assign(d_all, medoid_rows, categorical):
-    """Each child goes to the cluster of its nearest medoid."""
+    '''Each child goes to the cluster of its nearest medoid.'''
     dist = gower_dist(d_all, categorical, medoid_rows)  # n_all x k
     return dist.argmin(axis=1)
 
-# ----------------------------------------------------- 7. cluster profile
+# 6. cluster profile
 def profile(d, labels, categorical):
     d = d.assign(cluster=labels)
     rows = []
@@ -120,7 +123,7 @@ def profile(d, labels, categorical):
     return pd.DataFrame(rows)
 
 
-# --------------------------------------------------------------- plots
+# plots
 def save(fig, name):
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG_DIR / name, dpi=200, bbox_inches="tight")
@@ -156,8 +159,8 @@ def plot_abnormal(prof, overall, suffix):
 
 
 def plot_profile_heatmap(d, labels, categorical, suffix):
-    """What makes each cluster different: numerical medians (standardized)
-    and the share of each category, compared with all children."""
+    '''What makes each cluster different: numerical medians (standardized)
+    and the share of each category, compared with all children.'''
     d = d.assign(cluster=labels)
     parts = {}
     for v in NUMERIC:
@@ -186,9 +189,9 @@ def plot_profile_heatmap(d, labels, categorical, suffix):
     save(fig, f"cluster_{suffix}_profiles.png")
 
 def pcoa(D, n_components=2):
-    """Principal coordinates analysis (classical MDS): the PCA equivalent for a
+    '''Principal coordinates analysis (classical MDS): the PCA equivalent for a
     distance matrix. Places the children on a plane so that the Gower
-    distances are preserved as well as possible."""
+    distances are preserved as well as possible.'''
     D2 = D ** 2
     B = -0.5 * (D2 - D2.mean(axis=0) - D2.mean(axis=1)[:, None] + D2.mean())
     vals, vecs = np.linalg.eigh(B)
@@ -200,8 +203,8 @@ def pcoa(D, n_components=2):
 
 
 def plot_cluster_map(D, labels, medoid_idx, sample, suffix):
-    """Map of the clusters: each dot is a child of the sample, placed by PCoA.
-    Left: colored by cluster. Right: the same map colored by diagnosis."""
+    '''Map of the clusters: each dot is a child of the sample, placed by PCoA.
+    Left: colored by cluster. Right: the same map colored by diagnosis.'''
     coords, pct = pcoa(D)
     rng = np.random.default_rng(SEED)
     # small jitter: categorical variables put many children on exactly the same spot
@@ -245,12 +248,12 @@ def plot_cluster_map(D, labels, medoid_idx, sample, suffix):
     save(fig, f"cluster_{suffix}_map.png")
 
 
-# ------------------------------------------------------------------- main
+# main
 def run_clustering(df, include_exam):
     categorical = CATEGORICAL_EXAM if include_exam else CATEGORICAL_WO_EXAM
     suffix = "with_exam" if include_exam else "without_exam"
     d = prepare_data(df, categorical)
-    print(f"\n--- Clustering {suffix.replace('_', ' ')} ---")
+    print(f"\nClustering {suffix.replace('_', ' ')}")
     print(f"children with complete numerical data: {len(d)} of {len(df)}")
 
     # 2-3. sample + Gower matrix

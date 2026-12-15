@@ -1,14 +1,14 @@
-"""
-(Data Preparation & Leak-Free Discretization:
+'''
+Data Preparation & Leak-Free Discretization:
 1. Load data/UCMF_train.csv and data/UCMF_test.csv (preserving the exact DT/RF split).
 2. Discretize age-adjusted heart rate (fc_adj_cat) into peer tertiles ('baixa', 'normal', 'alta')
    using median and quantile thresholds fitted strictly on the training set.
 3. Select a compact 13-node discrete variable set suitable for DAG structure learning
    and well-populated Conditional Probability Tables (CPTs).
 4. Save data/UCMF_bn_train.csv and data/UCMF_bn_test.csv (with explicit 'MISSING' states)
-   and expose load_bn_splits(keep_nan=...) for Task 3 marginalization vs. explicit comparison.
+   and expose load_bn_splits(keep_nan=...) for marginalization vs. explicit comparison.
 5. Check pgmpy availability in the current Python environment.
-"""
+'''
 import os
 import numpy as np
 import pandas as pd
@@ -33,7 +33,7 @@ BN_NODES = BN_FEATURES + [TARGET]
 
 
 def fit_transform_fc_adj_cat(train_df: pd.DataFrame, test_df: pd.DataFrame):
-    """Discretize heart rate relative to same-age peers using training-only medians & tertiles."""
+    '''Discretize heart rate relative to same-age peers using training-only medians & tertiles.'''
     tr = train_df.copy()
     te = test_df.copy()
 
@@ -57,10 +57,10 @@ def fit_transform_fc_adj_cat(train_df: pd.DataFrame, test_df: pd.DataFrame):
 
 
 def load_bn_splits(keep_nan: bool = False):
-    """Load prepared BN train and test tables.
+    '''Load prepared BN train and test tables.
     - keep_nan=False: missing values encoded as explicit 'MISSING' state.
     - keep_nan=True : missing values restored to np.nan for Bayesian marginalization.
-    """
+    '''
     train_bn = pd.read_csv(BN_TRAIN_PATH, keep_default_na=False)
     test_bn = pd.read_csv(BN_TEST_PATH, keep_default_na=False)
     if keep_nan:

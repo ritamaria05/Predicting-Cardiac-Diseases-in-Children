@@ -1,4 +1,4 @@
-"""
+'''
 New, derived variables.
 
 python src/preprocessing/add_features.py : data/UCMF_bp.csv  -> data/UCMF_features.csv  (everything)
@@ -27,7 +27,7 @@ sintomas       'sintomatico' / 'assintomatico' / NaN, from hda_1 and hda_2.  NaN
 motivo2_grupo  the 18 values of motivo_2 in 8 groups (motivo_1 already has only 6 values and is not changed)
 convenio_grupo the 62 insurers: the ones with >= MIN_CONVENIO rows keep their name, the rest are 'OUTRO';
                  'DESCONHECIDO' becomes NaN
-"""
+'''
 from __future__ import annotations
 
 import argparse

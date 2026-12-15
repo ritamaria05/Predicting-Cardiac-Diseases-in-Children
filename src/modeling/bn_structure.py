@@ -1,4 +1,4 @@
-"""
+'''
 DAG Structure Learning & Visualization:
 1. Learn an unconstrained data-driven DAG on UCMF_bn_train.csv via Hill Climbing + BIC.
 2. Learn a domain-constrained DAG blocking implausible reverse edges (e.g., exam findings
@@ -6,7 +6,7 @@ DAG Structure Learning & Visualization:
 3. Compare network complexity, BIC/BDeu scores, and the Markov Blanket of normal_x_anormal.
 4. Save learned edges (results/modeling/bn_structure_edges.csv) and side-by-side DAG visualization
    (figures/modeling/bayesian_network_dag.png).
-"""
+'''
 import inspect
 import os
 import networkx as nx
@@ -36,7 +36,7 @@ CLINICAL = ["sopro", "b2", "pulsos", "bp_cat", "bmi_cat", "fc_adj_cat"]
 
 
 def build_domain_blacklist():
-    """Enforce plausible clinical directionality without forcing specific edges."""
+    '''Enforce plausible clinical directionality without forcing specific edges.'''
     black_list = []
 
     # 1. Nothing can cause root demographics (sexo, age_group, convenio_grupo)
@@ -61,7 +61,7 @@ def build_domain_blacklist():
 
 
 def learn_dag(train_df, black_list=None, max_indegree=4):
-    """Run Hill Climbing search optimizing BIC score and convert PDAG -> DAG if needed."""
+    '''Run Hill Climbing search optimizing BIC score and convert PDAG -> DAG if needed.'''
     bic = BIC(train_df)
     ek = ExpertKnowledge(forbidden_edges=black_list) if black_list else None
 
@@ -127,7 +127,7 @@ def learn_dag(train_df, black_list=None, max_indegree=4):
 
 
 def plot_dags(unconstrained_model, constrained_model, out_path):
-    """Side-by-side layered DAG plot highlighting the target and its Markov Blanket."""
+    '''Side-by-side layered DAG plot highlighting the target and its Markov Blanket.'''
     fig, axes = plt.subplots(1, 2, figsize=(17, 7.5))
 
     pos = {
@@ -160,11 +160,11 @@ def plot_dags(unconstrained_model, constrained_model, out_path):
         node_colors = []
         for n in g.nodes():
             if n == TARGET:
-                node_colors.append("#d95f02")       # Target (orange)
+                node_colors.append("#d95f02") # Target (orange)
             elif n in mb:
-                node_colors.append("#2b5c8f")       # Markov Blanket (deep blue)
+                node_colors.append("#2b5c8f") # Markov Blanket (deep blue)
             else:
-                node_colors.append("#8da0cb")       # Outside Markov Blanket (muted slate)
+                node_colors.append("#8da0cb") # Outside Markov Blanket (muted slate)
 
         nx.draw_networkx_nodes(g, pos, node_color=node_colors, node_size=1950, alpha=0.95, ax=ax)
         nx.draw_networkx_labels(g, pos, font_size=7, font_color="white", font_weight="bold", ax=ax)

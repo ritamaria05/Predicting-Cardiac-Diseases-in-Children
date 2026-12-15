@@ -1,11 +1,11 @@
-"""
+'''
 Figure: raw heart rate values against the age-specific plausibility limits
 used in clean_data.py (BOUNDS_BY_AGE), with clinical/physiological references.
 
 Run from the project root:
     python src/data_description/heart_rate_limits.py
 Output: figures/data_description/heart_rate_limits.png
-"""
+'''
 import os
 import numpy as np
 import pandas as pd

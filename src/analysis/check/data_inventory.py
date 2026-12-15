@@ -1,9 +1,9 @@
-"""
+'''
 Inventory of the files in data/: what each CSV contains and how it differs
 from the previous one (files are listed in the order they were created).
 
 Usage:  python3 src/analysis/check/data_inventory.py
-"""
+'''
 import os
 import glob
 import datetime
@@ -12,7 +12,7 @@ import pandas as pd
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 TARGETS = ['normal_x_anormal', 'NORMAL X ANORMAL']
 
-# --- raw file -------------------------------------------------------
+# raw file
 raw_path = os.path.join(ROOT, 'data', 'raw', 'UCMF(5).xls')
 if os.path.exists(raw_path):
     raw = pd.read_excel(raw_path)
@@ -20,7 +20,7 @@ if os.path.exists(raw_path):
 else:
     print("UCMF(5).xls not found in data/raw/")
 
-# --- cleaned/processed files ----------------------------------------
+# cleaned/processed files
 files = sorted(glob.glob(os.path.join(ROOT, 'data', '*.csv')), key=os.path.getmtime)
 prev_cols = None
 for f in files:

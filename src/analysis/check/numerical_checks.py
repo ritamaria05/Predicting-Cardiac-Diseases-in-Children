@@ -1,9 +1,9 @@
-"""
+'''
 Manual checks on the values that are still outside the expected intervals
 in UCMF_final.csv (and one cross-variable consistency check).
 
 Usage: python3 src/analysis/check/numerical_checks.py
-"""
+'''
 import os
 import pandas as pd
 

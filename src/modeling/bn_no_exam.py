@@ -1,4 +1,4 @@
-"""
+'''
 Domain-constrained Bayesian network WITHOUT the physical exam findings (sopro, b2, pulsos),
 built exactly like the main one (same discretised data, hill climbing + BIC, clinical blacklist,
 BDeu CPTs, exact inference), so it can be compared with the other no-exam models.
@@ -6,7 +6,7 @@ BDeu CPTs, exact inference), so it can be compared with the other no-exam models
 Run from the project root (after bn_prepare.py):
     python src/modeling/bn_no_exam.py
 Output: results/modeling/bn_no_exam_metrics.csv and results/modeling/bn_no_exam_edges.csv
-"""
+'''
 import os
 import sys
 import pandas as pd

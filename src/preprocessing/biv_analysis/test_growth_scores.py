@@ -1,4 +1,4 @@
-"""
+'''
 Sanity checks for growth_scores.py.  Run from the project root:
     python src/preprocessing/biv_analysis/test_growth_scores.py
 
@@ -7,9 +7,8 @@ and (if it exists) data/UCMF_labelled.csv.
 
 Part 1-2 use properties the references must satisfy (median -> z = 0, P95 value -> z = 1.645,
 CDC's own published example).  Part 3 tests the WHO/CDC dispatcher on made-up children.
-Part 4 runs your real file and checks the plumbing.  None of this compares against SAS output,
-so also spot-check a few rows against CDC's / WHO's official programs.
-"""
+Part 4 runs the real file and checks the plumbing.  None of this compares against SAS output.
+'''
 import sys
 from pathlib import Path
 
@@ -35,7 +34,7 @@ def close(a, b, tol, msg):
     print("ok  ", msg)
 
 
-# ======================= 1. WHO (0 to <2 years) =========================================
+# 1. WHO (0 to <2 years)
 row = who[(who["_denom"] == "forage") & (who["sex"] == 1) & (who["_agedays"] == 365)].iloc[0]
 d = pd.DataFrame({"sex": [1], "age_days": [365.0], "height": [row["_len_m"]],
                   "weight": [row["_wei_m"]], "bmi": [row["_bmi_m"]]})
@@ -58,7 +57,7 @@ r0 = fl[np.isclose(fl["_len"], 70.0)].iloc[0]
 d = pd.DataFrame({"sex": [2], "age_days": [365.0], "height": [70.0], "weight": [r0["_wfl_m"]], "bmi": [15.0]})
 close(score_who(d, who)["whz"].iloc[0], 0, 1e-9, "WHO weight-for-length z at median (70 cm girl)")
 
-# ======================= 2. CDC (2 to <20 years) ========================================
+# 2. CDC (2 to <20 years)
 d = pd.DataFrame({"sex": [1], "age_months": [60.0], "height": [110.0], "weight": [20.0], "bmi": [17.9]})
 r = score_cdc(d, cdc)
 close(r["bmi95"].iloc[0], 17.9, 0.05, "CDC P95 BMI, boy, 60 months (CDC page says 17.9)")
@@ -83,7 +82,7 @@ d = pd.DataFrame({"sex": [1, 1, 1], "age_months": [120.0] * 3, "height": [140.0]
 assert score_cdc(d, cdc)["biv_bmi"].tolist() == [0, 1, -1]
 print("ok   CDC BIV BMI flags (normal, huge, tiny) = [0, 1, -1]")
 
-# ======================= 3. Dispatcher on made-up children ==============================
+# 3. Dispatcher on made-up children
 birth = pd.Timestamp("2010-01-01")
 visits = [birth + pd.Timedelta(days=n) for n in (0, 365, 730, 731, 3000, 7400)]
 df = pd.DataFrame({"DN": [birth.strftime("%d/%m/%Y")] * 6,
@@ -101,9 +100,9 @@ s = add_growth_scores(df2, refs, date_format="%d/%m/%Y")["growth_status"].tolist
 assert s == ["no_sex", "no_age", "negative_age"], s
 print("ok   status codes:", s)
 
-# ======================= 4. Your real file ==============================================
+# 4. The real file 
 if DATA_PATH.exists():
-    print(f"\n--- real data: {DATA_PATH.name} ---")
+    print(f"\n real data: {DATA_PATH.name} ")
     real = pd.read_csv(DATA_PATH)
     res = add_growth_scores(real, refs, sex_col="sexo", birth_col="data_nascimento",
                             visit_col="atendimento", height_col="altura",

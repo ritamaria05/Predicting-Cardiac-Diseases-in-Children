@@ -1,4 +1,4 @@
-"""
+'''
 Last row-level clean-up, AFTER the BIV step.  Reads data/UCMF_clean.csv, writes
     data/UCMF_final.csv          the rows that stay
     data/UCMF_final_removed.csv  the rows that left, with the reason and their line in UCMF_clean.csv
@@ -11,7 +11,7 @@ Reasons for removal:
                            right cannot be known and all the copies are removed.
 3. duplicado_menos_completo  same key, same target: keep the row with most filled original columns (the first on a
                            tie) and remove the others.
-"""
+'''
 from __future__ import annotations
 
 import argparse
@@ -28,7 +28,7 @@ TARGET = "normal_x_anormal"
 
 
 def finalize_rows(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return (kept, removed).  'removed' has a 'motivo_remocao' column; the index of df is kept."""
+    '''Return (kept, removed).  'removed' has a 'motivo_remocao' column; the index of df is kept.'''
     reason = pd.Series("", index=df.index, dtype="object")
 
     reason[df[[c for c in CORE if c in df]].isna().all(axis=1)] = "sem_informacao"

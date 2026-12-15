@@ -1,4 +1,4 @@
-"""
+'''
 Runs the whole project in order, from the raw Excel file to the final models.
 
     python run_all.py                         # every stage
@@ -8,7 +8,7 @@ Runs the whole project in order, from the raw Excel file to the final models.
 
 Stages: preprocessing, description, checks, analysis, modeling.
 Each stage needs the outputs of the stages before it (see README.md).
-"""
+'''
 import os
 import subprocess
 import sys
@@ -90,7 +90,7 @@ def main():
 
     env = dict(os.environ, MPLBACKEND="Agg")
     for stage in chosen:
-        print(f"\n===== {stage} =====")
+        print(f"\n {stage} ")
         for step in STAGES[stage]:
             print(f"-> python {' '.join(step)}")
             if show_only:

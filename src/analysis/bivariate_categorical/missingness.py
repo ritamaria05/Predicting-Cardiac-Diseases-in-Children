@@ -1,7 +1,7 @@
-"""
+'''
 Tests whether missingness indicators are associated with the target (normal_x_anormal)
 and whether missingness is structurally explained by age_group (e.g., pediatric measurement protocols).
-"""
+'''
 import os
 import numpy as np
 import pandas as pd
@@ -108,7 +108,7 @@ def main():
     out_csv = os.path.join(ROOT, "results", "bivariate_categorical", "missingness_analysis.csv")
     res.to_csv(out_csv, index=False)
 
-        # ---- Dumbbell plot: ANORMAL rate when present vs. missing (for features with >= 1% missing) ----
+        # Dumbbell plot: ANORMAL rate when present vs. missing (for features with >= 1% missing)
     EXCLUDE_PLOT = {"ppa", "motivo_1"}   # same missing rows as bp_cat / motivo2_grupo
     plot_df = (res.loc[(res["missing_%"] >= 1.0) & ~res["variable"].isin(EXCLUDE_PLOT)]
                   .sort_values("v_target", ascending=True))

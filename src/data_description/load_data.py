@@ -1,7 +1,7 @@
-"""
+'''
 Works with the raw Excel file AND with the cleaned CSV, so the same
 scripts can be reused: the file is chosen in the terminal!
-"""
+'''
 import os
 import re
 import argparse
@@ -24,7 +24,7 @@ PLACEHOLDERS = {'convenio': ['DESCONHECIDO'],
 
 
 def get_input_path(description):
-    """Read the input file from the terminal. """
+    '''Read the input file from the terminal. '''
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('input', nargs='?', default=DEFAULT_INPUT,
                         help="raw .xls/.xlsx or cleaned .csv (default: %(default)s)")
@@ -46,7 +46,7 @@ def is_raw(path):
 
 
 def load_dataset(path):
-    """Load the file and give the columns the same names in both versions."""
+    '''Load the file and give the columns the same names in both versions.'''
     if is_raw(path):
         df = pd.read_excel(path)
     else:
@@ -62,8 +62,8 @@ def load_dataset(path):
 
 
 def parse_dates(series):
-    """Dates -> datetime. Already-clean dates are returned as they are; for raw data,
-    Excel serial numbers are converted and impossible text (typos) becomes missing."""
+    '''Dates -> datetime. Already-clean dates are returned as they are; for raw data,
+    Excel serial numbers are converted and impossible text (typos) becomes missing.'''
     if pd.api.types.is_datetime64_any_dtype(series):
         return series
     numeric = pd.to_numeric(series, errors='coerce')
@@ -79,7 +79,7 @@ def parse_dates(series):
 
 
 def tag_for(path):
-    """'raw' for the Excel file, otherwise the file name (e.g. 'UCMF_cleaned')."""
+    '''`raw' for the Excel file, otherwise the file name (e.g. 'UCMF_cleaned').'''
     if is_raw(path):
         return 'raw'
     return re.sub(r'[^A-Za-z0-9_]+', '', os.path.splitext(os.path.basename(path))[0])
@@ -90,6 +90,6 @@ def data_label(tag):
 
 
 def figure_path(name, tag):
-    """figures/data_description/<name>_<tag>.png (the folder is created if needed)"""
+    '''figures/data_description/<name>_<tag>.png (the folder is created if needed)'''
     os.makedirs(FIG_DIR, exist_ok=True)
     return os.path.join(FIG_DIR, f"{name}_{tag}.png")

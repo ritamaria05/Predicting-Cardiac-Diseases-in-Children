@@ -1,4 +1,4 @@
-"""
+'''
 Support Vector Machine (SVM) and logistic regression as predictive models, on the
 same split, variables and metrics as the decision tree and random forest
 (train_test_rf.py), so all models can be compared.
@@ -6,10 +6,10 @@ same split, variables and metrics as the decision tree and random forest
 Each model has two versions: with and without the exam findings (sopro, b2, pulsos).
 
 Run from the project root:
-    python src/modeling/svm_logistic.py              # both models
+    python src/modeling/svm_logistic.py # both models
     python src/modeling/svm_logistic.py --model svm
     python src/modeling/svm_logistic.py --model logistic
-"""
+'''
 import argparse
 import os
 
@@ -30,9 +30,9 @@ from prepare_split import (ROOT, RANDOM_STATE, MODEL_NUMERICAL, MODEL_CATEGORICA
 
 
 def build_svm_preprocessor(num_cols, cat_cols):
-    """Same as build_preprocessor() in prepare_split.py, plus scaling of the
+    '''Same as build_preprocessor() in prepare_split.py, plus scaling of the
     numerical variables: SVM works with distances, so every variable must be
-    on the same scale (trees did not need this)."""
+    on the same scale (trees did not need this).'''
     num_pipe = Pipeline([
         ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
         ("scaler", StandardScaler()),
@@ -46,9 +46,9 @@ def build_svm_preprocessor(num_cols, cat_cols):
 
 
 def evaluate(name, search, X_test, y_test):
-    """Same columns as evaluate_classifier() in train_test_rf.py.
+    '''Same columns as evaluate_classifier() in train_test_rf.py.
     Both models give a decision score (SVC has no probabilities by default);
-    the ROC and PR AUC only need the ranking, so the score works directly."""
+    the ROC and PR AUC only need the ranking, so the score works directly.'''
     best = search.best_estimator_
     score = best.decision_function(X_test)
     y_pred = best.predict(X_test)
