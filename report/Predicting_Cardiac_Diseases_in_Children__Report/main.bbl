@@ -71,6 +71,25 @@
     \field{year}{2012}
   \endentry
 
+  \entry{ibm}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=CIBM}{%
+         family={Corporation},
+         familyi={C\bibinitperiod},
+         given={International Business\bibnamedelima Machines},
+         giveni={I\bibinitperiod\bibinitdelim B\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CIBM1}
+    \strng{fullhash}{CIBM1}
+    \field{labelnamesource}{author}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \verb{url}
+    \verb https://www.ibm.com/us-en
+    \endverb
+  \endentry
+
   \entry{cdc_bmi_for_age}{online}{}{}
     \name{author}{2}{}{%
       {{hash=fDCC}{%
