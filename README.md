@@ -4,7 +4,7 @@ Beatriz Castro and Rita Moreira
 
 Can the routine measurements from a first paediatric cardiology visit tell a healthy heart from a sick one? This project uses 17,873 records of children aged 0 to 19 referred to the cardiology clinic of the Real Hospital Português (Brazil). It cleans and describes the data, studies which variables are related to the diagnosis (`NORMAL` or `ANORMAL`), and trains models that predict it.
 
-The written report explains the reasoning and results. This repository holds the code that produced every table and figure in it. Each section below points to the scripts behind one part of the report.
+The written report (ds_report.pdf) explains the reasoning and results. This repository holds the code that produced every table and figure in it. Each section below points to the scripts behind one part of the report.
 
 ---
 
@@ -33,6 +33,7 @@ The written report explains the reasoning and results. This repository holds the
 pip install -r requirements.txt
 
 # put the hospital's Excel file here (if it is not in the folder):
+mkdir -p data/raw
 #   data/raw/UCMF(5).xls
 
 python run_all.py              # runs everything, in order
@@ -59,6 +60,7 @@ Tested with Python 3.13. Random seeds are fixed (`random_state=42`), so a new ru
 ```
 .
 ├── run_all.py               runs the whole pipeline in order
+├── ds_report.pdf             the written report
 ├── requirements.txt
 ├── data/
 │   ├── raw/                 the original Excel file (might not be in the repository/folder)
@@ -201,7 +203,7 @@ The figure names end in the file they describe: `_raw`, `_UCMF_cleaned`, `_UCMF_
 `src/modeling/`, in this order:
 
 1. `prepare_split.py`: stratified 80/20 split (`random_state=42`). It also defines the variable lists and the leak-free preprocessing used by every model.
-2. `train_test_rf.py`: tunes the decision tree and random forest with 5-fold cross-validation, evaluates them on the test set and saves them to `results/modeling/models/`. Each model is trained with and without the exam findings (`sopro`, `b2`, `pulsos`).
+2. `train_test_rf.py`: tunes the decision tree and random forest with 5-fold cross-validation, evaluates them on the test set and saves them to `results/modeling/models/`. They are not in the repository: run the scripts to generate them. Each model is trained with and without the exam findings (`sopro`, `b2`, `pulsos`). 
 3. `feature_importance.py`: impurity and permutation importance, and the random forest without the exam findings.
 4. `error_analysis.py`: profile of the false negatives and false positives, and performance by age group.
 5. `svm_logistic.py`: SVM and logistic regression as classifiers on the same split, variables and metrics (`--model svm|logistic|both`).

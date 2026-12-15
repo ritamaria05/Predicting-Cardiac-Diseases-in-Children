@@ -25,6 +25,3 @@ convenio_grupo              0.0103             0.0018
            haz              0.0013             0.0009
           sexo              0.0009             0.0002
 
-Saved:
-  /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/results/modeling/feature_importance.csv
-  /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/figures/modeling/feature_importance.png
