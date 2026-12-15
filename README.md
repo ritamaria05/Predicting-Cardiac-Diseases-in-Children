@@ -88,7 +88,7 @@ Tested with Python 3.13. Random seeds are fixed (`random_state=42`), so a new ru
 | Bivariate, categorical and mixed | `src/analysis/bivariate_categorical/` | `results/bivariate_categorical/` | `figures/bivariate_categorical/` |
 | Feature ranking (MI, mRMR) | `src/analysis/feature_ranking/` | `results/feature_ranking/` | `figures/feature_ranking/` |
 | Multivariate (PCA, logistic regression, clustering) | `src/analysis/multivariate/` | `results/multivariate/` | `figures/multivariate/pca/`, `figures/multivariate/clustering/` |
-| Predictive models | `src/modeling/` | `results/modeling/` (fitted models in `models/`) | `figures/modeling/` |
+| Predictive models | `src/modeling/` | `results/modeling/` | `figures/modeling/` |
 
 ---
 
