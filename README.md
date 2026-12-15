@@ -76,8 +76,7 @@ Tested with Python 3.13. Random seeds are fixed (`random_state=42`), so a new ru
 │   │   └── multivariate/
 │   └── modeling/            predictive models
 ├── results/                 tables (CSV), same sub-folders as src/
-├── figures/                 figures (PNG), same sub-folders as src/
-└── report/                  the written report (PDF)
+└── figures/                 figures (PNG), same sub-folders as src/
 ```
 
 | Topic | Scripts | Tables | Figures |
