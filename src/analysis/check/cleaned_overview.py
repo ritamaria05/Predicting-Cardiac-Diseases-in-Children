@@ -1,7 +1,7 @@
 import os
 import pandas as pd
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 df = pd.read_csv(os.path.join(ROOT, 'data', 'UCMF_cleaned.csv'),
                  parse_dates=['atendimento', 'data_nascimento'])
 
@@ -37,7 +37,8 @@ for col in date_cols:
 
 print("\n6. SANITY CHECKS")
 print(f"Fully duplicated rows: {df.duplicated().sum()}")
-print(f"Duplicated ids: {df['id'].duplicated().sum()}")
+if 'id' in df:
+    print(f"Duplicated ids: {df['id'].duplicated().sum()}")
 print(f"idade outside [0, 20]: {((df['idade'] < 0) | (df['idade'] > 20)).sum()}")
 print(f"Rows without target (normal_x_anormal): {df['normal_x_anormal'].isna().sum()}")
 print("Target distribution (%):")

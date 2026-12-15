@@ -2,12 +2,12 @@
 Manual checks on the values that are still outside the expected intervals
 in UCMF_final.csv (and one cross-variable consistency check).
 
-Usage: python3 src/analysis/numerical_checks.py
+Usage: python3 src/analysis/check/numerical_checks.py
 """
 import os
 import pandas as pd
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 df = pd.read_csv(os.path.join(ROOT, "data", "UCMF_final.csv"))
 show = [c for c in ['id', 'idade', 'peso', 'altura', 'imc', 'pa_sistolica',
                     'pa_diastolica', 'fc', 'normal_x_anormal'] if c in df.columns]

@@ -5,7 +5,7 @@ Summary table of the numerical variables, side by side for several files
 Usage:
     python3 src/data_description/numerical_summary.py
         -> compares: raw Excel | data/UCMF_cleaned.csv | data/UCMF_final.csv
-    python3 src/data_description/numerical_summary.py "UCMF(5).xls" data/UCMF_final.csv
+    python3 src/data_description/numerical_summary.py "data/raw/UCMF(5).xls" data/UCMF_final.csv
         -> compares the files you choose
 Output: printed table + results/numerical_summary.csv
 """
@@ -16,7 +16,7 @@ import pandas as pd
 
 from load_data import ROOT, load_dataset, tag_for
 
-DEFAULT_FILES = ["UCMF(5).xls", "data/UCMF_cleaned.csv", "data/UCMF_final.csv"]
+DEFAULT_FILES = ["data/raw/UCMF(5).xls", "data/UCMF_cleaned.csv", "data/UCMF_final.csv"]
 
 RANGES = {
     "idade": (0, 19.99),            # years (project definition)

@@ -27,7 +27,7 @@ Typical use
     from growth_scores import load_refs, add_growth_scores, growth_report
 
     refs = load_refs("WHOref_d.sas7bdat", "CDCref_d.sas7bdat")
-    df   = pd.read_excel("UCMF5.xls")
+    df   = pd.read_excel("data/raw/UCMF(5).xls")
     out  = add_growth_scores(df, refs)          # column names follow the data dictionary
     growth_report(out)
 

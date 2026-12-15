@@ -30,7 +30,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 decisions = DATA / "biv_decisions.csv"
 
 df = pd.read_csv(DATA / "UCMF_labelled.csv")
-refs = load_refs(str(HERE.parent / "WHOref_d.sas7bdat"), str(HERE.parent / "CDCref_d.sas7bdat"))
+REF = HERE.parents[2] / "data" / "reference"
+refs = load_refs(str(REF / "WHOref_d.sas7bdat"), str(REF / "CDCref_d.sas7bdat"))
 
 if decisions.exists():
     df = blank_manual_values(df, str(decisions))      # 1. blank impossible single values (before scoring)

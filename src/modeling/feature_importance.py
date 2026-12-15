@@ -139,13 +139,8 @@ def plot_importances(imp_df, abl_perm, abl_auc, out_path):
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score, classification_report
+
+
 def main():
     X_train, y_train, X_test, y_test = load_splits()
     dt_pipe = joblib.load(os.path.join(ROOT, "results", "modeling", "models", "decision_tree.joblib"))

@@ -5,7 +5,7 @@ Summary of the categorical variables, side by side for several files
 Usage:
     python3 src/data_description/categorical_summary.py
         -> compares: raw Excel | data/UCMF_cleaned.csv | data/UCMF_final.csv
-    python3 src/data_description/categorical_summary.py "UCMF(5).xls" data/UCMF_final.csv
+    python3 src/data_description/categorical_summary.py "data/raw/UCMF(5).xls" data/UCMF_final.csv
         -> compares the files you choose
 Output: printed tables + results/categorical_summary.csv, results/target_balance.csv
         + figures/target_distribution.png
@@ -19,7 +19,7 @@ import seaborn as sns
 from matplotlib.ticker import FuncFormatter
 from load_data import ROOT, FIG_DIR, load_dataset, tag_for
 
-DEFAULT_FILES = ["UCMF(5).xls", "data/UCMF_cleaned.csv", "data/UCMF_final.csv"]
+DEFAULT_FILES = ["data/raw/UCMF(5).xls", "data/UCMF_cleaned.csv", "data/UCMF_final.csv"]
 TARGET = "normal_x_anormal"
 BLUE, ORANGE, GREY = "#2b5c8f", "#d95f02", "#9e9e9e"
 STAGE_NAMES = {"raw": "Raw", "UCMF_cleaned": "After initial cleaning", "UCMF_final": "Final"}

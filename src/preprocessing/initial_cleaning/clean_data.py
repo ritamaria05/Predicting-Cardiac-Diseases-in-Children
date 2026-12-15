@@ -1,9 +1,12 @@
 '''Script for the data cleaning process'''
 import os
+import sys
 import unicodedata
 import re
 import pandas as pd
 import numpy as np
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))  # src/, so 'preprocessing' is importable
 from preprocessing.initial_cleaning.mappings import (
     ANOMALY_LOOKUP, BOUNDS_BY_AGE, CONVENIO_LOOKUP,
     DN_MANUAL_FIXES, DN_TO_AGE_MAPPING, SEX_LOOKUP,
@@ -11,7 +14,7 @@ from preprocessing.initial_cleaning.mappings import (
 )
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-RAW_PATH = os.path.join(ROOT, 'UCMF(5).xls')
+RAW_PATH = os.path.join(ROOT, 'data', 'raw', 'UCMF(5).xls')
 OUT_DIR = os.path.join(ROOT, "data")
 OUT_PATH = os.path.join(OUT_DIR, "UCMF_cleaned.csv")
 

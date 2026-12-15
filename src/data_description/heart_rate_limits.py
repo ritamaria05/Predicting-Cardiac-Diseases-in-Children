@@ -12,7 +12,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RAW = os.path.join(ROOT, "UCMF(5).xls")
+RAW = os.path.join(ROOT, "data", "raw", "UCMF(5).xls")
 OUT = os.path.join(ROOT, "figures", "data_description", "heart_rate_limits.png")
 BLUE, ORANGE = "#2b5c8f", "#d95f02"
 

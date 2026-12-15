@@ -1,13 +1,13 @@
 """
 Bayesian Network — Tasks 3 & 4 (CPT Learning, Exact Inference & Clinical Queries):
-1. Load the learned DAG edges from results/bn_structure_edges.csv.
+1. Load the learned DAG edges from results/modeling/bn_structure_edges.csv.
 2. Estimate CPTs on UCMF_bn_train.csv using BayesianEstimator (BDeu prior, ESS=10).
 3. Run exact inference (VariableElimination) on UCMF_test.csv comparing:
    - Domain-Constrained BN (explicit 'MISSING' state)
    - Domain-Constrained BN (native Bayesian marginalization of NaN values)
    - Unconstrained BN (explicit 'MISSING' state)
 4. Compare all models side-by-side against Decision Tree and Random Forest
-   (results/all_models_comparison.csv and figures/all_models_roc_pr_curves.png).
+   (results/modeling/all_models_comparison.csv and figures/modeling/all_models_roc_pr_curves.png).
 5. Print key CPTs and run clinical "what-if" inference queries for murmur-absent patients.
 """
 import os
@@ -212,7 +212,7 @@ def load_or_refit_tree_rf():
     return dt_pipe, rf_pipe
 
 def main():
-    edges_df = pd.read_csv(os.path.join(ROOT, "results", "bn_structure_edges.csv"))
+    edges_df = pd.read_csv(os.path.join(ROOT, "results", "modeling", "bn_structure_edges.csv"))
     train_exp, test_exp = load_bn_splits(keep_nan=False)
     train_nan, test_nan = load_bn_splits(keep_nan=True)
     y_test = (test_exp[TARGET] == POSITIVE).astype(int).values
@@ -261,15 +261,15 @@ def main():
     q_df = run_clinical_queries(con_bn_exp, con_states_exp)
 
     # Save outputs
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    out_bn_csv = os.path.join(ROOT, "results", "bn_metrics.csv")
-    out_all_csv = os.path.join(ROOT, "results", "all_models_comparison.csv")
-    out_q_csv = os.path.join(ROOT, "results", "bn_clinical_queries.csv")
+    os.makedirs(os.path.join(ROOT, "results", "modeling"), exist_ok=True)
+    out_bn_csv = os.path.join(ROOT, "results", "modeling", "bn_metrics.csv")
+    out_all_csv = os.path.join(ROOT, "results", "modeling", "all_models_comparison.csv")
+    out_q_csv = os.path.join(ROOT, "results", "modeling", "bn_clinical_queries.csv")
     bn_df.to_csv(out_bn_csv, index=False)
     all_df.to_csv(out_all_csv, index=False)
     q_df.to_csv(out_q_csv, index=False)
 
-    out_png = os.path.join(ROOT, "figures", "all_models_roc_pr_curves.png")
+    out_png = os.path.join(ROOT, "figures", "modeling", "all_models_roc_pr_curves.png")
     plot_all_curves(
         y_test,
         {

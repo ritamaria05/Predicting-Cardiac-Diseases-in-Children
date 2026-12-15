@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 HEIGHT_PCT = [5, 10, 25, 50, 75, 90, 95]
-_RAW = Path(__file__).with_name("bp_tables_raw.txt")
+_RAW = Path(__file__).resolve().parents[3] / "data" / "reference" / "bp_tables_raw.txt"
 
 
 def load_bp_tables(path=_RAW) -> pd.DataFrame:

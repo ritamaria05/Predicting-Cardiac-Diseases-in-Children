@@ -1,31 +1,30 @@
 """
-Sanity checks for growth_scores.py.  Run:  python test_growth_scores.py
+Sanity checks for growth_scores.py.  Run from the project root:
+    python src/preprocessing/biv_analysis/test_growth_scores.py
 
-Expected layout (edit the three paths below if yours differs):
-    test_growth_scores.py
-    growth_scores.py
-    WHOref_d.sas7bdat
-    CDCref_d.sas7bdat
-    data/UCMF_labelled.csv
+Uses data/reference/WHOref_d.sas7bdat, data/reference/CDCref_d.sas7bdat
+and (if it exists) data/UCMF_labelled.csv.
 
 Part 1-2 use properties the references must satisfy (median -> z = 0, P95 value -> z = 1.645,
 CDC's own published example).  Part 3 tests the WHO/CDC dispatcher on made-up children.
 Part 4 runs your real file and checks the plumbing.  None of this compares against SAS output,
 so also spot-check a few rows against CDC's / WHO's official programs.
 """
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # src/, so 'preprocessing' is importable
 from preprocessing.biv_analysis.growth_scores import (load_refs, add_growth_scores, growth_report, score_who, score_cdc,
                            _sd_value)
 
-HERE = Path(__file__).resolve().parent
-WHO_PATH = HERE / "WHOref_d.sas7bdat"
-CDC_PATH = HERE / "CDCref_d.sas7bdat"
-DATA_PATH = HERE.parent.parent / "data" / "UCMF_labelled.csv"
+ROOT = Path(__file__).resolve().parents[3]
+WHO_PATH = ROOT / "data" / "reference" / "WHOref_d.sas7bdat"
+CDC_PATH = ROOT / "data" / "reference" / "CDCref_d.sas7bdat"
+DATA_PATH = ROOT / "data" / "UCMF_labelled.csv"
 
 refs = load_refs(str(WHO_PATH), str(CDC_PATH))
 who, cdc = refs["who"], refs["cdc"]

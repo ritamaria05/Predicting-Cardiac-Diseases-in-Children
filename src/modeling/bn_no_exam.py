@@ -5,7 +5,7 @@ BDeu CPTs, exact inference), so it can be compared with the other no-exam models
 
 Run from the project root (after bn_prepare.py):
     python src/modeling/bn_no_exam.py
-Output: results/bn_no_exam_metrics.csv and results/bn_no_exam_edges.csv
+Output: results/modeling/bn_no_exam_metrics.csv and results/modeling/bn_no_exam_edges.csv
 """
 import os
 import sys
@@ -45,9 +45,9 @@ def main():
     print(res.to_string(index=False))
 
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    res.to_csv(os.path.join(ROOT, "results", "bn_no_exam_metrics.csv"), index=False)
-    edges.to_csv(os.path.join(ROOT, "results", "bn_no_exam_edges.csv"), index=False)
-    print("Saved: results/bn_no_exam_metrics.csv, results/bn_no_exam_edges.csv")
+    res.to_csv(os.path.join(ROOT, "results", "modeling", "bn_no_exam_metrics.csv"), index=False)
+    edges.to_csv(os.path.join(ROOT, "results", "modeling", "bn_no_exam_edges.csv"), index=False)
+    print("Saved: results/modeling/bn_no_exam_metrics.csv, results/modeling/bn_no_exam_edges.csv")
 
 
 if __name__ == "__main__":

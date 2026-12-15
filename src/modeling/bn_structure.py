@@ -4,8 +4,8 @@ DAG Structure Learning & Visualization:
 2. Learn a domain-constrained DAG blocking implausible reverse edges (e.g., exam findings
    or diagnosis causing patient age/sex/referral reason).
 3. Compare network complexity, BIC/BDeu scores, and the Markov Blanket of normal_x_anormal.
-4. Save learned edges (results/bn_structure_edges.csv) and side-by-side DAG visualization
-   (figures/bayesian_network_dag.png).
+4. Save learned edges (results/modeling/bn_structure_edges.csv) and side-by-side DAG visualization
+   (figures/modeling/bayesian_network_dag.png).
 """
 import inspect
 import os
@@ -231,11 +231,11 @@ def main():
             edge_rows.append({"dag_type": dag_type, "source": u, "target": v})
     edges_df = pd.DataFrame(edge_rows)
 
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    out_csv = os.path.join(ROOT, "results", "bn_structure_edges.csv")
+    os.makedirs(os.path.join(ROOT, "results", "modeling"), exist_ok=True)
+    out_csv = os.path.join(ROOT, "results", "modeling", "bn_structure_edges.csv")
     edges_df.to_csv(out_csv, index=False)
 
-    out_png = os.path.join(ROOT, "figures", "bayesian_network_dag.png")
+    out_png = os.path.join(ROOT, "figures", "modeling", "bayesian_network_dag.png")
     plot_dags(unc_model, con_model, out_png)
     print(f"\nSaved:\n  {out_csv}\n  {out_png}")
 

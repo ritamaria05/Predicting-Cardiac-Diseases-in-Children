@@ -9,7 +9,7 @@ import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FIG_DIR = os.path.join(ROOT, "figures", "data_description")
-DEFAULT_INPUT = "UCMF(5).xls"
+DEFAULT_INPUT = "data/raw/UCMF(5).xls"
 
 ALIASES = {'dn': 'data_nascimento', 'hda2': 'hda_2',
            'motivo1': 'motivo_1', 'motivo2': 'motivo_2'}

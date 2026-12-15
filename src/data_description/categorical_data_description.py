@@ -4,7 +4,7 @@ import re
 import pandas as pd
 import numpy as np
 
-df = pd.read_excel('UCMF(5).xls')
+df = pd.read_excel('data/raw/UCMF(5).xls')
 
 
 cat_cols = ['Convenio', 'PULSOS', 'PPA', 'NORMAL X ANORMAL', 'B2', 'SOPRO', 'HDA 1',

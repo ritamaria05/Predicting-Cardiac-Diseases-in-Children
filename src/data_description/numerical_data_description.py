@@ -121,7 +121,7 @@ def audit_unit_scale_candidates(data: pd.DataFrame) -> None:
         )
 
 
-df = pd.read_excel("UCMF(5).xls")
+df = pd.read_excel("data/raw/UCMF(5).xls")
 
 for numeric_column in NUMERIC_COLUMNS:
     describe_numeric_column(df, numeric_column)
