@@ -1,0 +1,23 @@
+1. TEST ROC-AUC WITH 95% BOOTSTRAP CONFIDENCE INTERVALS (2000 resamples of the test set)
+model                     AUC   95% CI          diff vs RF   95% CI of diff
+Decision tree           0.944   [0.935, 0.954]   -0.008       [-0.013, -0.003]  excludes 0
+Random forest           0.952   [0.944, 0.961]   (reference)
+SVM                     0.937   [0.927, 0.947]   -0.015       [-0.021, -0.009]  excludes 0
+Logistic regression     0.945   [0.935, 0.954]   -0.007       [-0.012, -0.002]  excludes 0
+
+2. DECISION THRESHOLD FOR A TARGET SENSITIVITY (chosen on out-of-fold training predictions, evaluated once on the test set)
+Random forest: default threshold 0.5 -> sensitivity 87.4%, specificity 97.0%
+   target 90%: threshold 0.226 -> test sensitivity 88.9%, specificity 93.2% (130 false positives, 143 false negatives)
+   target 95%: threshold 0.111 -> test sensitivity 95.1%, specificity 64.4% (685 false positives, 63 false negatives)
+Logistic regression: default threshold 0.5 -> sensitivity 87.2%, specificity 97.0%
+   target 90%: threshold 0.202 -> test sensitivity 89.4%, specificity 88.7% (218 false positives, 137 false negatives)
+   target 95%: threshold 0.116 -> test sensitivity 95.0%, specificity 58.4% (801 false positives, 65 false negatives)
+
+3. REPEATED PATIENTS (proxy: birth date + sex)
+test records whose birth date + sex also appears in training: 1803 of 3218 (56.0%)
+model                   all test  unseen only
+Decision tree              0.944        0.952
+Random forest              0.952        0.959
+SVM                        0.937        0.945
+Logistic regression        0.945        0.950
+(a birth date + sex match can also be two different children; the 'unseen' subset is therefore a conservative check)

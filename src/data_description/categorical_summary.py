@@ -183,7 +183,8 @@ for i, (tag, r) in enumerate(balance.iterrows()):
                         color="white", fontsize=9, fontweight="bold")
             else:                            # thin segment: label above the bar
                 ax.text(i, bottom + r[label] + 0.01 * ymax, f"{text} missing",
-                        ha="center", va="bottom", color="white", fontsize=9)
+                        ha="center", va="bottom", color="dimgray", fontsize=9)
+            bottom += r[label] 
 ax.set_ylim(0, ymax * 1.08)
 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
 ax.set_xticks(range(len(balance)))

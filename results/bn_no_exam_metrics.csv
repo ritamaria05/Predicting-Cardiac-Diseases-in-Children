@@ -1,0 +1,2 @@
+model,test_roc_auc,test_pr_auc,test_accuracy,test_f1,test_precision,test_recall_sensitivity,test_specificity,tn,fp,fn,tp
+"BN Constrained, no exam findings",0.7533,0.6731,0.7147,0.5823,0.7072,0.495,0.8623,1660,265,653,640

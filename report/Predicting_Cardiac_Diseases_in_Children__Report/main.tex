@@ -77,7 +77,7 @@ Predicting Cardiac Diseases in Children}
 \begin{document}
 \begin{titlepage}
     \vspace*{1.5cm} % Empurra ligeiramente todo o bloco para baixo
-
+    \noindent
     \begin{minipage}{0.5\textwidth}
         \begin{flushleft} 
             \includegraphics[width=0.5\textwidth]{logos/dcc.png}
@@ -110,7 +110,7 @@ Predicting Cardiac Diseases in Children}
     \vfill % Preenche o restante espaço vazio, mantendo o layout fixo
 \end{titlepage}
 \tableofcontents
-\newpage
+\clearpage
 \section{Introduction}
 A stethoscope and a blood pressure cuff: the routine measurements from a first cardiology visit may already 
 contain the signals that separate a healthy heart from a sick one. This work identifies which of those 
@@ -124,15 +124,15 @@ medical history, and referral\footnote{Specialist consultation request/Doctor's 
 along with dates of birth and visit. We aimed to predict whether a child 
 has a heart condition (abnormal) or not (normal) based on their data. 
 
-To accomplish this, we first described, reviewed, and cleaned the original dataset (17873 rows), 
+To accomplish this, we first described, reviewed, and cleaned the original dataset (17873 records), 
 transformed it, and normalized it. 
 Finally, we approached the processed data statistically: first, we applied statistical methods to explore and 
 describe key relationships within the dataset; subsequently, we implemented supervised machine learning models 
 to evaluate the predictive capacity of the identified variables.
-
+\clearpage
 \section{Raw data}
 \subsection{Data Description}
-Attributes fall into two main types: \textbf{qualitative and quantitative}.
+Attributes fall into two main types: qualitative and quantitative.
  Each type has different measurement scales, defined below:
 
 \textbf{Qualitative (categorical)}:
@@ -150,16 +150,16 @@ Attributes fall into two main types: \textbf{qualitative and quantitative}.
 \textbf{Quantitative (numerical)}:
 \begin{itemize}
     \item \textbf{Interval-scaled}: values are measured on a scale of equal units, so differences are meaningful, 
-    but there is no true zero point\footnote{Complete absense of the trait}, so ratios (multiplication, division) 
+    but there is no true zero point\footnote{Complete absence of the trait}, so ratios (multiplication, division) 
     are not meaningful (e.g., dates); 
     \item \textbf{Ratio-scaled}: values have a true zero point, so both differences and ratios are meaningful 
     (e.g., weight, height, or age).
 \end{itemize}
 
 Independently of their measurement scale, attributes can also be classified as discrete or continuous. 
-A \textbf{discrete} attribute has a finite or countably infinite set of values, commonly represented as integers 
+A \textit{discrete} attribute has a finite or countably infinite set of values, commonly represented as integers 
 (e.g., any categorical attribute). 
-\textbf{Continuous} attributes can take any value within a given range, including decimals and fractions. 
+\textit{Continuous} attributes can take any value within a given range, including decimals and fractions. 
 They can be measured very precisely and are infinitely divisible (e.g., weight or height). 
 Dates, in general, can be a separate classification or a special case of discrete attributes.
 The description of the given features is presented in Table~\ref{tab:attribute_description}.
@@ -218,17 +218,17 @@ This analysis provided insight into how the values were recorded and revealed in
 \toprule
 Numerical Variable & $n$ & Miss.\ (\%) & Mean & Median & Mode & Std & Min & $Q_1$ & $Q_3$ & IQR & Max & IQR outl. & Zeros \\
 \midrule
-IDADE & 16377 & 7.7 & 6.01 & 5.64 & 0.01 & 7.83 & $-113.18$ & 2.18 & 9.97 & 7.79 & 71.81 & 112 & 184 \\
+IDADE & 16377 & 8.4 & 6.01 & 5.64 & 0.01 & 7.83 & $-113.18$ & 2.18 & 9.97 & 7.79 & 71.81 & 112 & 184 \\
 Peso & 17555 & 1.78 & 21.16 & 18.00 & 0 & 18.06 & $-40$ & 6.60 & 31.00 & 24.40 & 157 & 329 & 2609 \\
 Altura & 17873 & 0.0 & 83.87 & 99.00 & 0 & 56.58 & 0 & 36 & 130 & 94 & 198 & 0 & 4460 \\
 IMC & 13146 & 26.5 & 17.81 & 17.00 & 16 & 12.07 & 0 & 15 & 19 & 4 & 848 & 668 & 109 \\
 PA SISTOLICA & 10143 & 43.3 & 101.31 & 100 & 100 & 15.51 & 10 & 90 & 110 & 20 & 990 & 45 & 0 \\
 PA DIASTOLICA & 10133 & 43.3 & 62.30 & 60 & 60 & 8.89 & 6 & 60 & 70 & 10 & 120 & 286 & 0 \\
-FC & 15816 & 11.4 & 93.80 & 90 & 80 & 100.43 & 8 & 80 & 100 & 20 & 9288 & 503 & 0 \\
+FC & 15816 & 11.5 & 93.80 & 90 & 80 & 100.43 & 8 & 80 & 100 & 20 & 9288 & 503 & 0 \\
 \bottomrule
 \end{tabular}
 }
-\caption{Summary statistics of the numerical variables in the raw data.}
+\caption{Summary statistics of the numerical variables in the raw data. Non-numeric entries are counted as missing.}
 \label{tab:raw_summary}
 \end{table}
 The histograms presented below use a logarithmic scale on the vertical axis. 
@@ -236,7 +236,7 @@ Because most values are concentrated in a narrow range while a few errors are fa
 a linear scale would make bars with only one or two records invisible next to bars with thousands. 
 The logarithmic scale keeps these rare values visible, which is precisely what this preliminary analysis aims to detect.
 % plot analysis for numerical categories %
-\begin{figure}[H]
+\begin{figure}[p]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{preliminary_analysis_raw/numerical_preliminary_analysis_raw.png}
     \caption{Histograms and box-plots of the numerical variables in the raw data. 
@@ -246,17 +246,18 @@ The logarithmic scale keeps these rare values visible, which is precisely what t
 % description of the plots %
 The plots in Figure~\ref{fig:raw_numerical} and the statistics in Table~\ref{tab:raw_summary} reveal several values 
 that are physically impossible for children aged 0 to 19. 
-IDADE contains 122 negative values, as well as ages equal to or above 20 ($\geq 20$), 
-while Peso has a minimum of -40 kg. Extremely high values also appear in IMC (up to 848 kg/m$^2$), 
-PA SISTOLICA (700 and 990 mmHg), and FC (up to 9288 bpm), which are probably typing errors. 
+Age (\texttt{IDADE}) contains 122 negative values, as well as ages equal to or above 20 ($\geq 20$), 
+while weight (\texttt{Peso}) has a minimum of $-40~kg$. Extremely high values also appear in BMI (\texttt{IMC}) (up to 848~kg/m$^2$), 
+systolic blood pressure (\texttt{PA SISTOLICA}) (700 and 990~mmHg), 
+and heart rate (\texttt{FC}) (up to 9288~bpm), which are probably typing errors. 
 
 We concluded that zeros have been used to record missing measurements. 
-Altura contains 4460 zeros, and Peso contains 2609, so zero is the most frequent value (mode) in both variables. 
-That said, the real proportion of missing data is higher than the number of recorded empty cells. 
+Height contains 4460 zeros, and weight contains 2609, so zero is the most frequent value (mode) in both variables. 
+Therefore, the real proportion of missing data is higher than the number of recorded empty cells. 
 
 Because of this noise, IQR proved inconsistent for detecting errors. 
-In Altura, the large number of zeros spread the IQR so much that it does not flag any value as an outlier. 
-In PA DIASTOLICA and FC, the narrow IQR flags clinically credible values, such as 90 mmHg or a heart rate of 140 bpm in infants. 
+In height, the large number of zeros spread the IQR so much that it does not flag any value as an outlier. 
+In diastolic blood pressure and heart rate, the narrow IQR flags clinically credible values, such as 90~mmHg or a heart rate of 140~bpm in infants. 
 Therefore, outlier detection should rely on age-appropriate clinical ranges rather than on the IQR alone.
 
 % categorical analysis + plots %
@@ -268,17 +269,17 @@ Therefore, outlier detection should rely on age-appropriate clinical ranges rath
     \label{fig:raw_dates}
 \end{figure}
 
-Figure~\ref{fig:raw_dates} shows the number of visits (Atendimento) and births (DN) per year. 
+Figure~\ref{fig:raw_dates} shows the number of visits (\texttt{Atendimento}) and births (\texttt{DN}) per year. 
 Both variables are stored as text in mixed formats: most entries are written as \textit{dd/mm/yy}, 
-but 397 in Atendimento and 188 in DN are stored as Excel serial numbers, 
-and 983 values in Atendimento and 1491 values in DN are null. 
+but 397 in visits and 188 in birth dates are stored as Excel serial numbers, 
+and 983 values in visits and 1491 values in birth dates are null. 
 Some unparsed dates were recorded as \textit{dd/mm/yyy}, \textit{d/m/yyy}, \textit{dd/mm/y}, ages, or notes 
-such as “8anos/e/3/m” or “10/06/97arritmia”. 
-We can also see that, in Atendimento, most records are between 2003 and 2010, and in DN, most values fall between 1984 and 2010. 
+such as \textit{8anos/e/3/m} or \textit{10/06/97arritmia}. 
+We can also see that, in visit dates, most records are between 2003 and 2010, and in birth dates, most values fall between 1984 and 2010. 
 To build these plots, we used only the raw valid dates, since this was an initial overview of the data.
 
 % categorical plots %
-\begin{figure}[H]
+\begin{figure}[p]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,
     keepaspectratio]{preliminary_analysis_raw/categorical_preliminary_analysis_raw.png}
@@ -286,55 +287,56 @@ To build these plots, we used only the raw valid dates, since this was an initia
     \label{fig:raw_categorical}
 \end{figure}
 Figure~\ref{fig:raw_categorical} shows that missing values are the most frequent category in variables 
-such as Convenio, PPA, HDA2, and MOTIVO2. Note that the last two don't mean they weren't annotated, 
+such as insurers (\texttt{Convenio}), blood pressure classification (\texttt{PPA}), secondary symptoms (\texttt{HDA2}), and detailed referral reasons (\texttt{MOTIVO2}). 
+Note that the last two do not mean they were not annotated, 
 but that there was no secondary information to put there. 
-On the other hand, PPA has 9081 missing values, denoted by a category “Não Calculado”, 
+On the other hand, PPA has 9081 missing values, denoted by a category \textit{Não Calculado}, 
 and 6596 of these have no blood pressure recorded, so there was nothing to classify. 
-Of the remaining 2485, 1837 have Altura = 0. 
-Pediatric blood pressure classification depends on age, sex, and height, so without height, we can't classify it. 
+Of the remaining 2485, 1837 have height = 0. 
+Pediatric blood pressure classification depends on age, sex, and height, so without height, we cannot classify it. 
 The other invalid values recorded are \#VALUE!, all with an invalid or missing age (needed for classification), 
-and empty cells. Lastly, in Convenio we have 5304 missing values, which may correspond to patients without private insurance, 
+and empty cells. Lastly, the insurers column has 5304 missing values, which may correspond to patients without private insurance, 
 although it may also not have been recorded. 
 Many of the remaining values refer to the same insurer written differently, so the 439 distinct values drop to 317 
 once capitalization and spaces are ignored.
 
 From these plots, we can also quickly identify the dominant categories in some attributes. 
-PULSOS has 16509 values of “Normais” (99\% of the non-null data). 
-PPA's most frequent value is a non-calculated one, and, after that, 6141 values are “Normal”. 
-B2 also dominates with 15969 “Normal” values (96\%) and SOPRO with 10727 “ausente” values (64\%). 
+Pulses (\texttt{PULSOS}) has 16509 values of \textit{Normais} (99\% of the non-null data). 
+PPA's most frequent value is a non-calculated one, and, after that, 6141 values are \textit{Normal}. 
+The second heart sound (\texttt{B2}) also dominates with 15969 \textit{Normal} values (96\%) and murmur (\texttt{SOPRO}) with 10727 \textit{ausente} values (64\%). 
 
-Variables dominated by a single category, such as PULSOS (99\% Normais), carry little but important information 
+Variables dominated by a single category, such as pulses (99\% \textit{Normais}), carry little but important information 
 for distinguishing patients.
 
-SEXO, which should be binary, has six distinct values, which are mostly inconsistent spellings of the same two values (Male and Female). 
-The remaining values are “Indeterminado” (most likely unrecorded gender, i.e., null value) and empty cells, 
+Gender (\texttt{SEXO}), which should be binary, has six distinct values, which are mostly inconsistent spellings of the same two values (Male and Female). 
+The remaining values are \textit{Indeterminado} (most likely unrecorded gender, i.e., null value) and empty cells, 
 so the true proportion of missing values is much higher than it appears.
 
-HDA 1 and HDA2 record the patient's symptoms, with HDA2 used only for a second symptom. 
-This explains why HDA2 is missing in 96.4\% of the records: an empty value usually means that no second symptom was reported, 
-not that information was lost. In HDA 1, most patients are “Assintomático” (9291, 75\% of the non-missing values), 
-followed by “Dor precordial” (873), “Dispneia” (764) and “Palpitacao” (576). However, 30\% of HDA 1 is missing, 
+Primary and secondary symptoms (\texttt{HDA 1} and \texttt{HDA2}) are recorded separately.
+This explains why the secondary symptom is missing in 96.4\% of the records: an empty value usually means that no second symptom was reported, 
+not that information was lost. In the primary symptoms, most patients are \textit{Assintomático} (9291, 75\% of the non-missing values), 
+followed by \textit{Dor precordial} (873), \textit{Dispneia} (764) and \textit{Palpitacao} (576). However, 30\% of primary symptoms are missing, 
 and it is not possible to tell whether these patients had no symptoms (asymptomatic) or whether the information was not recorded.
 
-MOTIVO1 and MOTIVO2 follow a similar hierarchical structure, where MOTIVO1 gives the main reason for referral, 
-coded with a number, and MOTIVO2 details it with the same number. 
-For instance, “6 - Sopro” and “6 - Dispnéia” specify “6 - Suspeita de cardiopatia”. 
-MOTIVO2 is mostly empty when no further detail is needed, and it is always empty when MOTIVO1 is missing. 
-The most common referral reasons are “5 - Parecer cardiológico” (7981) and “6 - Suspeita de cardiopatia” (5863). 
-Among the more detailed reasons, “5 - Cirurgia” (4212) and “6 - Sopro” (2997) are the most frequent.
+The reasons for referral follow a similar hierarchical structure, where the main motive gives the main reason for referral, 
+coded with a number, and the detailed one uses the same number to relate to it. 
+For instance, \textit{6 - Sopro} and \textit{6 - Dispnéia} specify \textit{6 - Suspeita de cardiopatia}. 
+The detailed motive is mostly empty when no further detail is needed, and it is always empty when the main motive is missing. 
+The most common referral reasons are \textit{5 - Parecer cardiológico} (7981) and \textit{6 - Suspeita de cardiopatia} (5863). 
+Among the more detailed reasons, \textit{5 - Cirurgia} (4212) and \textit{6 - Sopro} (2997) are the most frequent.
 
-The most important variable here is NORMAL X ANORMAL, the target variable. 
-The goal of the assignment later on is to predict this value (normal or abnormal) based on the other variables. 
-Only the labeled rows matter for this project, so the 1168 missing values are not necessary. 
-In 1143 missing values, PULSOS, B2, and SOPRO are also empty, which suggests the clinical examination was not recorded. 
-Among the labeled records, 60\% are “Normal” and 40\% “Anormal”, so the classes are moderately unbalanced. 
+The most important variable here is the target (\texttt{NORMAL X ANORMAL}). 
+The goal of this work is to predict this value (normal or abnormal) based on the other variables. 
+Only the labeled records matter for this project, so the 1168 records without a label cannot be used. 
+In 1143 of these records, pulses, B2, and murmur are also empty, which suggests the clinical examination was not recorded. 
+Among the labeled records, 60\% are NORMAL and 40\% ANORMAL, so the classes are moderately unbalanced. 
 This must be considered when choosing evaluation metrics.
 
 Figure~\ref{fig:raw_categorical} also reveals noise in the form of inconsistent spellings, 
 where the same category is written in different ways. 
-This happens in SOPRO (“Normais”, “NORMAIS”, “Contínuo”, “contínuo”), 
-PULSOS (“Normais”, “NORMAIS”, “Amplos”, “AMPLOS”), 
-the target variable (“anormal”, “Normais”), and Convenio (e.g., “CAMED”, “Camed”). 
+This happens in the murmur variable (\textit{Sistólico, sistólico, Contínuo, contínuo}), 
+pulses (\textit{Normais, NORMAIS, Amplos, AMPLOS}), 
+the target variable (\textit{anormal, Normais}), and insurers (e.g., \textit{CAMED, Camed}). 
 These variants inflate the number of distinct values and must be unified before analysis.
 
 \newpage
@@ -347,40 +349,42 @@ All changes were applied to a copy of the dataset, so the original file was neve
 Before deciding how to handle missing data, we examined how it was distributed, guided by the following questions:
 \begin{itemize}
     \item How many records are missing in each variable?
-    \item Are missing values concentrated in certain ages, genders, or outcome groups?
+    \item Are missing values concentrated in certain ages, genders, or target classes?
     \item Is BMI missing because weight or height are missing?
     \item Are the same patients missing several measurements?
 \end{itemize}
 Based on this analysis and on the preliminary analysis, the following changes were needed:
 \begin{itemize}
     \item \textbf{Variable names}: Rename variables into snake case (snake\_case, lowercase + underscore)
-    \item \textbf{Categorical variables}: unify inconsistent spellings and capitalisation (e.g., M, Masculino and masculino are SEXO) 
+    \item \textbf{Categorical variables}: unify inconsistent spellings and capitalisation 
+    (e.g., \textit{M}, \textit{Masculino} and \textit{masculino} are all the same gender) 
     and remove trailing spaces; 
-    group the many Convenio categories; 
-    distinguish, in HDA and MOTIVO, between no second symptom/reason and not recorded. 
-    \item \textbf{Hidden missing values}: Treat placeholders as missing, namely zeros in Altura and Peso, 
-    indeterminado in SEXO; 
-    Não Calculado and \#VALUE! in PPA and IDADE. 
+    group the many insurance categories; 
+    distinguish, in the symptoms and reasons for referral variables, between no second symptom/reason and not recorded. 
+    \item \textbf{Hidden missing values}: Treat placeholders (values that stand in for a missing value without being empty) as missing, 
+    namely zeros in height and weight, 
+    \textit{indeterminado} in gender; 
+    \textit{Não Calculado} in  PPA, and \textit{\#VALUE!} in both PPA and age. 
     \item \textbf{Dates and formats}: convert all dates, including Excel serial numbers, to a single format; 
-    recover dates entered in Convenio by mistake and ages written in DN; 
+    recover dates entered in the insurer column by mistake and ages written in the birth date column; 
     correct or remove inconsistent dates; 
-    convert FC intervals into a single value.
+    convert heart rate intervals into a single value.
     \item \textbf{Impossible and implausible values}: discard values outside age-dependent plausibility ranges; 
     check consistency between variables (systolic and diastolic pressure, heart rate and blood pressure, body measurements and age); 
     identify biologically implausible growth measurements using z-scores.
-    \item \textbf{Derived variables}: recalculate IDADE from the dates, IMC from weight and height, and PPA from blood pressure.
+    \item \textbf{Derived variables}: recalculate age from the dates, BMI from weight and height, and PPA from blood pressure.
     \item \textbf{Records and attributes}: remove duplicate rows 
     (and all copies of a record whose target values contradict each other), 
     records with almost no information, and irrelevant attributes such as ID; separate the records without a target value.
 \end{itemize}
 
 These steps are described in detail in the next section.
-\newpage
+\clearpage
 
 \section{Preprocessed data}
 After the initial analysis and understanding of the data, we cleaned and transformed it. 
 \subsection{Data Cleaning}
-
+Figure~\ref{fig:cleaning_pipeline} summarises the cleaning steps and the records removed in each.
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{cleaning_strategies/cleaning_pipeline_h.png}
@@ -391,30 +395,30 @@ After the initial analysis and understanding of the data, we cleaned and transfo
 \subsubsection{Initial Cleaning}
 To simplify the process, we first renamed the variables to snake case\footnote{
     lowercase with underscores instead of spaces, e.g., PA SISTOLICA → pa\_sistolica.}. 
-The mapping is shown in the Appendix (Table~\ref{tab:snake_case}). 
+The mapping is shown in Appendix~\ref{app:variables}. 
 
-Then, we cleaned the visit and birth dates. 
-First, we mapped birth dates to ages when the value was incorrectly placed in that column or misplaced. 
-By extracting those lines, we entered the correct ages into the missing or flawed cells and removed the birth date values, 
+Then, the visit and birth dates were cleaned. 
+We mapped birth dates to ages when the value was incorrectly placed in that column or misplaced. 
+By extracting those records, the correct ages were entered into the missing or flawed cells and the birth date values were removed, 
 cleaning two variables at once. 
 After that, we applied manual fixes to errors we identified while checking distinct date formats. 
 Some had an alternative format, and others were inconclusive, leading to their removal. 
-Then, we normalized the remaining dates that didn't need manual intervention. 
+Then, the remaining dates were normalized, without the need for manual intervention. 
 That normalization parsed symbols like backslashes and commas and changed them to '/', and symbols like '*' and '?' and removed them,
  converted Excel serial numbers to dates (e.g., 39370 $\xrightarrow{}$ 15/10/2007), 
 and changed the format from dd/mm/yy to dd/mm/yyyy. 
-This also fixed the two-digit year problem: any date after 2025 is moved back 100 years so it doesn't appear in the future, 
-which would be inaccurate. Lastly, we recovered dates misplaced in the convenio column as Excel serial numbers. 
-If the birth date was empty and the visit date was equal to or more recent than it, we placed the recovered date in the birth date. 
+This also fixed the two-digit year problem: any date after 2025 is moved back 100 years so it does not appear in the future, 
+which would be inaccurate. Lastly, we recovered dates misplaced in the insurer column as Excel serial numbers. 
+If the birth date was empty and the visit date was equal to or more recent than it, the recovered date was placed in the birth date. 
 If the visit date was empty and the birth date was equal to or older than the visit date, 
-we placed the recovered date in the visit date. 
-We then cleared the convenio cell.
+the recovered date was placed in the visit date. 
+The insurer cell was then cleared.
 
 Later, we cleaned the age variable. 
 The recorded values were converted into numeric values and were normalized. 
 Entries such as \#VALUE! were treated as missing and compared with the age calculated from the birth and visit dates:
 
-$$idade_{calc}=\frac{atendimento-data\_nascimento(days)}{365.25}$$
+$$idade_{calc}=\frac{\text{atendimento} - \text{data\_nascimento(days)}}{365.25}$$
 
 When the calculated age resulted in a value between 0 and 20 years, we used it. 
 When it was negative, meaning the visit occurred before birth, we considered the dates unreliable and set the age to missing. 
@@ -426,7 +430,7 @@ taken from the original data, or missing.
 
 After that, we cleaned the numerical measurements: weight, height, IMC, blood pressure (systolic and diastolic), and heart rate. 
 First, we checked each variable against plausibility extreme limits defined for each age group 
-(Table~\ref{tab:limits_weight_height} and ~\ref{fig:heart_rate_limits}). 
+(Tables~\ref{tab:limits_weight_height} and ~\ref{tab:limits_bp_hr}). 
 These limits are deliberately large: they are not meant to identify abnormal values clinically, 
 which would remove exactly the patients the models need to learn from, 
 but only to discard values that cannot correspond to a real measurement. 
@@ -437,13 +441,13 @@ identifying implausible growth measures using z-scores.
 Every limit lies at least 4, and in almost all cases more than 5, standard deviations 
 from the median of the WHO\footnote{World Health Organization} (0 to 2 years) 
 and CDC\footnote{Centers for Disease Control and Prevention} (2 to 20 years) 
-growth references~\cite{who_growth_standards}~\cite{cdc}, 
+growth references~\cite{who_growth_standards, cdc}, 
 for all ages within the group and for both sexes. 
 At the extremes, the limits also agree with the documented limits of the human body: 
-the maximum height (273 cm) is just above the tallest person ever reliably measured (272 cm)~\cite{guinness_tallest}, 
-the minimum height (54 cm) is just below the smallest adult height ever recorded (54.6 cm)~\cite{guinness_shortest}, 
-while the minimum newborn weight and length (0.4 kg and 25 cm) exclude only a handful of record cases of extremely premature babies 
-(0.2 kg and 23 cm), which are very unlikely to be in a cardiology clinic~\cite{tiniest_babies}.
+the maximum height (273~cm) is just above the tallest person ever reliably measured (272~cm)~\cite{guinness_tallest}, 
+the minimum height (54~cm) is just below the smallest adult height ever recorded (54.6~cm)~\cite{guinness_shortest}, 
+while the minimum newborn weight and length (0.4~kg and 25~cm) exclude only a handful of record cases of extremely premature babies 
+(0.2~kg and 23~cm), which are very unlikely to be in a cardiology clinic~\cite{tiniest_babies}.
 
 \begin{table}[H]
 \centering
@@ -472,7 +476,7 @@ Unknown age   & 0.4  & 250 & 25 & 273 \\
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{cleaning_strategies/weight_height_plausibility.png}
     \caption{Weight and height in the raw data, coloured by the outcome of the plausibility check. 
-    Records with zero or missing weight or height (4,836) are not shown.}
+    Records with zero or missing weight or height (4836) are not shown.}
     \label{fig:weight_height_plausibility}
 \end{figure}
 
@@ -482,38 +486,22 @@ replacing the stored value.
 Since BMI is derived from the other two variables, the recalculated value is, by definition, the correct one. 
 The stored values had been rounded to whole numbers, and 131 of them did not match their own weight and height. 
 BMI was only kept when both measures were available. 
-When weight or height did not fit the recorded age, we also considered that the age, rather than the measurements, could be wrong. 
-If weight and height were plausible for a child of some age and produced a consistent BMI (10 to 40 kg/m$^2$), 
+When weight or height did not fit the recorded age (Figure~\ref{fig:weight_height_plausibility}), we also considered that the age, rather than the measurements, could be wrong. 
+If weight and height were plausible for a child of some age and produced a consistent BMI (10 to 40~kg/m$^2$), 
 it is very unlikely that both were typing errors, so we discarded the age and flagged the record (81). 
 Combinations of weight and height that are each plausible but implausible together were handled in the z-score step.
 
-Blood pressure has a physical upper limit. 
-According to Laplace's law~\cite{guyton2016}, wall stress in a blood vessel increases with the pressure inside it:
-$$T = r \cdot P,$$
-\begin{itemize}
-    \item T is the wall tension, i.e. the force per unit length that stretches the vessel wall;
-    \item $P$ is the pressure inside the vessel, the load the heart is working against;
-    \item $r$ is the internal radius of the vessel.
-\end{itemize}
+Blood pressure has a physical upper limit (Appendix~\ref{app:limits}). 
 
-So pressures far above the physiological range cannot be sustained without damaging the vessels. 
-Our limits (up to 300 mmHg systolic and 200 mmHg diastolic) lie far above the highest 99th percentile 
+Our limits (up to 300~mmHg systolic and 200~mmHg diastolic) lie far above the highest 99th percentile 
 of the pediatric blood pressure reference tables~\cite{blood_pressure_percentiles}, 
-147/97 mmHg, and are equal to or wider than the measurement ranges of standard clinical devices: 
-automatic monitors measure cuff pressures up to about 300 mmHg, and patient monitors measure diastolic pressures from 10 mmHg. 
-A value outside these ranges could not have been obtained with a standard device. 
-In practice, the limits removed only a few clearly invalid readings, such as systolic pressures of 700 and 990 mmHg, 
-or diastolic pressures of 6/7 mmHg recorded together with normal systolic values, which are more likely typing errors.
+147/97~mmHg, and are equal to or wider than the measurement ranges of standard clinical devices. 
+In practice, the limits removed only a few clearly invalid readings, such as systolic pressures of 700 and 990~mmHg, 
+or diastolic pressures of 6-7~mmHg recorded together with normal systolic values, which are more likely typing errors.
 
-A Paediatric Early Warning Score (PEWS) tool assigns its highest alert level to heart rates above 180/190 bpm 
-in children under 2 years and above 150 bpm in older children~\cite{pews_elht}. 
-These values indicate a critically ill child, not impossible scores, 
-so the limits were set well beyond them: 320 bpm in infants and 300 bpm in older children. 
-These limits exceed rates reported even in severe arrhythmias, such as supraventricular tachycardia in infants, 
-which typically reaches 250/300 bpm~\cite{rch_svt}, 
-and match the range pediatric patient monitors can measure~\cite{philips_monitor}. 
-The removed values, between 780 and 9288 bpm, exceed the fastest heart rate ever recorded in a human 
-(600 bpm)~\cite{chhabra2012}~\cite{macdougall1985} and are therefore recording errors. 
+
+The removed heart rate values, between 780 and 9288~bpm, exceed the fastest heart rate ever recorded in a human 
+(600~bpm)~\cite{chhabra2012,macdougall1985}, or fall below any plausible rate, between 8 and 12~bpm, and are therefore recording errors (Figure~\ref{fig:heart_rate_limits}). 
 No value in the data falls between our limit and that record, so the exact limit does not affect which records were removed.
 
 \begin{table}[H]
@@ -550,87 +538,47 @@ Each age group includes its lower bound and excludes its upper bound.}
     \label{fig:heart_rate_limits}
 \end{figure}
 
-\newpage
-
-After applying the plausibility limits on Table~\ref{tab:limits_bp_hr}, 
-we checked the relation between systolic and diastolic pressure through the pulse pressure (PP), 
-the difference between the two:
-$$ PP = SBP - DBP $$
-
-By definition, systolic pressure is the highest and diastolic pressure is the lowest in each cardiac cycle, 
-so $PP > 0$. 
-Since 99\% of the blood pressure values were recorded in 5 mmHg increments, 
-a common rounding habit in clinical practice, 
-any positive difference between them is at least 5 mmHg. We therefore required that $DBP \leq SBP - 5$. 
-
-We also set an upper threshold of 160 mmHg ($SBP - DBP \leq 160$) as a wide safety margin. 
-This is well above the value at which a pulse pressure is considered abnormally wide (100 mmHg) 
-and above any combination allowed by the pediatric reference tables. 
-Even combining the highest 99th percentile of systolic pressure (147 mmHg) 
-with the lowest median diastolic pressure (34 mmHg) gives a PP of 113 mmHg. 
-In practice, this rule removed no records, since the largest pulse pressure in the data was 130 mmHg. 
-
-We also checked heart rate and systolic pressure together using the shock index, $SI = \frac{FC}{SBP}$, 
-a ratio used to assess hemodynamic instability\footnote{Hemodynamic instability is an insufficient 
-blood flow in the body, being a potential symptom of several conditions, 
-such as high blood pressure or heart disease}. 
-Its normal range is about 0.5/0.7, and, in children, values above 0.9/1.22, depending on age, 
-already indicate shock. 
-We set a much wider interval, 0.15 <= SI <= 5, to remove only combinations that cannot correspond 
-to a child attending an outpatient visit. 
-When a record failed this check, we set heart rate and blood pressure to null. 
-In practice, the index ranged from 0.13 to 2.13, and the rule removed a single record: 
-a heart rate of 16 bpm together with a normal systolic pressure of 120 mmHg in an 8-year-old child. 
-This value was within the individual heart rate limit but is incompatible with a normal blood pressure, 
-which illustrates why variables must also be checked in combination. 
-We did not use the age-adjusted shock index thresholds 
-(SIPA\footnote{SIPA (Shock Index, Pediatric Age-Adjusted) is a ratio of heart rate to systolic blood pressure
-tailored to children's normal age-based vital signs. It shares the same shock index formula, but the results
-interpretation varies with age, since it is adjusted for children, which have much higher
-baseline heart rates and lower blood pressures.}) for cleaning, 
-since they identify children in shock rather than measurement errors. 
-In our data, 439 of the 9123 children aged 1 to 17 (4.8\%) exceeded the threshold for their age, 
-and removing them would discard exactly the abnormal cases the models need to learn from.
+After applying the blood pressure and heart rate thresholds, we also checked mathematical rules (Appendix~\ref{app:consistency}).
 
 Now that all numerical and date variables are initially cleaned, 
-it is time for the categorical variables to be normalized and grouped. 
-We started with convenio by converting each value to uppercase and removing accents, 
+the categorical variables can be normalized and grouped. 
+We started with the insurance variable by converting each value to uppercase and removing accents, 
 punctuation, and whitespace. 
 Then, using a map of all insurance values, we grouped them, 
 manually and automatically, into a single insurance group name. 
 One example of this is REAL SAUDE, which had values like REAL S, REAL, S REAL, REALS, and RELA SAUDE. 
 The missing values were renamed to DESCONHECIDO for clarity. Numerical values were set to missing.
 
-Other categorical variables, such as pulsos, ppa, b2, sexo, sopro, and normal\_x\_anormal, 
+Other categorical variables, such as pulses, ppa, b2, gender, murmur, and target, 
 only needed normalization and simple mapping.
 
-The remaining categories (hda\_1 and hda\_2, motivo\_1 and motivo\_2) needed specific rules for missing values. 
+The remaining categories (\texttt{hda\_1} and \texttt{hda\_2}, \texttt{motivo\_1} and \texttt{motivo\_2}) needed specific rules for missing values. 
 Starting with hda, after normalization:
 \begin{itemize}
-    \item If hda2 is missing, and hda1 is non-null, hda2 turns into NENHUM (none);
-    \item If hda1 is missing, and hda2 is non-null, hda2 is promoted to hda1, and hda2 turns into NENHUM;
-    \item If hda1 is Assintomático (asymptomatic), but hda2 has an actual symptom, 
-    hda2 is promoted to hda1, and hda2 turns into NENHUM, due to contradiction;
-    \item If hda2 is Assintomático, but hda1 has an actual symptom, hda2 is turned into NENHUM;
-    \item If hda2 has the same symptom as hda1, hda2 turns into NENHUM;
-    \item If both hda values are missing, we set them to NAO REGISTADO (not registered).
+    \item If \texttt{hda\_2} is missing, and \texttt{hda\_1} is non-null, \texttt{hda\_2} turns into NENHUM (none);
+    \item If \texttt{hda\_1} is missing, and \texttt{hda\_2} is non-null, \texttt{hda\_2} is promoted to \texttt{hda\_1}, and \texttt{hda\_2} turns into NENHUM;
+    \item If \texttt{hda\_1} is Assintomático (asymptomatic), but \texttt{hda\_2} has an actual symptom, 
+    \texttt{hda\_2} is promoted to \texttt{hda\_1}, and \texttt{hda\_2} turns into NENHUM, due to contradiction;
+    \item If \texttt{hda\_2} is Assintomático, but \texttt{hda\_1} has an actual symptom, \texttt{hda\_2} is turned into NENHUM;
+    \item If \texttt{hda2\_} has the same symptom as \texttt{hda\_1}, \texttt{hda\_2} turns into NENHUM;
+    \item If both \texttt{hda} values are missing, we set them to \textit{NAO REGISTADO} (not registered).
 \end{itemize}
 
-For motivo\_1 and motivo\_2, we applied similar rules after normalization. 
+For referral reasons, we applied similar rules after normalization. 
 
 Then, we removed rows with fewer than 3 non-null fields in the key columns 
-(where DESCONHECIDO and NAO REGISTADO are missing values), 
+(where \textit{DESCONHECIDO} and \textit{NAO REGISTADO} are missing values), 
 100\% duplicate rows, duplicate rows with the same features but different IDs, and, lastly, 
 the ID column, since it was not useful after cleaning. 
 
-After this first cleaning process, the dataset went from 17873 lines to 16957 lines, 
-with 781 almost-empty rows removed and 135 duplicates removed.
+After this first cleaning process, the dataset went from 17873 records to 16957 records, 
+with 781 almost-empty records removed and 135 duplicates removed.
 
 \subsubsection{Split data}
 After the initial cleaning process, records without a label (395) were separated from the labeled ones (16562), 
 since they cannot be used to train or evaluate supervised models. 
 They were not used in the rest of this work, and all subsequent steps were applied only to the labeled records. 
-Most also lack clinical examination data (heart murmur, second heart sound, and pulses are missing in 373 rows), 
+Most also lack clinical examination data (heart murmur, second heart sound, and pulses are missing in 373 records), 
 suggesting the visit was not completed or not recorded. 
 Nevertheless, we kept them in a separate file for reference.
 
@@ -641,59 +589,13 @@ For children aged 2 to 20 years, we used the CDC 2000 growth charts~\cite{cdc_gr
 and also the basis of the growth curves adopted by the Portuguese Directorate-General of Health (DGS)~\cite{dgs_growth_curves}. 
 For children under 2 years, we used the WHO Child Growth Standards~\cite{who_growth_standards}, as recommended by the CDC for this age group. 
 
-Percentiles are the most commonly used clinical indicator to assess child and adolescent growth patterns. 
-Percentiles show a person's position by indicating what percentage of the reference population the person equals or exceeds. 
-Percentile curves indicate how a child compares to other children of the same sex and age from the growth chart reference population. 
-A z-score (standard deviation score) is a statistical measure indicating how far a given measure is from the mean (or average). 
-Z-scores have direct relationships with percentiles: every z-score has a corresponding percentile. 
-Since weight and BMI are skewed, the growth charts compute z-scores with the LMS\footnote{The LMS method (Lambda-Mu-Sigma) converts a measurement
-into a z-score by adjusting for skewness across age or another covariate.} method, 
-which corrects for this skewness. 
-At the extremes, however, this method compresses the scale, so very high values receive z-scores that do not look extreme. 
-For this reason, the CDC flags outliers with a modified z-score, 
-which measures the distance from the median in units of half the distance between the median and the value at $z = 2$.
-
-The CDC provides SAS programs~\cite{cdc_sas}~\cite{who_sas} and reference files for both its charts (2 to 20 years) and WHO charts (0 to 2 years) 
-that calculate percentiles and z-scores for a child's sex and age for BMI, weight, height, and head circumference, 
-as well as other measurements not needed for this project. 
-We translated them into Python to follow the official method. 
-These programs also flag biologically implausible values (BIV): 
-A BIV is an extreme measurement in growth chart data that falls outside realistic biological limits 
-and is likely due to a data-entry or measurement error. 
-The limits, defined by the WHO and applied by the CDC to the modified z-score, are shown in Table~\ref{tab:biv_limits}.
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{lrrrr}
-\toprule
- & \multicolumn{2}{c}{\textbf{WHO, 0-2 years}} & \multicolumn{2}{c}{\textbf{CDC, 2-20 years}} \\
- & \multicolumn{2}{c}{(z-score)} & \multicolumn{2}{c}{(modified z-score)} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5}
-\textbf{Measure} & \textbf{Low} & \textbf{High} & \textbf{Low} & \textbf{High} \\
-\midrule
-Weight-for-age    & $< -6$ & $\geq 5$ & $< -5$ & $> 8$ \\
-Height-for-age    & $< -6$ & $\geq 6$ & $< -5$ & $> 4$ \\
-Weight-for-height & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
-BMI-for-age       & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
-\bottomrule
-\end{tabular}
-\caption{Cut-offs used to flag biologically implausible values (BIVs)~\cite{who_sas, cdc_sas}.}
-\label{tab:biv_limits}
-\end{table}
-
-We automatically removed some records when the cause was clearly an error, while flagging others for manual review because 
-depending on clinical context, they may be plausible.
-
-Some records couldn't be scored because age or sex was missing, but we checked them with alternative references 
-(weight-for-length, which does not require age, or both genders) and removed them only if they were implausible. 
-
-With this cleanup, we removed 274 records, leaving a final count of 16288 rows. 
+The method and the cut-offs are explained in Appendix~\ref{app:biv}.
+With this cleanup, we removed 274 records, leaving a final count of 16288 records. 
 In addition, 318 records were flagged: 123 were removed automatically, and 186 were reviewed manually (142 removed, 44 kept); 
 9 of the unscored records were removed. 
 AI aided the manual reviews by summarising the evidence for each case.
 
-The dataset given has a limitation: no gestational age. 
+The dataset given has an important limitation: no gestational age. 
 Because WHO standards assume full-term babies, we carefully analyzed z-scores for very small infants and kept some, 
 assuming the possibility of premature babies.
 
@@ -701,15 +603,14 @@ assuming the possibility of premature babies.
 We then applied a row-level cleanup again to remove rows without information 
 (none of age, sex, weight, height, BMI, systolic and diastolic pressure were filled in), 
 with a contradictory target (same child, same visit date, with a different label), 
-and duplicates that weren't as complete, by keeping the more complete row in that case. 
-This removed 200 records, so the dataset now has 16088 lines. 
+and duplicates that were not as complete, by keeping the more complete row in that case. 
+This removed 200 records, so the dataset now has 16088 records. 
 This was done after the BIV analysis because removing rows earlier would shift row positions, 
 and the manual BIV decisions would point to the wrong children, but also because we cleaned more values due to BIV, leaving some rows emptier.
 
 \subsection{Data Transformation}
-Data transformation refers to converting and optimizing data for various purposes, such as analytics, reporting, or storage. 
-It involves structuring and enriching data to ensure accuracy and relevance.
-\subsubsection{PPA and FC analysis}
+
+\subsubsection{Blood pressure classification}
 Because the original blood pressure category (PPA) was missing or invalid in most records and was computed from uncleaned values, 
 we created a new blood pressure category (bp\_cat) using the pediatric reference tables~\cite{blood_pressure_percentiles}. 
 For each child, we looked up the 90th, 95th, and 99th percentiles of blood pressure for their sex, age, and height percentile. 
@@ -721,7 +622,7 @@ The new category could be computed for 7476 records.
 Most others had no blood pressure recorded (6226), and the rest lacked height, sex, or an age within the table range. 
 Where both the original PPA and the new category exist (6933 records), they agree in 94.8\% of the cases. 
 When they differ, they differ by only one level. 
-Also, 543 records had no usable original PPA (Não Calculado or \#VALUE!) and now have a category.
+Also, 543 records had no usable original PPA (\textit{Não Calculado} or \textit{\#VALUE!}) and now have a category.
 
 \begin{table}[H]
 \centering
@@ -742,8 +643,8 @@ Stage 2 hypertension & 99th percentile or above \\
 
 \subsubsection{New features}
 We also simplified many features into categories. 
-We grouped age into bins: [0,1[ (2591), [1,2[ (961), [2,6[ (4655), [6,12[ (5431), [12,20[ (1802), 
-because these cuts follow the actual growth of a child (infancy, early childhood, school age and adolescence), 
+We grouped age into bins: under 1 year (2591), 1 year (961), 2-5 years (4655), 6-11 years (5431), 12-19 years (1802). 
+These cuts follow the actual growth of a child (infancy, early childhood, school age and adolescence), 
 and coincide with the points where the references change.
 
 The body mass index was also grouped into categories, using the CDC BMI-for-age percentile~\cite{cdc_bmi_for_age}, 
@@ -757,8 +658,8 @@ and it is shown in Table~\ref{tab:bmi_cat}.
 \textbf{Category} & \textbf{Percentile interval} & Number of records \\
 \midrule
 Low weight & below 5th percentile & 581 \\
-Normal & [P5, P85[ & 5455 \\
-Overweight & [P85, P95[ & 1373 \\
+Normal & 5th to below the 85th percentile & 5455 \\
+Overweight & 85th to below the 95th percentile & 1373 \\
 Obesity & 95th percentile or above & 1715 \\
 \bottomrule
 \end{tabular}
@@ -775,41 +676,42 @@ z-score and their cut-offs (Table~\ref{tab:whz_cat}).
 \toprule
 \textbf{Category} & \textbf{Weight-for-length z-score cutoffs} \\
 \midrule
-Severe low weight & < -3 \\
-Low weight & [-3, -2[ \\
-Normal & [-2, 1] \\
-Possibly overweight & ]1,2] \\
-Overweight & ]2,3] \\
-Obesity & > 3 \\
+Severe low weight & under -3 \\
+Low weight & from -3 to -2 \\
+Normal & from -2 to 1 \\
+Possibly overweight & from 1 to 2 \\
+Overweight & from 2 to 3 \\
+Obesity & above 3 \\
 \bottomrule
 \end{tabular}
 \caption{Weight-for-length categories (whz\_cat).}
 \label{tab:whz_cat}
 \end{table}
  
-Once again, WHO assumes the babies are full-term, so we couldn't identify premature babies here. 
+Once again, WHO assumes the babies are full-term, so we could not identify premature babies here. 
 The two categories complement each other by age: 11450 records have one of them, and the rest lack the measurements needed.
 
-To make it easier to compare symptoms with the target, we combined all symptoms in the HDA into a single category (sintomas), 
-turning 8 symptom categories into a binary yes (symptoms)/no (no symptoms) answer. When HDA1 is NÃO REGISTADO, we set it to missing. 
-We also combined motivo2 into 8 groups (motivo2\_grupo), because many have a similar meaning: cardiopatia (congenital or acquired), 
-cirurgia, atividade física, sopro, sintomas (chest pain, palpitations, dyspnoea, cyanosis, tiredness, pulse changes), 
-fatores de risco (hypertension, dyslipidemia, obesity, family history), outro, nenhum. 
-Lastly, convenio was also combined (convenio\_grupo) to decrease the number of values (62). 
-We kept only those with at least 400 records; the rest were coded as OUTRO. 
-DESCONHECIDO becomes missing here. 
+To make it easier to compare symptoms with the target, we combined all symptoms (\texttt{HDA}) into a single category (\texttt{sintomas}), 
+turning 8 symptom categories into a binary yes (symptoms)/no (no symptoms) answer. When the main symptom is \textit{NAO REGISTADO} (not registered), 
+we set it to missing. 
+We also combined the detailed reasons for referral into 8 groups (\texttt{motivo2\_grupo}), because many have a similar meaning: \textit{cardiopatia} (congenital or acquired), 
+\textit{cirurgia}, \textit{atividade física}, \textit{sopro}, \textit{sintomas} (chest pain, palpitations, dyspnoea, cyanosis, tiredness, pulse changes), 
+\textit{fatores de risco} (hypertension, dyslipidemia, obesity, family history), \textit{outro}, \textit{nenhum}. 
+Lastly, the insurance groups were also combined (\texttt{convenio\_grupo}) to decrease the number of values (61). 
+We kept only those with at least 400 records; the rest were coded as \textit{OUTRO}. 
+\textit{DESCONHECIDO} becomes missing here. 
 We did this because many rare categories are hard for models and statistical tests to use.
 
-The last stage of data transformation was adding (normal) z-scores as variables, not just auxiliary values. 
+The last stage of data transformation was adding the four z-scores as variables, not just auxiliary values. 
 This was helpful because height and weight depend strongly on age, and the z-score removes that dependency, 
 so the models can compare children of different ages and sexes directly.
 
-The final dataset, used for analyses and models that follow, keeps 16088 records and 30 columns: 
+The final dataset, used for analyses and models that follow, keeps 16088 records and 30 columns (Table~\ref{tab:final_variables}, Appendix~\ref{app:variables}): 
 the cleaned originals, the target, PPA, the reference used, the four z-scores, the blood pressure category, 
 and the six new variables.
- It also dropped the percentiles, BP thresholds, and dates, and treated placeholders like NÃO CALCULADO, 
- NÃO REGISTADO, and DESCONHECIDO as missing values. 
- We also kept a full CSV file that doesn't drop any columns, just for comparison. 
+ It also dropped the percentiles, BP thresholds, and dates, and treated placeholders like \textit{NAO CALCULADO}, 
+ \textit{NAO REGISTADO}, and \textit{DESCONHECIDO} as missing values. 
+ We also kept a full CSV file that does not drop any columns, just for comparison. 
 
 \subsubsection{Normalization and Standardization}
 Normalization, missing-value imputation, and encoding were applied not to the dataset itself, but within each model's pipeline. 
@@ -823,7 +725,7 @@ Standardization was preferred to min-max normalization ($x' = \frac{x - min(x)}{
 even after cleaning, some variables keep extreme but plausible values, 
 which would compress the remaining values into a narrow interval. 
 In addition, z-scores are already standardized.
-
+\clearpage
 \section{Basic Description}
 \begin{figure}[p]
     \centering
@@ -848,22 +750,22 @@ In addition, z-scores are already standardized.
 \end{figure}
 
 Figure~\ref{fig:final_numerical_cleaned_analysis} shows the distribution of each main numerical variable after cleaning. 
-Age (idade) and height (altura) no longer have any outliers. 
+Age and height no longer have any outliers. 
 The remaining outliers in the other variables are explained by the population rather than by errors. 
-Most BMI (imc) values above the IQR upper fence belong to children classified as obese by the CDC percentiles, 
-and those below the lower fence were assumed to be newborns. 
+Most BMI values above the IQR upper fence belong to children classified as obese by the CDC percentiles, 
+and those below the lower fence are newborns weighing 1.2-3.1~kg. 
 The weight outliers are mostly adolescents aged 12 or older: their normal weight is above the fence 
 because a single IQR is computed for ages 0 to 19, and about half are obese. 
-For heart rate (fc), 80\% of the values above 130 bpm belong to infants under one year, whose normal heart rate is higher. 
-In blood pressure, rounding measurements to multiples of 5 and 10 mmHg makes the IQR very narrow, 
+For heart rate, 80\% of the values above 130~bpm belong to infants under one year, whose normal heart rate is higher. 
+In blood pressure, rounding measurements to multiples of 5 and 10~mmHg makes the IQR very narrow, 
 so common values already fall outside the fence. 
 Because these values are physiologically plausible, we kept them.
 
-Figure~\ref{fig:final_cat_cleaned_analysis} shows that male patients slightly exceed the records (58\%). 
-Pulse (pulsos) and B2 are almost constant, so they carry little information overall. 
-However, this also suggests that the rare categories (amplos, femorais diminuídos; diminuídos, etc.) 
+Figure~\ref{fig:final_cat_cleaned_analysis} shows that 58\% of the patients are male. 
+Pulses and B2 are almost constant, so they carry little information overall. 
+However, this also suggests that the rare categories (\textit{amplos, femorais diminuídos; diminuídos}, etc.) 
 may indicate specific heart conditions, so they still matter for the target. 
-Murmur (sopro) is the most common reason for referral, with 35\% of children having one, so it is a strong predictor. 
+35\% of children have a murmur at examination, almost all systolic. 
 Most children are asymptomatic, and many have no history at all, so the new feature \texttt{sintomas} is useful for summarizing this. 
 
 Figure~\ref{fig:final_cat_new_features_analysis} shows that blood pressure could be classified for only 46.5\% of records 
@@ -872,22 +774,22 @@ Of those, 15\% are pre-hypertensive or hypertensive.
 BMI and weight-for-height categories together cover 11450 children, split by age. 
 Among them, 1715 children above 2 and 97 below 2 are obese. 
 Also, 1373 children aged 2 and older and 252 children aged under 2 are overweight. 
-These categories can't be compared because they use different references. 
-Additionally, most patients are aged 2 to 12 years old, and most don't have or didn't record their insurance group. 
-In convenio, OUTRO is the second largest group because it merged many small insurers.
+These categories cannot be compared because they use different references. 
+Additionally, most patients are aged 2 to 12 years old, and 26.5\% have no insurer recorded. 
+In the insurance variable, \textit{OUTRO} is the second largest group because it merged many small insurers.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{basic_description_final/target_distribution.png}
-    \caption{Target distribution (Normal, Anormal) through the entire pipeline: 
-    Initial $\rightarrow$ After initial cleaning $\rightarrow$ Final.}
+    \caption{Target distribution (NORMAL, ANORMAL) through the entire pipeline: 
+    Raw $\rightarrow$ After cleaning $\rightarrow$ Final.}
     \label{fig:target_distribution}
 \end{figure}
 
-As shown in Figure~\ref{fig:target_distribution}, the final dataset has 9622 normal (59.8\%) and 6466 anormal (40.2\%) records. 
+As shown in Figure~\ref{fig:target_distribution}, the final dataset has 9622 NORMAL (59.8\%) and 6466 ANORMAL (40.2\%) records. 
 This proportion is practically unchanged at every cleaning stage, so the removed records did not favour either class.
 
-Dates were used only to derive age and were not corrected. 
+Dates were used only to derive age and were not corrected further. 
 A small number of inconsistent dates remain (64 records where the visit precedes birth or the implied age exceeds 20 years). 
 For these, age was set to missing rather than guessed, and the dates were excluded from the analysis dataset.
 
@@ -919,13 +821,13 @@ hda\_2   & 96.4 & 25.0 & 8   & 8  \\
 
 Table~\ref{tab:cat_summary} summarises the categorical variables. 
 After cleaning, every value belongs to a fixed set of labels. 
-The largest reduction is in the health insurer (convenio), 
+The largest reduction is in the health insurer (\texttt{convenio}), 
 whose 439 different spellings correspond to 61 insurer companies. 
 The percentage of missing values decreases in most variables, mainly because nearly empty records were removed. 
 Two exceptions need attention: 
-In hda\_2 and motivo\_2, a blank field was recoded as NENHUM when the main field was filled in, 
+In the secondary symptom and the detailed referral reason, a blank field was recoded as \textit{NENHUM} when the main field was filled in, 
 so the lower missing rate reflects this interpretation and not recovered information. 
-In sexo, the missing rate increases because 1417 records labeled “Indeterminado” were set to missing. 
+In gender, the missing rate increases because 1417 records labeled \textit{Indeterminado} were set to missing. 
 We removed the 1168 records without a target value, and the class proportions remain unchanged (Figure~\ref{fig:target_distribution}). 
 
 \begin{table}[H]
@@ -946,7 +848,7 @@ altura (cm)          & 0.0  & 21.5 & 0.0      & 36.0 & 198.0  & 198.0 & 83.9  & 
 imc (kg/m$^2$)       & 26.5 & 23.7 & 0.0      & 8.6  & 848.0  & 43.6  & 17.8  & 17.7  & 12.1  & 3.6  & 668 & 486 \\
 pa\_sistolica (mmHg) & 43.3 & 38.6 & 10       & 60   & 990    & 190   & 101.3 & 101.2 & 15.5  & 11.2 & 45  & 39  \\
 pa\_diastolica (mmHg)& 43.3 & 38.7 & 6        & 23   & 120    & 120   & 62.3  & 62.3  & 8.9   & 8.8  & 286 & 272 \\
-fc (bpm)             & 11.5 & 5.3  & 8        & 43   & 9,288  & 300   & 93.8  & 92.2  & 100.4 & 16.9 & 503 & 473 \\
+fc (bpm)             & 11.5 & 5.3  & 8        & 43   & 9288  & 300   & 93.8  & 92.2  & 100.4 & 16.9 & 503 & 473 \\
 \bottomrule
 \end{tabular}
 }
@@ -956,8 +858,8 @@ fc (bpm)             & 11.5 & 5.3  & 8        & 43   & 9,288  & 300   & 93.8  & 
 
 Table~\ref{tab:num_summary} compares the numerical variables before and after cleaning. 
 The cleaning process removed the impossible values that distorted the raw statistics: negative ages and weights, 
-a maximum BMI of 848 kg/m$^2$, a systolic pressure of 990 mmHg, and a heart rate of 9288 bpm. 
-As a result, the standard deviation of heart rate fell from 100.4 to 16.9 bpm, and that of BMI from 12.1 to 3.6 kg/m$^2$. 
+a maximum BMI of 848~kg/m$^2$, a systolic pressure of 990~mmHg, and a heart rate of 9288~bpm. 
+As a result, the standard deviation of heart rate fell from 100.4 to 16.9~bpm, and that of BMI from 12.1 to 3.6~kg/m$^2$. 
 The medians and quartiles, in contrast, are practically unchanged: the errors were few but extreme,
  so they affected the mean, spread, and skewness rather than the center of the distributions. 
  The percentage of missing weights and heights increases after cleaning because 2609 weights and 4460 heights recorded as 0 
@@ -965,14 +867,13 @@ The medians and quartiles, in contrast, are practically unchanged: the errors we
  The 159 ages defined as zero that remain correspond to visits on the day of birth. 
  The remaining IQR outliers are plausible values, as explained in the discussion of Figure~\ref{fig:final_numerical_cleaned_analysis}.
 
-\newpage
+\clearpage
 \section{Analysis}
-
+Each analysis used all records with the variables it requires, so the sample sizes differ. The explanatory logistic regression 
+uses the 10969 children with all numerical variables recorded (38.9\% ANORMAL, close to the 40.2\% of the full dataset), 
+and the PCA uses the 7014 with blood pressure, mostly older children. The conclusions of these analyses agree with those obtained on the full dataset (mutual information and predictive models),
+ so the difference in samples does not change them. 
 \subsection{Bivariate Analysis}
-
-Bivariate analysis is a statistical method used to examine the relationship between two variables (often labeled X and Y) to see how they connect, correlate, or influence one another. 
- It helps you spot patterns, associations, or trends. 
- Examples are scatter plots, correlation coefficients, linear regression, and box-plots.
 
 \begin{figure}[H]
     \centering
@@ -994,7 +895,7 @@ It uses the ranks of the observations rather than comparing means.}
 and measured their size using AUC. 
 ANORMAL children are younger (AUC = 0.38), which explains their lower weight, height, and BMI. 
 Once each value is compared with children of the same age, 
-these differences become negligible (AUC = 0.46/0.47), 
+these differences become negligible (AUC = 0.46-0.47), 
 as they already were for the z-scores. 
 Heart rate is the only variable with an effect beyond age (AUC = 0.64, 0.56 after age adjustment), 
 and blood pressure shows no difference between classes. 
@@ -1010,14 +911,14 @@ fewer than 30 records are not shown.}
     \label{fig:categorical_vs_target}
 \end{figure}
 
-The relationship between categorical variables and the target was measured with the chi-square test\footnote{
+The relationship between categorical variables and the target was measured with the \textit{Chi-squared test}\footnote{
     The Chi-squared ($\chi^2$) test is a statistical method used to determine whether there is a significant 
     association between two categorical variables or whether observed data fits an expected distribution. 
     In categorical data analysis, the chi-square test compares observed frequencies with expected frequencies 
     under a given hypothesis.} 
-and the bias-corrected Cramér's V\footnote{Cramér's V is an effect size measurement for the chi-square test 
+and the bias-corrected \textit{Cramér's V}\footnote{Cramér's V is an effect size measurement for the chi-square test 
 of independence. 
-It measures how strongly two categorical fields are associated.}. 
+It measures how strongly two categorical variables are associated.}. 
 Where rare categories violated the test's assumptions (more than 20\% of expected counts below 5), 
 the grouped version of the variable was used. 
 The presence of a murmur is by far the strongest association (V=0.85): 96\% of children with a systolic murmur are ANORMAL, 
@@ -1044,24 +945,24 @@ different age groups (e.g.\ \texttt{bmi\_cat} and \texttt{whz\_cat}).}
 
 Figure~\ref{fig:categorical_heatmap} shows the relation between pairs of categorical variables, used to identify redundant predictors. 
 The strongest relationships are structural: growth reference is determined by age, 
-sintomas is a binary summary of hda\_1, 
+\texttt{sintomas} is a binary summary of the main symptom, 
 ppa and bp\_cat are two classifications of the same blood pressure, 
 and the second reason for referral is a subcategory of the first (V=0.74). 
 Only one variable of each pair should therefore be kept for modeling. 
 Apart from these, the relations are weak: the three physical exam findings (pulses, second heart sound, and murmur) 
-are nearly independent of each other (V<=0.13), 
+are nearly independent of each other ($V \leq 0.13$), 
 so each one gives distinct information despite the low relation of the pulses and the second heart sound with the target.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/categorical_heatmap.png}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{bivariate_analysis/spearman_heatmap.png}
     \caption{Spearman's correlation between the numerical variables. Each coefficient is computed on the
 records where both variables are present, so the number of records varies between pairs
 (e.g.\ fewer for blood pressure and for \texttt{whz}, which exists only for young children).}
     \label{fig:spearman_heatmap}
 \end{figure}
 
-Spearman's correlation (Fig~\ref{fig:spearman_heatmap}) was used because the numerical features are skewed and 
+Spearman's correlation (Figure~\ref{fig:spearman_heatmap}) was used because the numerical features are skewed and 
 their relationships are monotonic but not always linear. 
 Age, weight, and height are almost perfectly correlated, since all three increase together during childhood and 
 carry nearly the same information.
@@ -1071,6 +972,10 @@ carry nearly the same information.
  while blood pressure increases with body size, 
  so it is classified by age, sex, and height percentile. 
  BMI-related measures are strongly correlated, so they are redundant. 
+
+Missing values were also compared between classes (Figure~\ref{fig:missing}, Appendix~\ref{app:figures}). Blood pressure is missing more 
+often in ANORMAL children, mainly because it is rarely measured in young children, and records without a 
+symptom history are less often ANORMAL.
 
 \subsection{Multivariate Analysis}
 
@@ -1082,12 +987,12 @@ carry nearly the same information.
 entropy (the maximum information any variable could provide). The black marks show the chance level
 (95th percentile of the mutual information obtained after randomly permuting the target 100 times);
 blue bars are above chance ($p < 0.01$) and grey bars are not. Hatched bars are physical exam findings.
-Missing values of categorical variables are treated as a separate category. The bar for
+Missing values of categorical variables are treated as a separate category. The bar for the murmur 
 \texttt{sopro} (62\%) is cut.}
     \label{fig:mi_ranking}
 \end{figure}
 
-Mutual information (MI) measures how much knowing a variable reduces uncertainty about the target and, 
+\textit{Mutual information} (MI) measures how much knowing a variable reduces uncertainty about the target and, 
 unlike correlation, captures non-linear relationships and applies to both numerical and categorical variables. 
 To decide whether a value was meaningful, 
 we compared each MI with the values obtained after randomly permuting the target (Figure~\ref{fig:mi_ranking}). 
@@ -1105,13 +1010,13 @@ Sex is above chance only because of its missing values.
 exam findings. Variables are chosen one at a time. Each score is the relevance of the variable to the
 target minus its average redundancy with the variables already selected, both measured by symmetric
 uncertainty. The candidates are the variables whose mutual information with the target was above chance
-(Figure~\ref{fig:mi_ranking}). Numerical variables were discretised into quantile bins. The bar for
+(Figure~\ref{fig:mi_ranking}). Numerical variables were discretised into quantile bins. The bar for the murmur 
 \texttt{sopro} (0.62) is cut.}
     \label{fig:mrmr}
 \end{figure}
 
 Because several variables carry overlapping information, 
-we refined the ranking with mRMR, which selects variables relevant to the target 
+we refined the ranking with \textit{mRMR} (minimum redundancy, maximum relevance), which selects variables relevant to the target 
 but not redundant with those already chosen (Figure~\ref{fig:mrmr}). 
 With the physical exam findings, only four variables add new information: 
 the murmur, the second heart sound, the main reason for referral, and heart rate. 
@@ -1148,7 +1053,7 @@ but their rare abnormal values are highly informative.
 \end{tabular}
 \caption{Importance of each variable in the multiple logistic regression, measured by the likelihood-ratio (LR)
 test: the increase in deviance when the variable is removed from the model with all the others
-($\chi^2$). The models use the 10,969 children with all
+($\chi^2$). The models use the 10969 children with all
 numerical variables recorded. Missing values of categorical variables are a separate category.}
 \label{tab:logit_importance}
 \end{table}
@@ -1157,16 +1062,16 @@ To assess the effect of each variable while accounting for the others,
 we fitted two multiple logistic regression models, with and without exam findings 
 (Table~\ref{tab:logit_importance}). 
 This is an explanatory analysis, rather than predictive performance (evaluated in the next section). 
-We measured the importance of each variable using the likelihood-ratio test, 
+We measured the importance of each variable using the \textit{likelihood-ratio test}, 
 which compares the model with and without that variable. 
 With the exam findings, the murmur is by far the most important variable: 
 a systolic murmur multiplies the odds of an abnormal diagnosis by 359 compared with no murmur. 
-The second heart sound, the reason for referral, and heart rate follow the same selection criteria as mRMR.
+The second heart sound, the reason for referral, and heart rate are the same variables selected by mRMR.
 Heart rate remains significant in both models, confirming that its effect is independent of age 
 and of the other variables. 
 Age, on the other hand, is only significant without the exam findings: 
 once the murmur and the other findings are in the model, 
-age adds no information, so its effect in the reason for referral becomes the dominant variable:
+age adds no information. Without exam findings, the reason for referral becomes the dominant variable:
  children referred for a murmur or a known heart condition have about 10 and 7 times higher odds 
  of an abnormal diagnosis than those referred before surgery. 
  The importance of the symptoms comes mainly from their missing values: 
@@ -1181,8 +1086,8 @@ variables (7014 children with all 6 variables recorded). Points are coloured by 
 crosses mark the mean of each group. Arrows show the loading of each variable on the two components.}
     \label{fig:pca}
 \end{figure}
-\newpage
-Principal Component Analysis (PCA) reduces the number of dimensions in large datasets 
+
+\textit{Principal component analysis} (PCA) reduces the number of dimensions 
 to principal components that retain most of the original information. 
 It does this by transforming potentially correlated variables into a smaller set of variables, 
 called principal components.
@@ -1201,8 +1106,8 @@ with nearly identical means, confirming that the numerical variables alone do no
     \centering
     \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{
         multivariate_analysis/cluster_w_exam.png}
-    \caption{Map of a random sample of 4000 children by Gower distance (a metric that measures how different 
-    two records are when your dataset mixes numerical and categorical variables), 
+    \caption{Map of a random sample of 4000 children by \textit{Gower distance} (a metric that measures how different 
+    two records are when the dataset combines numerical and categorical variables), 
     projected onto two dimensions with
 principal coordinates analysis (PCoA). 
 Left: the two clusters found by k-medoids (crosses mark the medoids,
@@ -1214,14 +1119,15 @@ Right: the same map coloured by diagnosis, which was not used to build the clust
 To find groups of similar patients, we clustered the children without using the target. 
 Because the data mixes numerical and categorical variables, 
 we measured dissimilarity with the Gower distance, which compares each variable by type. 
-We built the groups with k-medoids, 
+We built the groups with \textit{k-medoids}, 
 which represents each cluster by a real child (the medoid). 
 We computed the clusters on a random sample of 4000 children, 
-chose the number of clusters using the silhouette coefficient, 
+chose the number of clusters using the silhouette coefficient (0.33)\footnote{Silhouette coefficient is a metric used to evaluate 
+the quality of clustering. It measures the coherence of clusters, with a higher coefficient indicating more coherent clusters.}, 
 and assigned each remaining child to its nearest medoid. 
-Based on the physical exam findings, the best solution has two clusters. 
-Figure~\ref{fig:cluster_map} shows the sample projected onto two dimensions with principal 
-coordinates analysis (PCoA), the equivalent of PCA for a distance matrix. 
+With the physical exam findings, the best solution has two clusters. 
+Figure~\ref{fig:cluster_map} shows the sample projected onto two dimensions with \textit{principal 
+coordinates analysis} (PCoA), the equivalent of PCA for a distance matrix. 
 The two clusters coincide almost exactly with the diagnosis: the first contains 66\% of the children, 
 almost all without a murmur (97\%), of whom only 12\% are ANORMAL; 
 the second contains the remaining 34\%, almost all with a systolic murmur (94\%), 
@@ -1241,14 +1147,20 @@ so they reveal no structure beyond what this variable already shows.
 All models were trained on the same 11 variables, chosen from the previous analysis so each source of information appears only once: 
 age, heart rate, BMI and height z-scores, sex, murmur, second heart sound, pulses, symptoms, grouped reason for referral, 
 and grouped insurer. 
-We excluded blood pressure because it showed no association with the target and was missing in 39\% of records. 
+Blood pressure was excluded because it showed no association with the target and was missing in 39\% of records. 
 We trained each model in two versions, with and without physical exam findings 
 (murmur, second heart sound, and pulses), to assess how much could be predicted before the child was examined. 
-We split the data into a training set (80\%) and a test set (20\%), stratified by the target so both retained 40.2\% ANORMAL records. 
-We tuned each model's hyperparameters, including class weighting, using five-fold stratified cross-validation on the training set 
-to maximize ROC-AUC. We used the test set only once to evaluate the final models. 
+The data were split into a training set (80\%) and a test set (20\%), stratified by the target so both retained 40.2\% ANORMAL records. 
+Each model's hyperparameters were tuned, including class weighting, using five-fold stratified cross-validation on the training set 
+to maximize ROC-AUC. The test set was only used once to evaluate the final models. 
 Imputation, encoding, and standardization were fitted inside each model's pipeline on the training data only. 
-Because the classes are imbalanced, we compared models mainly by ROC-AUC and PR-AUC, along with sensitivity and specificity, 
+Because the classes are imbalanced, we compared models mainly by ROC-AUC and PR-AUC, along with sensitivity\footnote{
+    Sensitivity, also known as recall or the true positive rate, measures the proportion of data points 
+    with positive labels that are correctly classified by the model.
+} and specificity\footnote{
+    Specificity, also known as the true negative rate, measures 
+    the proportion of data points with a negative label that are correctly classified by the model.
+}, 
 rather than accuracy alone, since a model that always predicts NORMAL would reach 59.8\%.
 
 \begin{figure}[H]
@@ -1262,9 +1174,7 @@ class weights); blue nodes are mostly NORMAL and orange nodes mostly ANORMAL. Br
 level are omitted. In each split, the left branch is the one where the condition is true.}
     \label{fig:decision_tree}
 \end{figure}
-A decision tree is a non-parametric supervised learning algorithm used for both classification and regression tasks. 
-It has a hierarchical tree structure consisting of a root node, branches, internal nodes, and leaf nodes. 
-It differs from other models by showing the rules it learned. 
+A decision tree classifies each child through a sequence of binary decisions on the branches. The rules it learns can be read directly.
 Figure~\ref{fig:decision_tree} shows a tuned decision tree with a maximum depth of 12 levels that achieved a test ROC-AUC of 0.944, 
 close to its cross-validation value, indicating that it does not overfit despite the depth. 
 The first split is the murmur: children with a murmur (36\% of the training records) are almost all classified as ANORMAL, 
@@ -1272,9 +1182,9 @@ and subsequent splits in this branch only refine that probability. Among childre
 the second heart sound comes next: an abnormal B2 leads to ANORMAL even though it concerns only 1\% of children, 
 illustrating how a rare category can be so decisive. 
 Children without a murmur and with a normal B2 are mostly NORMAL, but the proportion of ANORMAL rises from about 1 in 10 to 1 in 4 
-when the heart rate exceeds 113 bpm. 
+when the heart rate exceeds 113~bpm. 
 The tree therefore reproduces the ranking obtained in the previous analyses: murmur, second heart sound, and heart rate. 
-Without physical exam findings, its ROC-AUC drops to 0.746.
+Without physical exam findings, its ROC-AUC drops to 0.746 (tree shown in Figure~\ref{fig:decision_tree_no_exam}, Appendix~\ref{app:figures}).
 
 \begin{figure}[H]
     \centering
@@ -1287,14 +1197,13 @@ of the random forest trained without the physical exam findings (test ROC-AUC = 
     \label{fig:feature_importance}
 \end{figure}
 
-Random forest is a commonly used machine learning algorithm that combines the output of multiple decision trees to reach a single result. 
+Random forest combines the output of multiple decision trees to reach a single result, by averaging their predictions. 
 Feature importance in random forests measures how much each feature contributes to the model's prediction accuracy. 
 The random forest (300 trees, max depth 12) achieved a test ROC-AUC of 0.952, only slightly above the single decision tree, 
 suggesting that a more complex model adds little when one variable dominates. 
 Figure~\ref{fig:feature_importance} compares two measures of variable importance. 
-The impurity-based importance (A), computed on the training data, attributes 84\% of the forest's decisions 
-and 94\% of the tree's decisions to the murmur. 
-The permutation importance (B), measured on the test set as the drop in ROC-AUC when a variable is randomly shuffled, 
+The impurity-based importance (A), computed on the training data, gives an importance of 0.84 in the forest and 0.94 in the tree to the murmur. 
+The \textit{permutation importance} (B), measured on the test set as the drop in ROC-AUC when a variable is randomly shuffled, 
 confirms this ranking without the bias of impurity measures towards variables with many values: 
 shuffling the murmur lowers the AUC by 0.37, while heart rate and the second heart sound lower it by about 0.01, 
 and the remaining variables by less. 
@@ -1303,25 +1212,15 @@ since children are often referred precisely because a murmur was heard, followed
 The insurer group also carries information in this model that most likely reflects differences between the populations 
 covered by each insurer rather than a clinical effect.
 
-\begin{table}[h]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrr}
-\toprule
-Predictive Model & Test ROC-AUC & Sensitivity (\%) & Specificity (\%) & Without exam (AUC) \\
-\midrule
-SVM & 0.937 & 85.6 & 96.9 & 0.750 \\
-Logistic Regression & 0.945 & 87.2 & 97.0 & 0.748 \\
-\bottomrule
-\end{tabular}
-}
-\caption{Results of classifiers SVM and Logistic Regression.}
-\label{tab:classifiers}
-\end{table}
-
+A \textit{support vector machine} (SVM) separates two classes by finding an optimal boundary 
+that maximizes the distance between each class (margin) in an N-dimensional space. 
+\textit{Logistic regression} models the probability of an ANORMAL diagnosis as a function of a weighted sum of the variables. 
 The SVM and logistic regression were trained on the same variables and split as the tree-based models, 
 with the numerical variables standardized in the pipeline, since both methods depend on variable scale. 
-For the SVM, cross-validation chose an RBF kernel with strong regularization (C=0.1, $\gamma$=0.1) over a linear kernel. 
+For the SVM, cross-validation chose an RBF kernel\footnote{
+    The Radial Basis Function (RBF) kernel operates by measuring the similarity between data points 
+    based on their Euclidean distance in the input space.
+} with strong regularization (C=0.1, $\gamma$=0.1) over a linear kernel. 
 For logistic regression, we used an L2-regularised model with C=0.1. Both use balanced class weights. 
 The logistic regression achieved a test ROC-AUC of 0.945, matching the decision tree and close to the random forest (0.952), 
 while the SVM reached 0.937. 
@@ -1364,8 +1263,8 @@ in the domain-constrained Bayesian network.}
 \label{tab:bn_queries}
 \end{table}
 
-Bayesian Networks are graphical models that represent cause-and-effect relationships between variables using probabilities. 
-The Bayesian network represented in Figure~\ref{tab:bn_queries} was built on a discrete version of the data: twelve variables plus the target, 
+\textit{Bayesian networks} are graphical models that represent relationships between variables using probabilities. 
+The Bayesian network represented in Figure~\ref{fig:bayesian} was built on a discrete version of the data: twelve variables plus the target, 
 with heart rate grouped into tertiles relative to the median of children of the same age and missing values kept as an explicit category. 
 We learned its structure by hill climbing with the BIC score\footnote{Bayesian Information Criterion (BIC) 
 is a statistical metric used to evaluate the goodness of fit of a model while penalizing for model complexity to avoid overfitting.} 
@@ -1374,13 +1273,15 @@ and neither the diagnosis nor the exam findings can influence the reason for ref
 We reversed edges learned in a forbidden direction. We then estimated the conditional probabilities 
 with a Bayesian estimator and obtained predictions by exact inference. 
 The arrows describe conditional dependencies, not causes. 
-The Markov blanket of the diagnosis (the set of variables that makes it independent of all the others) 
-includes the murmur, the reason for referral, the second heart sound, the pulse, the age-adjusted heart rate, 
+The \textit{Markov blanket} of the diagnosis (the set of variables that makes it independent of all the others) 
+includes the murmur, the reason for referral, the second heart sound, the pulses, the age-adjusted heart rate, 
 and the age group. 
 Sex, insurer, blood pressure, BMI category, and symptoms lie outside it, consistent with the previous analyses. 
 The network reached a test ROC-AUC of 0.946, the same as the other models, and treating missing values as a separate category 
 or marginalizing them gave identical results. 
-Its main advantage is that it can be queried directly. 
+Without the exam findings, the network reached a test ROC-AUC of 0.753, in line with the other models. Its Markov blanket then contains only 
+the reason for referral, the symptoms, the age-adjusted heart rate and the age group: the same four variables that the random forest relies on without the exam findings (Figure~\ref{fig:feature_importance}).
+Its main advantage is that it can be queried directly (Table~\ref{tab:bn_queries}). 
 The probability of an abnormal diagnosis rises from about 40\% with no information to 96\% when a systolic murmur is heard, 
 and falls to 9\% when there is no murmur and the second heart sound is normal. 
 Without a murmur but with a hyperphonetic second heart sound, it rises again to 84\%. 
@@ -1411,21 +1312,49 @@ domain-constrained Bayesian network on the test set. The dashed lines show a ran
     \label{fig:roc}
 \end{figure}
 
+\begin{table}[H]
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{5}{c}{\textbf{With exam findings}} & \textbf{Without} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-7}
+\textbf{Model} & \textbf{CV ROC-AUC} & \textbf{Test ROC-AUC} & \textbf{Test PR-AUC} & \textbf{Sens. (\%)} & \textbf{Spec. (\%)} & \textbf{Test ROC-AUC} \\
+\midrule
+Decision tree        & 0.947 $\pm$ 0.004 & 0.944 & 0.939 & 87.3 & 97.0 & 0.746 \\
+Random forest        & 0.952 $\pm$ 0.006 & 0.952 & 0.949 & 87.4 & 97.0 & 0.768 \\
+SVM (RBF)            & 0.940 $\pm$ 0.005 & 0.937 & 0.932 & 85.6 & 96.9 & 0.750 \\
+Logistic regression  & 0.947 $\pm$ 0.005 & 0.945 & 0.940 & 87.2 & 97.0 & 0.748 \\
+Bayesian network     & --                & 0.946 & 0.937 & 86.9 & 97.2 & 0.753 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Performance of all models. CV ROC-AUC is the mean $\pm$ standard deviation over the five
+cross-validation folds of the training set; the remaining columns are computed on the test set
+(3218 records), with sensitivity and specificity at the default decision threshold. The Bayesian network
+was not tuned by cross-validation.}
+\label{tab:comparison}
+\end{table}
 
-Figure~\ref{fig:roc} compares the models on the test set. 
-The ROC curves show, for every possible decision threshold, the proportion of ANORMAL children correctly identified (sensitivity) against the 
+
+Figure~\ref{fig:roc} and Table~\ref{tab:comparison} compare the models on the test set. 
+The \textit{ROC curves} show, for every possible decision threshold, the proportion of ANORMAL children correctly identified (sensitivity) against the 
 proportion of NORMAL children wrongly flagged (1 - specificity). 
 Its area (ROC-AUC) is the probability that a randomly chosen ANORMAL child receives a higher score than a randomly chosen NORMAL one. 
-The precision-recall curve shows, for each level of sensitivity, the proportion of children classified as ANORMAL who really are. 
+The \textit{precision-recall curve} shows, for each level of sensitivity, the proportion of children classified as ANORMAL who really are. 
 It is more informative when the classes are imbalanced, and its baseline is the prevalence of ANORMAL children (40\%), not 0.5. 
 The three models' curves are nearly overlapping: ROC-AUCs of 0.944 for the decision tree, 0.946 for the Bayesian network, and 0.952 for the random forest, 
-with PR-AUCs between 0.937 and 0.949. 
-All curves rise steeply at first because children with a murmur are identified with almost no false positives, 
+with PR-AUCs between 0.937 and 0.949. All curves rise steeply at first because children with a murmur are identified with almost no false positives, 
 then flatten: beyond about 87\% sensitivity, each additional ANORMAL child detected costs many false positives, 
 since the remaining ones have no murmur and look like normal children.
  This shape reflects the same limitation seen in the error analysis, and it affects every model.
-
-
+Bootstrap confidence intervals (2000 resamples of the test set) show that the random forest is significantly better than the other models (excluding the Bayesian network), 
+but the differences are small: 0.007 to 0.015 in ROC-AUC (e.g., random forest 0.952, 95\% CI 0.944-0.961; logistic regression 0.945, 95\% CI 0.935-0.954).
+At the default threshold, all models detect about 87\% of the ANORMAL children. Choosing the threshold on the training data to reach 95\% sensitivity, 
+the random forest detects 95.1\% of the ANORMAL children in the test set, but its specificity falls from 97\% to 64.4\%: false positives rise from 57 to 685.
+Each additional abnormal child detected therefore costs several false alarms, because the remaining ones have no murmur.
+\clearpage
 \section{Discussion and Main Conclusions}
 The main goal of this work was to rank the variables that best predict cardiac pathologies in children referred to a cardiology clinic. 
 Several methods with different assumptions agree on the same ranking: the chi-square test and Cramér's V, mutual information, mRMR, 
@@ -1437,49 +1366,49 @@ after accounting for age.
 The pulses and second heart sound show that a variable can be weakly associated with the target overall and still be decisive when abnormal values occur. 
 Sex, blood pressure, BMI, and the insurer carry little to no information.
  Age looks important in the bivariate analysis, but most of its effect disappears once the exam findings are considered,
- because younger children are most often referred with a murmur.
+ because younger children are most often referred with a murmur. 
+ The insurer group was kept as a possible proxy for population differences; it adds little and has no clinical interpretation.
 
 All predictive models performed similarly, with test ROC-AUC between 0.937 (SVM) and 0.952 (random forest). 
-A linear logistic regression (0.945) and a single decision tree (0.944) perform as well as the more complex models, 
-and the non-linear SVM brings no improvement. 
-The problem is therefore very simple: one dominant variable, plus small additive effects. 
+A linear logistic regression (0.945) and a single decision tree (0.944) perform almost as well as the random forest: the differences, below 0.01, are statistically significant but too small to matter in practice.
+The problem is therefore simple: one dominant variable, plus small additive effects. 
 For practical use, the interpretable models, namely the decision tree, the logistic regression, and the Bayesian network, are preferable, 
 since they lose almost nothing in performance and make their decisions explicit. 
 The Bayesian network, in particular, can be queried directly and provides probabilities based on a combination of findings.
 
-The model was also trained without physical exam findings, because most diagnoses are directly associated with the clinic's examinations. 
-Without them, the ROC-AUC drops to about 0.75: the reason for referral becomes the main predictor, followed by heart rate, symptoms, and age. 
+The models were also trained without physical exam findings, because most diagnoses are directly associated with the clinic's examinations. 
+Without them, the ROC-AUC drops to about 0.75 for every model, including the Bayesian network: the reason for referral becomes the main predictor, followed by heart rate, symptoms, and age. 
 Information available before examination allows a moderate, but not sufficient, discrimination.
 
 The error analysis shows the main limitation shared by all models. 
 Every false negative is a child without a murmur, and only 15\% of the ANORMAL children without a murmur were detected. 
 These children are indistinguishable from normal children in every recorded variable, as the cluster analysis suggested, 
 so the absence of a murmur cannot be used to rule out disease. 
-Most false positives, on the other hand, are children with a systolic murmur and a normal diagnosis. 
-Sensitivity also decreases with age, from 93\% in infants to 78\% in adolescents.
 
 The work has further limitations. 
 Blood pressure was missing in 39\% of records, mostly in infants, and gestational age was unavailable, limiting assessment of very small infants. 
 The diagnosis is binary, with no information on the type of heart disease, and the data come from a single hospital, 
 recorded mostly between 2003 and 2010, which limits how far the results generalize. 
-Part of the manual review of implausible growth values was assisted by AI, due to the number of rows to be assessed. 
-Finally, we did not train any Bayesian network without the exam findings.
+The original identifier is unique per record, so repeated visits of the same child could not be identified and the data were split by record.
+Using birth date and sex as a proxy for the patient, 56\% of the test records may belong to a child also present in the training set. 
+On the remaining records, the ROC-AUC of every model was similar or slightly higher (0.959 for the random forest), so repeated patients do not appear to 
+inflate the reported performance.
 
-Future work could use the best model to predict the 395 unlabelled records, 
-adjust the decision threshold to favor sensitivity, and calibrate the predicted probabilities. 
+Future work could use the best model to predict the 395 unlabelled records and calibrate the predicted probabilities. 
 
 In conclusion, after extensive cleaning of a noisy clinical dataset, all analyses point to one answer: the physical examination 
 is what separates healthy from sick hearts in this population, especially the murmur. 
 Routine first-visit measurements add little beyond that, and the children whose disease leaves no trace on examination 
 remain the main challenge. 
 \nocite{guinness_teen_height,auc_google}
+\clearpage
 \section{Bibliography}
 \printbibliography[notcategory=Other References, heading=subbibliography, title={References}]
 \printbibliography[category=Other References, heading=subbibliography, title={Other references}]
-
-\section{Appendix}
-
-\begin{table}[h]
+\clearpage
+\appendix
+\section{Variable names and final dataset}\label{app:variables}
+\begin{table}[H]
 \centering
 \begin{tabular}{lr}
 \toprule
@@ -1494,7 +1423,7 @@ PA DIASTOLICA & pa\_diastolica  \\
 FC & fc \\
 ID & id \\
 Atendimento & atendimento \\
-DN & dia\_nascimento \\
+DN & data\_nascimento \\
 Convenio & convenio \\
 PULSOS & pulsos \\
 PPA & ppa \\
@@ -1512,6 +1441,182 @@ MOTIVO2 & motivo\_2 \\
 \label{tab:snake_case}
 \end{table}
 
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{llXl}
+\toprule
+\textbf{Variable} & \textbf{Scale} & \textbf{Description} & \textbf{Origin} \\
+\midrule
+\multicolumn{4}{l}{\textit{Target}} \\
+\texttt{normal\_x\_anormal} & Binary (asymmetric) & Presence of cardiac pathology & Original, cleaned \\
+\midrule
+\multicolumn{4}{l}{\textit{Numerical}} \\
+\texttt{idade}          & Ratio-scaled & Age (years), recalculated from the dates & Original, cleaned \\
+\texttt{peso}           & Ratio-scaled & Weight (kg) & Original, cleaned \\
+\texttt{altura}         & Ratio-scaled & Height (cm) & Original, cleaned \\
+\texttt{imc}            & Ratio-scaled & Body mass index (kg/m$^2$), recalculated & Original, cleaned \\
+\texttt{fc}             & Ratio-scaled & Heart rate (bpm) & Original, cleaned \\
+\texttt{pa\_sistolica}  & Ratio-scaled & Systolic blood pressure (mmHg) & Original, cleaned \\
+\texttt{pa\_diastolica} & Ratio-scaled & Diastolic blood pressure (mmHg) & Original, cleaned \\
+\texttt{haz}            & Interval-scaled & Height-for-age z-score & Derived (BIV step) \\
+\texttt{waz}            & Interval-scaled & Weight-for-age z-score & Derived (BIV step) \\
+\texttt{bmiz}           & Interval-scaled & BMI-for-age z-score & Derived (BIV step) \\
+\texttt{whz}            & Interval-scaled & Weight-for-length z-score & Derived (BIV step) \\
+\midrule
+\multicolumn{4}{l}{\textit{Categorical}} \\
+\texttt{sexo}           & Binary (symmetric) & Gender & Original, cleaned \\
+\texttt{pulsos}         & Nominal & Pulses & Original, cleaned \\
+\texttt{b2}             & Nominal & Second heart sound & Original, cleaned \\
+\texttt{sopro}          & Nominal & Murmur type & Original, cleaned \\
+\texttt{hda\_1}         & Nominal & Primary symptom & Original, cleaned \\
+\texttt{hda\_2}         & Nominal & Secondary symptom & Original, cleaned \\
+\texttt{motivo\_1}      & Nominal & Main reason for referral & Original, cleaned \\
+\texttt{motivo\_2}      & Nominal & Detailed reason for referral & Original, cleaned \\
+\texttt{convenio}       & Nominal & Health insurer & Original, cleaned \\
+\texttt{ppa}            & Ordinal & Original blood pressure classification & Original, cleaned \\
+\texttt{growth\_ref}    & Binary & Growth reference used (WHO or CDC) & Derived (BIV step) \\
+\texttt{bp\_cat}        & Ordinal & Blood pressure category from the reference tables & Derived \\
+\texttt{age\_group}     & Ordinal & Age group & Derived \\
+\texttt{bmi\_cat}       & Ordinal & BMI category, children aged 2 or older & Derived \\
+\texttt{whz\_cat}       & Ordinal & Weight-for-length category, children under 2 & Derived \\
+\texttt{sintomas}       & Binary & Symptomatic or asymptomatic & Derived from \texttt{hda\_1} \\
+\texttt{motivo2\_grupo} & Nominal & Detailed reason for referral, grouped & Derived from \texttt{motivo\_2} \\
+\texttt{convenio\_grupo}& Nominal & Health insurer, grouped & Derived from \texttt{convenio} \\
+\bottomrule
+\end{tabularx}
+\caption{Variables of the final dataset (16088 records, 30 variables).}
+\label{tab:final_variables}
+\end{table}
+
+A second file keeps all intermediate columns (percentiles, BIV flags, blood pressure thresholds and dates) and it is included with the code.
+\section{Justification of the plausibility limits}\label{app:limits}
+
+According to \textit{Laplace's law}~\cite{guyton2016}, wall stress in a blood vessel increases with the pressure inside it:
+$$T = r \cdot P,$$
+\begin{itemize}
+    \item $T$ is the wall tension, i.e. the force per unit length that stretches the vessel wall;
+    \item $P$ is the pressure inside the vessel, the load the heart is working against;
+    \item $r$ is the internal radius of the vessel.
+\end{itemize}
+So pressures far above the physiological range cannot be sustained without damaging the vessels. 
+
+Automatic monitors measure cuff pressures up to about 300~mmHg, and patient monitors measure diastolic pressures from 10~mmHg~\cite{philips_monitor}. 
+A value outside these ranges could not have been obtained with a standard device. 
+
+A Paediatric Early Warning Score (PEWS) tool assigns its highest alert level to heart rates above 180-190~bpm 
+in children under 2 years and above 150~bpm in older children~\cite{pews_elht}. 
+These values indicate a critically ill child, not impossible scores, 
+so the limits were set well beyond them: 320~bpm in infants and 300~bpm in older children. 
+These limits exceed rates reported even in severe arrhythmias, such as supraventricular tachycardia in infants, 
+which typically reaches 250-300~bpm~\cite{rch_svt}, 
+and match the range pediatric patient monitors can measure~\cite{philips_monitor}. 
+
+\section{Consistency rules between variables}\label{app:consistency}
+
+After applying the plausibility limits on Table~\ref{tab:limits_bp_hr}, 
+we checked the relation between systolic and diastolic pressure through the \textit{pulse pressure} (PP), 
+the difference between the two:
+$$ PP = SBP - DBP $$
+
+By definition, systolic pressure is the highest and diastolic pressure is the lowest in each cardiac cycle, 
+so $PP > 0$. 
+Since 99\% of the blood pressure values were recorded in 5~mmHg increments, 
+a common rounding habit in clinical practice, 
+any positive difference between them is at least 5~mmHg. We therefore required that $DBP \leq SBP - 5$. 
+
+We also set an upper threshold of 160~mmHg ($SBP - DBP \leq 160$) as a wide safety margin. 
+This is well above the value at which a pulse pressure is considered abnormally wide (100~mmHg) 
+and above any combination allowed by the pediatric reference tables. 
+Even combining the highest 99th percentile of systolic pressure (147~mmHg) 
+with the lowest median diastolic pressure (34~mmHg) gives a PP of 113~mmHg. 
+In practice, this rule removed no records, since the largest pulse pressure in the data was 130~mmHg. 
+
+We also checked heart rate and systolic pressure together using the \textit{shock index}, $SI = \frac{FC}{SBP}$, 
+a ratio used to assess hemodynamic instability\footnote{Hemodynamic instability is an insufficient 
+blood flow in the body, being a potential symptom of several conditions, 
+such as low blood pressure or heart disease}. 
+Its normal range is about 0.5-0.7, and, in children, values above 0.9-1.22, depending on age, 
+already indicate shock. 
+We set a much wider interval, $0.15 \leq SI \leq 5$, to remove only combinations that cannot correspond 
+to a child attending an outpatient visit. 
+When a record failed this check, we set heart rate and blood pressure to null. 
+In practice, the index ranged from 0.13 to 2.13, and the rule removed a single record: 
+a heart rate of 16~bpm together with a normal systolic pressure of 120~mmHg in an 8-year-old child. 
+This value was within the individual heart rate limit but is incompatible with a normal blood pressure, 
+which illustrates why variables must also be checked in combination. 
+We did not use the age-adjusted shock index thresholds 
+(SIPA\footnote{SIPA (Shock Index, Pediatric Age-Adjusted) is a ratio of heart rate to systolic blood pressure
+tailored to children's normal age-based vital signs. It shares the same shock index formula, but the results
+interpretation varies with age, since it is adjusted for children, who have much higher
+baseline heart rates and lower blood pressures.}) for cleaning, 
+since they identify children in shock rather than measurement errors. 
+In our data, 439 of the 9123 children aged 1 to 17 (4.8\%) exceeded the threshold for their age, 
+and removing them would discard exactly the abnormal cases the models need to learn from.
+
+\section{Growth references and biologically implausible values}\label{app:biv}
+
+\textit{Percentiles} are the most commonly used clinical indicator to assess child and adolescent growth patterns. 
+Percentiles show a person's position by indicating what percentage of the reference population the person equals or exceeds. 
+Percentile curves indicate how a child compares to other children of the same sex and age from the growth chart reference population. 
+A \textit{z-score} (standard deviation score) is a statistical measure indicating how far a given measure is from the mean (or average). 
+Z-scores have direct relationships with percentiles: every z-score has a corresponding percentile. 
+Since weight and BMI are skewed, the growth charts compute z-scores with the LMS\footnote{The LMS method (Lambda-Mu-Sigma) converts a measurement
+into a z-score by adjusting for skewness across age or another covariate.} method, 
+which corrects for this skewness. 
+At the extremes, however, this method compresses the scale, so very high values receive z-scores that do not look extreme. 
+For this reason, the CDC flags outliers with a \textit{modified z-score}, 
+which measures the distance from the median in units of half the distance between the median and the value at $z = 2$.
+
+The CDC provides SAS programs~\cite{cdc_sas,who_sas} and reference files for both its charts (2 to 20 years) and WHO charts (0 to 2 years) 
+that calculate percentiles and z-scores for a child's sex and age for BMI, weight, height, and head circumference, 
+as well as other measurements not needed for this project. 
+We translated them into Python to follow the official method. 
+These programs also flag \textit{biologically implausible values} (BIV): 
+A \textit{BIV} is an extreme measurement in growth chart data that falls outside realistic biological limits 
+and is likely due to a data-entry or measurement error. 
+The limits, defined by the WHO and applied by the CDC to the modified z-score, are shown in Table~\ref{tab:biv_limits}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{\textbf{WHO, 0-2 years}} & \multicolumn{2}{c}{\textbf{CDC, 2-20 years}} \\
+ & \multicolumn{2}{c}{(z-score)} & \multicolumn{2}{c}{(modified z-score)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Measure} & \textbf{Low} & \textbf{High} & \textbf{Low} & \textbf{High} \\
+\midrule
+Weight-for-age    & $< -6$ & $\geq 5$ & $< -5$ & $> 8$ \\
+Height-for-age    & $< -6$ & $\geq 6$ & $< -5$ & $> 4$ \\
+Weight-for-height & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
+BMI-for-age       & $< -5$ & $> 5$    & $< -4$ & $> 8$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut-offs used to flag biologically implausible values (BIVs)~\cite{who_sas, cdc_sas}.}
+\label{tab:biv_limits}
+\end{table}
+
+We automatically removed some records when the cause was clearly an error, while flagging others for manual review because, 
+depending on clinical context, they may be plausible.
+
+Some records could not be scored because age or sex was missing, but we checked them with alternative references 
+(weight-for-length, which does not require age, or both genders) and removed them only if they were implausible. 
+
+\section{Additional figures}\label{app:figures}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{appendix/missingness_vs_target.png}
+    \caption{Missing values compared between classes.}
+    \label{fig:missing}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{appendix/decision_tree_top_rules_no_exam.png}
+    \caption{Decision tree without the exam findings.}
+    \label{fig:decision_tree_no_exam}
+\end{figure}
 \end{document}
 
 

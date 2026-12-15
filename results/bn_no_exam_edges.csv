@@ -1,0 +1,11 @@
+dag_type,source,target
+constrained_no_exam,age_group,bmi_cat
+constrained_no_exam,age_group,bp_cat
+constrained_no_exam,age_group,fc_adj_cat
+constrained_no_exam,age_group,motivo_1
+constrained_no_exam,bp_cat,bmi_cat
+constrained_no_exam,motivo2_grupo,normal_x_anormal
+constrained_no_exam,motivo_1,motivo2_grupo
+constrained_no_exam,normal_x_anormal,fc_adj_cat
+constrained_no_exam,sintomas,motivo2_grupo
+constrained_no_exam,sintomas,normal_x_anormal
