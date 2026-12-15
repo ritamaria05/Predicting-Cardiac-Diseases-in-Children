@@ -193,3 +193,8 @@ os.makedirs(FIG_DIR, exist_ok=True)
 fig_path = os.path.join(FIG_DIR, "target_distribution.png")
 plt.savefig(fig_path, dpi=200, bbox_inches="tight")
 plt.close()
+
+os.makedirs(os.path.join(ROOT, "results", "data_description"), exist_ok=True)
+table.to_csv(os.path.join(ROOT, "results", "data_description", "categorical_summary.csv"))
+balance.to_csv(os.path.join(ROOT, "results", "data_description", "target_balance.csv"))
+print(f"\nSaved: results/data_description/categorical_summary.csv, results/data_description/target_balance.csv, {fig_path}")

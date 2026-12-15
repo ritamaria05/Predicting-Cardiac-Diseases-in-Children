@@ -253,7 +253,7 @@ def main():
     pd.set_option("display.width", 260)
     pd.set_option("display.max_columns", 20)
     print("\n")
-    print("Unified Held-Out Test Comparison (Decision Tree vs. Random Forest vs. Bayesian Network)")
+    print("unified held-out test comparison (Decision Tree vs. Random Forest vs. Bayesian Network)")
     print(all_df.to_string(index=False))
 
     # Clinical "what-if" inference queries

@@ -1,5 +1,5 @@
 '''
-Data Preparation & Leak-Free Discretization:
+Prepares the data for the Bayesian network: discretizes the variables using the training set only.
 1. Load data/UCMF_train.csv and data/UCMF_test.csv (preserving the exact DT/RF split).
 2. Discretize age-adjusted heart rate (fc_adj_cat) into peer tertiles ('baixa', 'normal', 'alta')
    using median and quantile thresholds fitted strictly on the training set.
