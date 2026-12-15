@@ -46,5 +46,3 @@ age_group    n  abnormal_rate_%  dt_roc_auc  rf_roc_auc  rf_accuracy  rf_sensiti
      2-<6  934             40.6      0.9469      0.9552       0.9379          0.8839          0.9748
     6-<12 1085             34.7      0.9313      0.9424       0.9217          0.8431          0.9633
    12-<20  371             29.6      0.9279      0.9279       0.9164          0.7818          0.9732
-
-Saved: /Users/ritamoreira/Desktop/MCC/1S/Fundamentos_CD/assignment/project/results/modeling/rf_age_subgroup_metrics.csv
