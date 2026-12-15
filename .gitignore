@@ -226,3 +226,4 @@ __marimo__/
 # result tables are kept (now organized in sub-folders)
 !results/**/*.csv
 .DS_Store
+results/modeling/models/
