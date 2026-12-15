@@ -8,7 +8,7 @@ Python port of the two SAS programs used to compute growth z-scores, percentiles
   * cdc-source-code.sas  + CDCref_d.sas7bdat  -> CDC 2000 Growth Charts (+2022 extended BMI),
                                                  2 to <20 years
 
-`add_growth_scores()` computes age in days, decides per child which reference to use, runs the
+'add_growth_scores()' computes age in days, decides per child which reference to use, runs the
 right calculation and returns the original table plus new columns.  Original columns are never
 modified.
 
@@ -17,7 +17,7 @@ Which reference is used
     age_days (rounded) <  731                      -> WHO   (same rule as who-source-code.sas)
     age_days >= 731 and age < 240 months           -> CDC   (CDC code only scores >= 24 months)
     anything else (no dates, negative age, >=20 y, sex missing/indeterminate) -> not scored,
-    with the reason written to `growth_status`.
+    with the reason written to 'growth_status'.
 
     731 days = 24.02 months, so there is no gap and no overlap between the two references.
 
@@ -95,7 +95,7 @@ def _sd_value(M, L, S, k):
 
 
 def _lms_z(x, L, M, S, small):
-    """z = ((x/M)^L - 1) / (L*S); log form when |L| < `small`.
+    """z = ((x/M)^L - 1) / (L*S); log form when |L| < 'small'.
     WHO program uses the power form always (small ~ 0), CDC program switches below 0.01."""
     x, L, M, S = _arr(x), _arr(L), _arr(M), _arr(S)
     with np.errstate(all="ignore"):
@@ -278,7 +278,7 @@ def _to_date(s: pd.Series, fmt: str) -> pd.Series:
     """Parse a messy date column.
     * real datetimes are kept;
     * numbers are treated as Excel serial dates (what Excel stores when a cell is date-formatted);
-    * text must match `fmt` exactly - anything else (typos such as '25/06/996') becomes NaT
+    * text must match 'fmt' exactly - anything else (typos such as '25/06/996') becomes NaT
       instead of being guessed, and is reported as growth_status = 'no_age'."""
     if pd.api.types.is_datetime64_any_dtype(s):
         return s

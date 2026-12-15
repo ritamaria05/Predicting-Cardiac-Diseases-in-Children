@@ -28,7 +28,7 @@ TARGET = "normal_x_anormal"
 
 
 def finalize_rows(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return (kept, removed).  `removed` has a `motivo_remocao` column; the index of df is kept."""
+    """Return (kept, removed).  'removed' has a 'motivo_remocao' column; the index of df is kept."""
     reason = pd.Series("", index=df.index, dtype="object")
 
     reason[df[[c for c in CORE if c in df]].isna().all(axis=1)] = "sem_informacao"

@@ -8,12 +8,12 @@ Rule (thresholds come straight from the table: P90, P95, P99 for age, sex and he
     HAS-1             P95 <= BP < P99
     HAS-2             BP >= P99
 applied to systolic (PAS) and diastolic (PAD) separately; the overall category is the higher of the
-two, and the label names the component that drives it (PAS on ties, as in the stored `ppa`).
+two, and the label names the component that drives it (PAS on ties, as in the stored 'ppa').
 
 Choices (all tested against the stored ppa, see compare_with_ppa):
     age     rounded to the nearest year, must be 1 to <18 (the table covers 1-17)
     height  the BP thresholds are linearly interpolated between the 5/10/25/50/75/90/95th height
-            percentile columns (clamped at 5th and 95th); percentile = `hapct` from growth_scores
+            percentile columns (clamped at 5th and 95th); percentile = 'hapct' from growth_scores
     not used: the 120/80 mmHg rule for adolescents and the 'P99 + 5 mmHg' limit for stage 2 are not in
             the table, and using them agrees less with the stored ppa.
 """

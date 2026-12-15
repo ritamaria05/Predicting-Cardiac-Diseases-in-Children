@@ -114,11 +114,11 @@ if DATA_PATH.exists():
     assert res.loc[~scored, "growth_ref"].isna().all()
     print("ok   every scored row has a reference; unscored rows have none")
 
-    # age computed from the dates agrees with the file's own `idade` column
+    # age computed from the dates agrees with the file's own 'idade' column
     both = res["age_years"].notna() & res["idade"].notna()
     diff = (res.loc[both, "age_years"] - res.loc[both, "idade"]).abs().max()
     assert diff < 0.02, diff
-    print(f"ok   age from dates matches `idade` (max diff {diff:.3f} years)")
+    print(f"ok   age from dates matches 'idade' (max diff {diff:.3f} years)")
 
     # no lookup failures: input present -> score present
     for ref, need, col in (("WHO", "altura", "haz"), ("WHO", "peso", "waz"),

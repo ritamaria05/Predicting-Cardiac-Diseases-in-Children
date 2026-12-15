@@ -29,7 +29,7 @@ New columns
 Rules, applied in this order (a row gets the FIRST rule it matches)
 -------------------------------------------------------------------
     1. age_suspect      the file's own idade_suspeita flag is True
-    2. age_vs_size      scored with WHO (age < 2 years) but height >= `tall_cm`:
+    2. age_vs_size      scored with WHO (age < 2 years) but height >= 'tall_cm':
                         a baby cannot be that tall, so the age (dates) is wrong
     3. contradictory    one measure flagged implausibly LOW and another implausibly HIGH
                         for the same child: a swapped or mistyped value
@@ -48,7 +48,7 @@ import pandas as pd
 def add_biv_decision(df: pd.DataFrame, *, suspect_col: str = "idade_suspeita",
                      height_col: str = "altura", tall_cm: float = 100.0,
                      remove_review: bool = False) -> pd.DataFrame:
-    """Add biv_any, biv_reason, biv_action, biv_removed.  `remove_review=True` also removes the
+    """Add biv_any, biv_reason, biv_action, biv_removed.  'remove_review=True' also removes the
     'review' rows (use it for a sensitivity analysis, not as the default)."""
     out = df.copy()
     low = out["biv_low"].eq(1)
@@ -130,7 +130,7 @@ def export_review(df: pd.DataFrame, path: str, cols: list[str] | None = None) ->
 
     Columns: row_id | decision (you fill: remove / keep) | note (your reason, optional) |
     why_flagged | measures, z-scores, percentiles and clinical context.
-    Only `row_id` and `decision` are read back by apply_manual_decisions()."""
+    Only 'row_id' and 'decision' are read back by apply_manual_decisions()."""
     cols = [c for c in (cols or REVIEW_COLS) if c in df]
     sub = df.loc[df["biv_action"] == "review"]
     r = sub[cols].round(2)
@@ -148,7 +148,7 @@ VALID_DECISIONS = {"remove", "keep", "blank_height", "blank_weight", ""}
 
 
 def _read_decisions(path: str) -> pd.DataFrame:
-    """Read the reviewed CSV: normalise `decision` (case/space-insensitive) and warn about typos."""
+    """Read the reviewed CSV: normalise 'decision' (case/space-insensitive) and warn about typos."""
     d = pd.read_csv(path)
     d["decision"] = d["decision"].fillna("").astype(str).str.strip().str.lower()
     bad = d[~d["decision"].isin(VALID_DECISIONS)]
@@ -159,11 +159,11 @@ def _read_decisions(path: str) -> pd.DataFrame:
 
 def blank_manual_values(df: pd.DataFrame, path: str, *, height_col: str = "altura",
                         weight_col: str = "peso") -> pd.DataFrame:
-    """Step 1 (BEFORE add_growth_scores): rows marked `blank_height` / `blank_weight` keep every
+    """Step 1 (BEFORE add_growth_scores): rows marked 'blank_height' / 'blank_weight' keep every
     other value, but the impossible measure is set to NaN.  Because z-scores, percentiles, BMI
     and BIV flags are recomputed afterwards, the row is scored from what is left.
-    Adds `blanked_value` ('', 'height', 'weight') so the change is auditable.  `row_id` is the
-    index of `df`, so pass the dataframe exactly as read from the CSV (default RangeIndex)."""
+    Adds 'blanked_value' ('', 'height', 'weight') so the change is auditable.  'row_id' is the
+    index of 'df', so pass the dataframe exactly as read from the CSV (default RangeIndex)."""
     d = _read_decisions(path)
     out = df.copy()
     out["blanked_value"] = ""
@@ -172,7 +172,7 @@ def blank_manual_values(df: pd.DataFrame, path: str, *, height_col: str = "altur
         ids = [i for i in ids if i in out.index]
         out.loc[ids, col] = np.nan
         out.loc[ids, "blanked_value"] = label
-        # an `imc` column already in the file would still carry the impossible value
+        # an 'imc' column already in the file would still carry the impossible value
         if "imc" in out and ids:
             out.loc[ids, "imc"] = np.nan
         print(f"{len(ids)} rows: {label} blanked")
@@ -192,7 +192,7 @@ def apply_manual_decisions(df: pd.DataFrame, path: str) -> pd.DataFrame:
     return out
 
 
-# --------------------------------------------------------------------------- rows that cannot be scored
+# rows that cannot be scored
 AGELESS = ["no_age", "negative_age", "age_20y_or_more"]
 PRETERM_MONTHS = 4          # below this age a very small baby is plausibly premature: not removed
 
