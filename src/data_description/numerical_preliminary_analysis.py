@@ -18,7 +18,7 @@ units = {
     "idade": "years",
     "peso": "kg",
     "altura": "cm",
-    "imc": "kg/m²",
+    "imc": "kg/m^2",
     "pa_sistolica": "mmHg",
     "pa_diastolica": "mmHg",
     "fc": "bpm",
@@ -75,7 +75,7 @@ for i, col in enumerate(num_cols):
     ax_hist.axvline(s.max(), color="#7570b3", linestyle=":", linewidth=1.2, label=f"Max: {s.max():.1f}")
 
     ax_hist.set_title(
-        f"{title_name} ({units[col]}) — {label} (n={len(s):,})",
+        f"{title_name} ({units[col]}) - {label} (n={len(s):,})",
         fontsize=10.5,
         fontweight="bold",
         loc="left",

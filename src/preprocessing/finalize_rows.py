@@ -3,11 +3,7 @@ Last row-level clean-up, AFTER the BIV step.  Reads data/UCMF_clean.csv, writes
     data/UCMF_final.csv          the rows that stay
     data/UCMF_final_removed.csv  the rows that left, with the reason and their line in UCMF_clean.csv
 
-Why here and not in clean_data.py: data/biv_decisions.csv refers to row positions in UCMF_labelled.csv.
-Removing rows earlier would shift those positions and the manual BIV decisions would point at the wrong children.
-
-Rules (a row gets the first one that applies)
----------------------------------------------
+Reasons for removal:
 1. sem_informacao          none of idade, sexo, peso, altura, imc, PAS, PAD is filled.  Such rows only carry heart
                            rate / murmur / label: no age to adjust for, and they repeat in a few identical patterns.
 2. alvo_contraditorio      rows with the same birth date, visit date, sex, height and weight (the same child, same

@@ -22,7 +22,7 @@ RANGES = {
     "idade": (0, 19.99),            # years (project definition)
     "peso": (1, 150),            # kg
     "altura": (30, 200),         # cm
-    "imc": (8, 50),              # kg/m²
+    "imc": (8, 50),              # kg/m^2
     "pa_sistolica": (50, 200),   # mmHg
     "pa_diastolica": (20, 130),  # mmHg
     "fc": (40, 220),             # bpm

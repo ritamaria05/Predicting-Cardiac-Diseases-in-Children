@@ -50,7 +50,7 @@ def draw(ax, df, col):
 
     res = test_against_target(df, col)
     note = f" | {dropped} small categories not shown" if dropped else ""
-    ax.set_title(f"{col} — V={res['cramers_v_corrected']:.2f} ({res['strength']}){note}",
+    ax.set_title(f"{col} - V={res['cramers_v_corrected']:.2f} ({res['strength']}){note}",
                  fontsize=10.5, fontweight="bold", loc="left")
     ax.set_xlim(0, 118)
     ax.set_xlabel(f"% of rows (dashed line: overall {POSITIVE} rate {overall:.1f}%)", fontsize=8.5)

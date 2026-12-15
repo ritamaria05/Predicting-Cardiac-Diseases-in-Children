@@ -92,7 +92,7 @@ def audit_bmi_calculation(data: pd.DataFrame) -> None:
     valid = weight.gt(0) & height.gt(0) & bmi.gt(0) & np.isfinite(bmi)
     calculated_bmi = weight[valid] / ((height[valid] / 100) ** 2)
     differences = (bmi[valid] - calculated_bmi).abs().gt(0.5).sum()
-    print(f"\nDifferences > 0.5 kg/m²: {differences}")
+    print(f"\nDifferences > 0.5 kg/m^2: {differences}")
 
 
 def audit_unit_scale_candidates(data: pd.DataFrame) -> None:

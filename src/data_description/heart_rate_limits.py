@@ -42,7 +42,7 @@ ax.hist([d.loc[~outside, "fc"], d.loc[outside, "fc"]], bins=bins, stacked=True,
         color=[BLUE, ORANGE], edgecolor="white", linewidth=0.4,
         label=["Within the limits for the age",
                f"Outside the limits for the age (n={outside.sum()})"])
-ax.axvspan(250, 300, color="grey", alpha=0.2, label="Infant SVT, typical range (250–300)")
+ax.axvspan(250, 300, color="grey", alpha=0.2, label="Infant SVT, typical range (250-300)")
 ax.axvline(190, color="grey", ls="--", lw=1.2, label="PEWS highest alert, under 2 years (>190)")
 ax.axvline(20, color="#c0392b", ls="-.", lw=1.2, label="Lower limits (20 under 7 years; 15 from 7 years)")
 ax.axvline(15, color="#c0392b", ls="-.", lw=1.2)

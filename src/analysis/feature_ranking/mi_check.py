@@ -11,7 +11,7 @@ from correlations import remove_effect
 from mutual_info_perm import mi_permutation_test
 
 df = pd.read_csv("data/UCMF_analysis.csv")
-# FC "vs. pares da mesma idade" (o mesmo resíduo das correlações)
+# FC vs. pares da mesma idade
 d = df[["fc", "idade"]].dropna()
 df.loc[d.index, "fc_adj_idade"] = remove_effect(d, "fc", "idade")
 

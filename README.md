@@ -32,10 +32,10 @@ The written report explains the reasoning and results. This repository holds the
 ```bash
 pip install -r requirements.txt
 
-# put the hospital's Excel file here (it is not in the repository):
+# put the hospital's Excel file here (if it is not in the folder):
 #   data/raw/UCMF(5).xls
 
-python run_all.py              # runs everything, in order (about 30 minutes)
+python run_all.py              # runs everything, in order
 python run_all.py --list       # shows every step without running it
 python run_all.py modeling     # runs one stage only (needs the stages before it to have run once)
 ```
@@ -61,10 +61,10 @@ Tested with Python 3.13. Random seeds are fixed (`random_state=42`), so a new ru
 ├── run_all.py               runs the whole pipeline in order
 ├── requirements.txt
 ├── data/
-│   ├── raw/                 the original Excel file (not in the repository, see below)
+│   ├── raw/                 the original Excel file (might not be in the repository/folder)
 │   ├── reference/           WHO/CDC growth references and blood-pressure tables (inputs)
 │   ├── biv_decisions.csv    our manual review of implausible growth values (input)
-│   └── UCMF_*.csv           files written by the pipeline (not in the repository)
+│   └── UCMF_*.csv           files written by the pipeline (not in the repository, will be created by the scripts)
 ├── src/
 │   ├── preprocessing/       raw Excel -> analysis dataset
 │   ├── data_description/    univariate description of the raw and cleaned data
@@ -77,14 +77,14 @@ Tested with Python 3.13. Random seeds are fixed (`random_state=42`), so a new ru
 │   └── modeling/            predictive models
 ├── results/                 tables (CSV), same sub-folders as src/
 ├── figures/                 figures (PNG), same sub-folders as src/
-└── report/                  the written report
+└── report/                  the written report (PDF)
 ```
 
 | Topic | Scripts | Tables | Figures |
 |---|---|---|---|
-| Preprocessing | `src/preprocessing/` | `data/` (intermediate CSVs) | – |
+| Preprocessing | `src/preprocessing/` | `data/` (intermediate CSVs) | - |
 | Data description | `src/data_description/` | `results/data_description/` | `figures/data_description/` |
-| Data checks | `src/analysis/check/` | printed only | – |
+| Data checks | `src/analysis/check/` | printed only | - |
 | Bivariate, numerical | `src/analysis/bivariate_numerical/` | `results/bivariate_numerical/` | `figures/bivariate_numerical/` |
 | Bivariate, categorical and mixed | `src/analysis/bivariate_categorical/` | `results/bivariate_categorical/` | `figures/bivariate_categorical/` |
 | Feature ranking (MI, mRMR) | `src/analysis/feature_ranking/` | `results/feature_ranking/` | `figures/feature_ranking/` |
@@ -133,7 +133,7 @@ In the final dataset, 9,622 children are `NORMAL` and 6,466 are `ANORMAL` (40.2 
 
 `src/preprocessing/` turns the raw Excel file into `data/UCMF_analysis.csv`. The steps must run in this order. Each one reads the file written by the one before.
 
-1. **`initial_cleaning/clean_data.py`**: raw Excel → `UCMF_cleaned.csv`.
+1. **`initial_cleaning/clean_data.py`**: raw Excel -> `UCMF_cleaned.csv`.
    Renames the columns, reads dates in their mixed formats (Excel serial numbers and text) and recovers dates that were typed into the insurer column. Age is computed from the visit and birth dates when both are valid; otherwise the recorded age is kept. Decimal separators and units are fixed in weight, height, blood pressure and heart rate. Values outside plausible limits for the child's age are blanked. Category spellings are unified. Nearly empty rows and duplicate records are removed. All lookup tables and limits are in `initial_cleaning/mappings.py`.
 2. **`split_data.py`**: keeps the rows that have the target (`UCMF_labelled.csv`).
 3. **`biv_analysis/run_biv_pipeline.py`**: growth z-scores and implausible values.
@@ -245,7 +245,7 @@ All models perform about the same. Most of the predictive power comes from the h
 | Bivariate analysis | `src/analysis/bivariate_numerical/`, `src/analysis/bivariate_categorical/` | `results/` and `figures/` sub-folders of the same names |
 | Multivariate analysis | `src/analysis/feature_ranking/`, `src/analysis/multivariate/` | `results/` and `figures/` sub-folders of the same names |
 | Predictive models and comparison | `src/modeling/` | `results/modeling/`, `figures/modeling/` |
-| Appendix: plausibility limits, consistency rules | `initial_cleaning/mappings.py`, `src/analysis/check/numerical_checks.py` | – |
+| Appendix: plausibility limits, consistency rules | `initial_cleaning/mappings.py`, `src/analysis/check/numerical_checks.py` | - |
 | Appendix: growth references and BIV | `biv_analysis/growth_scores.py`, `biv_analysis/biv_removal.py` | `data/UCMF_annotated.csv` |
 
 ---

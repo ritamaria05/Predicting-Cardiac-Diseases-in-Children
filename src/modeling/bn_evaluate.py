@@ -1,5 +1,5 @@
 """
-Bayesian Network — Tasks 3 & 4 (CPT Learning, Exact Inference & Clinical Queries):
+Bayesian Network - Tasks 3 & 4 (CPT Learning, Exact Inference & Clinical Queries):
 1. Load the learned DAG edges from results/modeling/bn_structure_edges.csv.
 2. Estimate CPTs on UCMF_bn_train.csv using BayesianEstimator (BDeu prior, ESS=10).
 3. Run exact inference (VariableElimination) on UCMF_test.csv comparing:

@@ -128,7 +128,7 @@ def main():
 
         # right side: association of missingness with the target and with age
         for yi, (_, r) in zip(y, plot_df.iterrows()):
-            v_age = f"{r['v_age_group']:.2f}" if pd.notna(r["v_age_group"]) else "  –  "
+            v_age = f"{r['v_age_group']:.2f}" if pd.notna(r["v_age_group"]) else "  -  "
             ax.text(1.01, yi, f"V target {r['v_target']:.2f} | V age {v_age}",
                     transform=ax.get_yaxis_transform(), va="center", fontsize=8.5, color="#4d4d4d")
 

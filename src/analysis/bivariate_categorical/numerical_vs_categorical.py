@@ -106,7 +106,7 @@ def main():
         sns.boxplot(data=d, x=r["categorical"], y=r["numerical"], order=order, color="#5b8db8",
                     width=0.6, fliersize=2, flierprops=dict(alpha=0.35), ax=ax)
         adj = f" (age-adj. {r['eta2_age_adj']:.2f})" if pd.notna(r.get("eta2_age_adj")) else ""
-        ax.set_title(f"{VARIABLES[r['numerical']]} by {r['categorical']}\nη² = {r['eta2']:.2f}{adj} | {r['strength']}",
+        ax.set_title(f"{VARIABLES[r['numerical']]} by {r['categorical']}\nη^2 = {r['eta2']:.2f}{adj} | {r['strength']}",
                      fontsize=10.5, fontweight="bold", loc="left")
         ax.set_xlabel("")
         ax.set_ylabel("")

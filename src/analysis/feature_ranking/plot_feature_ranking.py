@@ -51,7 +51,7 @@ def clipped_barh(ax, labels, values, colors, xmax, fmt, hatches=None):
             bar.set_hatch(h)
     for yi, v in zip(y, values):
         if v > xmax:
-            ax.text(xmax * 0.98, yi, f"{fmt(v)} →", va="center", ha="right",
+            ax.text(xmax * 0.98, yi, f"{fmt(v)} ->", va="center", ha="right",
                     color="white", fontsize=9, fontweight="bold")
     ax.set_yticks(y, labels)
     ax.invert_yaxis()                      # first item at the top
@@ -118,11 +118,11 @@ def plot_mrmr(with_exam, without_exam):
         ax.axvline(0, color="black", linewidth=0.8)
         ax.set_xlim(xmin, xmax)
         ax.set_title(title)
-        ax.set_xlabel("mRMR score (relevance − redundancy, symmetric uncertainty)")
+        ax.set_xlabel("mRMR score (relevance - redundancy, symmetric uncertainty)")
 
     fig.legend(handles=[
         Patch(color=COLOR_INFO, label="Adds new information"),
-        Patch(color=COLOR_NOISE, label="Adds nothing (≈ 0)"),
+        Patch(color=COLOR_NOISE, label="Adds nothing (approx 0)"),
         Patch(color=COLOR_REDUNDANT, label="Redundant with variables already chosen"),
     ], loc="lower center", ncol=3, fontsize=9, bbox_to_anchor=(0.5, -0.06))
     fig.tight_layout()

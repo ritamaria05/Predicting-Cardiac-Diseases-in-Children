@@ -17,7 +17,7 @@ AGE = "idade"
 AGE_BINS = 20 
 
 VARIABLES = {   # variable: label with unit
-    "idade": "idade (years)", "peso": "peso (kg)", "altura": "altura (cm)", "imc": "imc (kg/m²)",
+    "idade": "idade (years)", "peso": "peso (kg)", "altura": "altura (cm)", "imc": "imc (kg/m^2)",
     "fc": "fc (bpm)", "pa_sistolica": "pa_sistolica (mmHg)", "pa_diastolica": "pa_diastolica (mmHg)",
     "haz": "haz (height z-score)", "waz": "waz (weight z-score)",
     "bmiz": "bmiz (BMI z-score)", "whz": "whz (weight-for-length z)",

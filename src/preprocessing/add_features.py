@@ -1,17 +1,15 @@
 """
-New, derived variables.  Nothing is overwritten or deleted: the originals stay, the new columns are
-added at the end, so any cut-off can be changed and recomputed.
+New, derived variables.
 
-    python src/preprocessing/add_features.py          data/UCMF_bp.csv  ->  data/UCMF_features.csv  (everything)
-                                                                          data/UCMF_analysis.csv  (simplified)
+python src/preprocessing/add_features.py : data/UCMF_bp.csv  -> data/UCMF_features.csv  (everything)
+                                                                data/UCMF_analysis.csv  (simplified)
 
 UCMF_features.csv keeps every column, so each calculation can be checked.  UCMF_analysis.csv keeps only
-what is useful for the analysis (see ANALYSIS_COLS): it drops the calculated age in days/months, the
+what is useful for the analysis: it drops the calculated age in days/months, the
 status of the calculation, the intermediate z-scores and reference values, the BP thresholds, the
-dates and the percentiles (they are the z-scores in another form).
+dates and the percentiles.
 
-New columns
------------
+New columns:
 age_group      age_years in intervals: '<1', '1-<2', '2-<6', '6-<12', '12-<20'
                  1 and 2 y: where the WHO and CDC references (and the BP table, from 1 y) change;
                  6 y: school age; 12 y: start of adolescence.  The cuts are a choice: edit AGE_BINS.

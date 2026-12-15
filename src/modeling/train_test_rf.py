@@ -88,7 +88,7 @@ def plot_tree_rules(dt_pipe, out_path, cat_cols=MODEL_CATEGORICAL):
                       class_names=[NEGATIVE, POSITIVE], filled=True, rounded=True,
                       proportion=True, impurity=False, fontsize=11, ax=ax)
 
-    # categorical splits: "sopro_AUSENTE <= 0.5"  ->  "sopro ≠ AUSENTE"
+    # categorical splits: "sopro_AUSENTE <= 0.5"  ->  "sopro != AUSENTE"
     cat_pattern = re.compile(rf"^({'|'.join(sorted(cat_cols, key=len, reverse=True))})_(.+) <= 0\.5")
 
     for t in nodes:
@@ -102,7 +102,7 @@ def plot_tree_rules(dt_pipe, out_path, cat_cols=MODEL_CATEGORICAL):
             t.set_color("#909090")
             continue
         lines = txt.split("\n")
-        lines[0] = cat_pattern.sub(r"\1 ≠ \2", lines[0])
+        lines[0] = cat_pattern.sub(r"\1 != \2", lines[0])
         t.set_text("\n".join(lines))
         # recolour: blue = NORMAL, orange = ANORMAL, stronger = purer node
         m = re.search(r"value = \[([\d.]+), ([\d.]+)\]", txt)

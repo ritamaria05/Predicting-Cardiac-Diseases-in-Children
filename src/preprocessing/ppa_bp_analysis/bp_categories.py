@@ -1,6 +1,6 @@
 """
-Blood-pressure category from the project's NHBPEP tables (blood_pressure_children.pdf), and a
-comparison with the `ppa` stored in the file.
+Blood-pressure category from the project's reference tables (blood_pressure_children.pdf), and a
+comparison with the 'ppa' stored in the file.
 
 Rule (thresholds come straight from the table: P90, P95, P99 for age, sex and height percentile):
     NORMAL            BP <  P90

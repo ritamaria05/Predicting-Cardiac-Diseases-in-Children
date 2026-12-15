@@ -8,7 +8,6 @@ Runs the whole project in order, from the raw Excel file to the final models.
 
 Stages: preprocessing, description, checks, analysis, modeling.
 Each stage needs the outputs of the stages before it (see README.md).
-Figures are saved to files and never opened in a window.
 """
 import os
 import subprocess
