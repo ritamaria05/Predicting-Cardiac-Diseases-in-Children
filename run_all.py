@@ -27,7 +27,7 @@ STAGES = {
         ["src/preprocessing/add_features.py"],
     ],
     "description": [
-        ["src/data_description/numerical_summary.py"],
+        ["src/data_description/numerical_summary.py", RAW, "data/UCMF_analysis.csv"],
         ["src/data_description/categorical_summary.py"],
         ["src/data_description/heart_rate_limits.py"],
         ["src/data_description/numerical_preliminary_analysis.py", RAW],
